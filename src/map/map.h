@@ -87,6 +87,7 @@ struct map_config_t
     bool   ah_poc_writable;          // Dangerous isolated experiment only; defaults off
     bool   ah_trace;                 // Test-only: log AH request metadata
     bool   ah_unlimited_listings;    // Explicit policy, independent of display page size
+    uint8  ah_cancel_ledger;          // 1 = cancel through the ah_cancel_return ledger (requires sql/slices/ah-cancel-consumer); 0 = legacy path
 
     float  exp_rate;                  // множитель получаемого опыта
     float  exp_loss_rate;             // same as exp rate but applies when player dies

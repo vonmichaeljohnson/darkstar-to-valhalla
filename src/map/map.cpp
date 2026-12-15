@@ -37,6 +37,7 @@ This file is part of DarkStar-server source code.
 
 #include "alliance.h"
 #include "ability.h"
+#include "utils/ah_cancel_inventory_adapter.h"
 #include "utils/battleutils.h"
 #include "utils/charutils.h"
 #include "utils/chocoboracingutils.h"
@@ -174,6 +175,7 @@ int32 do_init(int32 argc, int8** argv)
     CmdHandler.init(luautils::LuaHandle);
     PacketParserInitialize();
     SqlHandle = Sql_Malloc();
+    ah_cancel::initIntegration();
 
     ShowStatus("do_init: sqlhandle is allocating");
     if (Sql_Connect(SqlHandle, map_config.mysql_login.c_str(),
@@ -995,6 +997,7 @@ int32 map_config_default()
     map_config.ah_trace = false;
     map_config.ah_unlimited_listings = false;
     map_config.ah_listing_limit = 7;
+    map_config.ah_cancel_ledger = 0;
     map_config.garden_day_matters       = false;
     map_config.garden_moonphase_matters = false;
     map_config.garden_pot_matters       = false;
@@ -1166,6 +1169,10 @@ int32 map_config_read(const int8* cfgName)
         {
             const int32 limit = atoi(w2);
             map_config.ah_listing_limit = limit > 0 ? static_cast<uint32>(limit) : 0;
+        }
+        else if (strcmp(w1, "ah_cancel_ledger") == 0)
+        {
+            map_config.ah_cancel_ledger = atoi(w2) ? 1 : 0;
         }
         else if (strcmp(w1, "exp_rate") == 0)
         {
