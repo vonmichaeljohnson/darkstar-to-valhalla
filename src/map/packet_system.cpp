@@ -84,6 +84,7 @@ This file is part of DarkStar-server source code.
 #include "lua/luautils.h"
 
 #include "packets/auction_house.h"
+#include "ah_listing_rules.h"
 #include "packets/bazaar_check.h"
 #include "packets/bazaar_close.h"
 #include "packets/bazaar_confirmation.h"
@@ -2647,6 +2648,8 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
             listed, writablePagination ? 0 : map_config.ah_listing_limit))
         {
             PChar->pushPacket(new CAuctionHousePacket(action, 197, 0, 0));
+        if (listed >= 7)
+            PChar->pushPacket(new CAuctionHousePacket(action, 197, 0, 0)); // Failed to place up
             return;
         }
 
@@ -2695,6 +2698,7 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
             PChar->m_ahDisplayPage.markDirty();
         else
             PChar->pushPacket(new CAuctionHousePacket(0x0C, PChar->m_ah_history.size(), PChar)); // Inform history of slot
+        PChar->pushPacket(new CAuctionHousePacket(0x0C, PChar->m_ah_history.size(), PChar)); // Inform history of slot
     }
     break;
     case 0x0E:
