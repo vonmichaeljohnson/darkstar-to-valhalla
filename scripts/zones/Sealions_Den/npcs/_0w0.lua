@@ -34,6 +34,11 @@ function onTrigger(player,npc)
     elseif (player:getCurrentMission(COP) == ONE_TO_BE_FEARED and player:getVar("PromathiaStatus") == 2) then
         -- LSB 6_4_One_to_be_Feared: Iron Gate CS 31 before BCNM
         player:startEvent(0x001F);
+    -- Additive Iron Gate CS 32 (Warrior's Path). Tracked in WarriorsPathGate — does NOT change PromathiaStatus.
+    elseif (player:getCurrentMission(COP) == THE_WARRIOR_S_PATH
+        and player:getVar("PromathiaStatus") == 0
+        and player:getVar("WarriorsPathGate") == 0) then
+        player:startEvent(0x0020);
     elseif (EventTriggerBCNM(player,npc)) then
         return;
     elseif (player:getCurrentMission(COP) > THE_WARRIOR_S_PATH) then
@@ -71,5 +76,7 @@ function onEventFinish(player,csid,option)
         player:addTitle(THE_LOST_ONE);
     elseif (csid == 0x001F) then
         player:setVar("PromathiaStatus",3);
+    elseif (csid == 0x0020) then
+        player:setVar("WarriorsPathGate",1); -- separate; Valhalla BCNM completion still uses PromathiaStatus as-is
     end
 end;
