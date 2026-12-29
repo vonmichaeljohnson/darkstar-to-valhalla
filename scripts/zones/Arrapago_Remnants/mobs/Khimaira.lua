@@ -7,7 +7,12 @@
 -- salvage.lua's spawnTempChest), same as this zone's other real trash mobs.
 -----------------------------------
 require("scripts/globals/salvage")
+require("scripts/mixins/families/khimaira")
 -----------------------------------
+function onCriticalHit(mob)
+    KhimairaMix.onCriticalHit(mob)
+end
+
 function onMobDeath(mob, player, isKiller)
     salvageUtil.spawnTempChest(mob)
 end

@@ -9,11 +9,16 @@
 -- (Fulmination) is not implemented here.
 -----------------------------------
 require("scripts/globals/nyzul")
+require("scripts/mixins/families/khimaira")
 -----------------------------------
 -- 2026-09-15, real crash found live (AI state stack overflow) -- see Fafnir.lua's matching comment
 -- for the full root-cause writeup and the two wrong fixes tried before landing on the real one
 -- (despawnBosses() itself now guards on mob:isSpawned() -- nyzul_isle_investigation.lua). This
 -- file is back to its original, pre-2026-09-15 state; no mob-side change needed.
+function onCriticalHit(mob)
+    KhimairaMix.onCriticalHit(mob)
+end
+
 function onMobDeath(mob, player, isKiller)
     Nyzul.enemyLeaderKill(mob)
     Nyzul.vigilWeaponDrop(player, mob)

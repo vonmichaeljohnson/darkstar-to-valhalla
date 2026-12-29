@@ -12,7 +12,12 @@
 -- a real fix belongs in SQL, not Lua.
 -----------------------------------
 require("scripts/globals/salvage")
+require("scripts/mixins/families/orobon")
 -----------------------------------
+function onCriticalHit(mob)
+    OrobonMix.onCriticalHit(mob)
+end
+
 function onMobDeath(mob, player, isKiller)
     salvageUtil.spawnTempChest(mob)
 end
