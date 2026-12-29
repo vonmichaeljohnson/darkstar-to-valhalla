@@ -4443,6 +4443,19 @@ INSERT INTO `synth_recipes` VALUES (4332,1,0,0,0,0,0,0,0,70,113,4099,4241,1350,4
 INSERT INTO `synth_recipes` VALUES (4333,1,0,0,0,0,0,0,0,0,91,4098,4240,1353,9130,0,0,0,0,0,0,27390,27391,27391,27391,1,1,1,1); -- Bewitched Sune-ate/Voodoo Sune-ate
 INSERT INTO `synth_recipes` VALUES (4334,1,0,0,0,0,0,0,0,70,111,4098,4240,1352,4014,9058,9130,0,0,0,0,27390,27391,27391,27391,1,1,1,1); -- Bewitched Sune-ate/Voodoo Sune-ate
 
+
+-- BEGIN missing pre-SoA Leather recipes from LSB ee1f794 (9 rows)
+INSERT INTO `synth_recipes` VALUES (4484,1,2018,0,0,0,0,0,70,0,0,4103,4245,635,635,635,860,860,860,2129,4509,862,862,862,862,3,3,3,3); -- Behem. Leather [COP] (from LSB ID 43501)
+INSERT INTO `synth_recipes` VALUES (4485,1,2018,0,0,0,0,0,90,0,0,4103,4245,635,635,635,2129,2750,2750,2750,4509,2751,2751,2751,2751,3,3,3,3); -- Amphiptere Leather [WOTG] (from LSB ID 44058)
+INSERT INTO `synth_recipes` VALUES (4486,1,0,47,0,0,0,0,92,0,43,4096,4238,725,879,1768,2287,2475,2475,0,0,150,150,150,150,1,1,1,1); -- Leather Pot [TOAU] (from LSB ID 44511)
+INSERT INTO `synth_recipes` VALUES (4487,1,0,0,0,0,0,0,102,55,0,4099,4241,1990,2152,3552,3552,0,0,0,0,10412,10413,10413,10413,1,1,1,1); -- Urja Helm [ABYSSEA] (from LSB ID 45004)
+INSERT INTO `synth_recipes` VALUES (4488,1,0,0,0,38,0,0,110,0,0,4096,4238,687,745,823,1279,1829,3548,3548,0,10584,10589,10589,10589,1,1,1,1); -- Hexed Hakama [ABYSSEA] (from LSB ID 45030)
+INSERT INTO `synth_recipes` VALUES (4489,0,0,0,0,0,0,0,26,0,0,4100,4242,12698,0,0,0,0,0,0,0,817,850,848,651,3,2,1,2); -- Studded Gloves (desynth) (desynth) (from LSB ID 49950)
+INSERT INTO `synth_recipes` VALUES (4490,0,0,0,0,0,0,0,95,0,0,4100,4242,16212,0,0,0,0,0,0,0,2169,2169,2169,2169,1,1,1,1); -- Cerberus Mantle (desynth) [TOAU] (desynth) (from LSB ID 49973)
+INSERT INTO `synth_recipes` VALUES (4491,0,0,0,0,0,0,0,95,0,0,4100,4242,16216,0,0,0,0,0,0,0,2169,2169,2169,2169,1,1,1,1); -- Cerberus Mantle +1 (desynth) [TOAU] (desynth) (from LSB ID 49974)
+INSERT INTO `synth_recipes` VALUES (4492,0,0,0,0,0,0,0,34,0,0,4100,4242,12994,0,0,0,0,0,0,0,818,818,848,848,2,3,1,2); -- Shoes (desynth) (desynth) (from LSB ID 75532)
+-- END missing pre-SoA Leather recipes
+
 -- INSERT INTO `synth_recipes` VALUES (ID,Type,KeyItem,AL,BO,CL,CK,GO,LE,SM,WD,Crystal,HQCrystal,I1,I2,I3,I4,I5,I6,I7,I8,R1,R2,R3,R4,Q1,Q2,Q3,Q4); -- template
 -- crystals = fire(4096,4238) ice(4097,4239) wind(4098,4240) earth(4099,4241) lightning(4100,4242) water(4101,4243) light(4102,4244) dark(4103,4245)
 
