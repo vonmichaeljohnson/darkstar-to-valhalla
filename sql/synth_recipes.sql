@@ -4447,6 +4447,14 @@ INSERT INTO `synth_recipes` VALUES (4334,1,0,0,0,0,0,0,0,70,111,4098,4240,1352,4
 -- crystals = fire(4096,4238) ice(4097,4239) wind(4098,4240) earth(4099,4241) lightning(4100,4242) water(4101,4243) light(4102,4244) dark(4103,4245)
 
 /*!40000 ALTER TABLE `synth_recipes` ENABLE KEYS */;
+
+-- BEGIN missing pre-Adoulin ≤90 Bone recipes from LSB ee1f794 (5 rows)
+INSERT INTO `synth_recipes` VALUES (4447,1,0,0,90,0,0,40,0,0,0,4099,4241,760,760,760,1715,1835,0,0,0,10963,10963,10963,10963,1,1,1,1); -- Airmid's Gorget [ABYSSEA] (from LSB ID 54038)
+INSERT INTO `synth_recipes` VALUES (4448,0,0,0,22,0,0,0,0,0,0,4100,4242,12966,0,0,0,0,0,0,0,880,850,850,850,1,1,2,2); -- Bone Leggings (desynth) (desynth) (from LSB ID 49953)
+INSERT INTO `synth_recipes` VALUES (4449,0,0,0,24,0,0,0,0,0,0,4100,4242,12834,0,0,0,0,0,0,0,817,880,850,850,3,1,1,2); -- Bone Subligar (desynth) (desynth) (from LSB ID 49955)
+INSERT INTO `synth_recipes` VALUES (4450,0,0,0,26,0,0,0,0,0,0,4100,4242,12582,0,0,0,0,0,0,0,880,868,893,893,1,1,1,1); -- Bone Harness (desynth) (desynth) (from LSB ID 49957)
+INSERT INTO `synth_recipes` VALUES (4451,0,0,0,39,0,0,0,0,0,0,4100,4242,17026,0,0,0,0,0,0,0,817,880,880,893,3,5,6,1); -- Bone Cudgel (desynth) (desynth) (from LSB ID 59935)
+-- END missing pre-Adoulin ≤90 Bone recipes
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
