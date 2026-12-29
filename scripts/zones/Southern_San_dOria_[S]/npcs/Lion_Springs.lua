@@ -10,6 +10,9 @@ require("scripts/globals/quests");
 require("scripts/globals/missions");
 require("scripts/globals/settings");
 
+require("scripts/globals/keyitems");
+require("scripts/zones/Southern_San_dOria_[S]/TextIDs");
+
 -----------------------------------
 -- onTrade Action
 -----------------------------------
@@ -22,6 +25,12 @@ end;
 -----------------------------------
 
 function onTrigger(player,npc)
+    -- WotG mission 52
+    if (player:getCurrentMission(WOTG) == WHERE_IT_ALL_BEGAN) then
+        player:startEvent(175, 80, 72);
+        return;
+    end
+
 
     if (player:getCurrentMission(WOTG) == THE_QUEEN_OF_THE_DANCE) then
         if (player:getVar("QueenOfTheDance") == 0) then
@@ -47,6 +56,14 @@ end;
 -----------------------------------
 
 function onEventFinish(player,csid,option)
+    -- WotG mission 52
+    if (csid == 175 and player:getCurrentMission(WOTG) == WHERE_IT_ALL_BEGAN) then
+        player:addKeyItem(WEDDING_INVITATION);
+        player:messageSpecial(KEYITEM_OBTAINED, WEDDING_INVITATION);
+        player:completeMission(WOTG, WHERE_IT_ALL_BEGAN);
+        player:addMission(WOTG, A_TOKEN_OF_TROTH);
+    end
+
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
     if (csid == 0x0044) then
