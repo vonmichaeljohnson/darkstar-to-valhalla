@@ -1,6 +1,9 @@
 -----------------------------------
--- Minotaur
+-- Area: Phomiuna Aqueducts
+--  Mob: Minotaur
 -----------------------------------
+
+mixins = { require("scripts/mixins/families/tauri") }
 
 require("scripts/globals/missions");
 

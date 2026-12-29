@@ -1,7 +1,9 @@
 -----------------------------------
--- Area: Phomiuna_Aqueducts
---  MOB: Fomor Mahisha
+-- Area: Phomiuna Aqueducts
+--  Mob: Mahisha
 -----------------------------------
+
+mixins = { require("scripts/mixins/families/tauri") }
 
 -----------------------------------
 -- onMobSpawn Action

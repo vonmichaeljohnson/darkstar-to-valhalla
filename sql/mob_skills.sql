@@ -321,7 +321,7 @@ INSERT INTO `mob_skills` VALUES (498,851,'triclip',0,7.0,2000,1500,4,0,0,0,0,0,0
 INSERT INTO `mob_skills` VALUES (499,852,'back_swish',4,10.0,2000,1500,4,0,0,1,0,0,0);
 INSERT INTO `mob_skills` VALUES (500,853,'mow',1,15.0,2000,1500,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (501,854,'frightful_roar',1,15.0,2000,1500,4,0,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (502,855,'mortal_ray',0,10.0,2000,2000,4,0,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (502,855,'mortal_ray',0,10.0,2000,3000,4,0,0,0,0,0,0); -- LSB ee1f794: ready 3000
 INSERT INTO `mob_skills` VALUES (503,856,'unblessed_armor',0,7.0,2000,1500,1,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (504,248,'gas_shell',0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (505,249,'venom_shell',0,7.0,2000,1500,4,0,0,0,0,0,0);

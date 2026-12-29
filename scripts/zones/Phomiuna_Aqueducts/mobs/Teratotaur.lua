@@ -1,7 +1,9 @@
 -----------------------------------
--- Area: Phomiuna_Aqueducts
---  MOB: Teratotaur
+-- Area: Phomiuna Aqueducts
+--  Mob: Teratotaur
 -----------------------------------
+
+mixins = { require("scripts/mixins/families/tauri") }
 
 -----------------------------------
 -- onMobSpawn Action
