@@ -1736,3 +1736,287 @@ INSERT INTO `bcnm_loot` VALUES ('180','17277','163','2');
 INSERT INTO `bcnm_loot` VALUES ('180','17707','167','2');
 INSERT INTO `bcnm_loot` VALUES ('180','18098','153','2');
 INSERT INTO `bcnm_loot` VALUES ('180','4748','271','2');
+
+-- ------------------------------------------------------------
+-- Missing ≤90 battlefield armoury loot (LSB ee1f794)
+-- ------------------------------------------------------------
+
+-- follow_the_white_rabbit (bcnmId 641, LootDropId 641)
+-- Source: LSB ee1f794 scripts/battlefields/Bearclaw_Pinnacle/follow_the_white_rabbit.lua content.loot
+INSERT INTO `bcnm_loot` VALUES ('641','0','9750','0'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('641','1842','250','0'); -- CLOUD_EVOKER
+INSERT INTO `bcnm_loot` VALUES ('641','0','2500','1'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('641','1769','2500','1'); -- SQUARE_OF_GALATEIA
+INSERT INTO `bcnm_loot` VALUES ('641','1764','2500','1'); -- SQUARE_OF_KEJUSU_SATIN
+INSERT INTO `bcnm_loot` VALUES ('641','1763','2500','1'); -- POT_OF_VIRIDIAN_URUSHI
+INSERT INTO `bcnm_loot` VALUES ('641','0','5500','2'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('641','18380','800','2'); -- MARTIAL_SWORD
+INSERT INTO `bcnm_loot` VALUES ('641','17798','800','2'); -- SHAMO
+INSERT INTO `bcnm_loot` VALUES ('641','15301','800','2'); -- VENTURERS_BELT
+INSERT INTO `bcnm_loot` VALUES ('641','14673','700','2'); -- SERENE_RING
+INSERT INTO `bcnm_loot` VALUES ('641','4748','1400','2'); -- SCROLL_OF_RAISE_III
+INSERT INTO `bcnm_loot` VALUES ('641','0','5500','3'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('641','18380','800','3'); -- MARTIAL_SWORD
+INSERT INTO `bcnm_loot` VALUES ('641','17798','800','3'); -- SHAMO
+INSERT INTO `bcnm_loot` VALUES ('641','15301','800','3'); -- VENTURERS_BELT
+INSERT INTO `bcnm_loot` VALUES ('641','14673','700','3'); -- SERENE_RING
+INSERT INTO `bcnm_loot` VALUES ('641','4748','1400','3'); -- SCROLL_OF_RAISE_III
+
+-- when_hell_freezes_over (bcnmId 642, LootDropId 642)
+-- Source: LSB ee1f794 scripts/battlefields/Bearclaw_Pinnacle/when_hell_freezes_over.lua content.loot
+INSERT INTO `bcnm_loot` VALUES ('642','0','9750','0'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('642','1842','250','0'); -- CLOUD_EVOKER
+INSERT INTO `bcnm_loot` VALUES ('642','0','2500','1'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('642','1769','2500','1'); -- SQUARE_OF_GALATEIA
+INSERT INTO `bcnm_loot` VALUES ('642','1764','2500','1'); -- SQUARE_OF_KEJUSU_SATIN
+INSERT INTO `bcnm_loot` VALUES ('642','1763','2500','1'); -- POT_OF_VIRIDIAN_URUSHI
+INSERT INTO `bcnm_loot` VALUES ('642','0','5500','2'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('642','17210','700','2'); -- MARTIAL_GUN
+INSERT INTO `bcnm_loot` VALUES ('642','18221','800','2'); -- MARTIAL_BHUJ
+INSERT INTO `bcnm_loot` VALUES ('642','17593','800','2'); -- MARTIAL_STAFF
+INSERT INTO `bcnm_loot` VALUES ('642','13628','800','2'); -- HEXEREI_CAPE
+INSERT INTO `bcnm_loot` VALUES ('642','13647','800','2'); -- SETTLERS_CAPE
+INSERT INTO `bcnm_loot` VALUES ('642','4748','800','2'); -- SCROLL_OF_RAISE_III
+INSERT INTO `bcnm_loot` VALUES ('642','0','5500','3'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('642','17210','700','3'); -- MARTIAL_GUN
+INSERT INTO `bcnm_loot` VALUES ('642','18221','800','3'); -- MARTIAL_BHUJ
+INSERT INTO `bcnm_loot` VALUES ('642','17593','800','3'); -- MARTIAL_STAFF
+INSERT INTO `bcnm_loot` VALUES ('642','13628','800','3'); -- HEXEREI_CAPE
+INSERT INTO `bcnm_loot` VALUES ('642','13647','800','3'); -- SETTLERS_CAPE
+INSERT INTO `bcnm_loot` VALUES ('642','4748','800','3'); -- SCROLL_OF_RAISE_III
+
+-- holy_cow (bcnmId 644, LootDropId 644)
+-- Source: LSB ee1f794 scripts/battlefields/Bearclaw_Pinnacle/holy_cow.lua content.loot
+INSERT INTO `bcnm_loot` VALUES ('644','0','9750','0'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('644','1842','250','0'); -- CLOUD_EVOKER
+INSERT INTO `bcnm_loot` VALUES ('644','0','2500','1'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('644','1762','2500','1'); -- PIECE_OF_CASSIA_LUMBER
+INSERT INTO `bcnm_loot` VALUES ('644','1767','2500','1'); -- SQUARE_OF_ELTORO_LEATHER
+INSERT INTO `bcnm_loot` VALUES ('644','1771','2500','1'); -- DRAGON_BONE
+INSERT INTO `bcnm_loot` VALUES ('644','0','5500','2'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('644','13648','700','2'); -- GIGANT_MANTLE
+INSERT INTO `bcnm_loot` VALUES ('644','13694','800','2'); -- PSILOS_MANTLE
+INSERT INTO `bcnm_loot` VALUES ('644','17209','800','2'); -- MARTIAL_BOW
+INSERT INTO `bcnm_loot` VALUES ('644','18356','800','2'); -- MARTIAL_KNUCKLES
+INSERT INTO `bcnm_loot` VALUES ('644','4748','1400','2'); -- SCROLL_OF_RAISE_III
+INSERT INTO `bcnm_loot` VALUES ('644','0','5500','3'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('644','13648','700','3'); -- GIGANT_MANTLE
+INSERT INTO `bcnm_loot` VALUES ('644','13694','800','3'); -- PSILOS_MANTLE
+INSERT INTO `bcnm_loot` VALUES ('644','17209','800','3'); -- MARTIAL_BOW
+INSERT INTO `bcnm_loot` VALUES ('644','18356','800','3'); -- MARTIAL_KNUCKLES
+INSERT INTO `bcnm_loot` VALUES ('644','4748','1400','3'); -- SCROLL_OF_RAISE_III
+
+-- sheep_in_antlions_clothing (bcnmId 674, LootDropId 674)
+-- Source: LSB ee1f794 scripts/battlefields/Boneyard_Gully/sheep_in_antlions_clothing.lua content.loot
+INSERT INTO `bcnm_loot` VALUES ('674','0','9750','0'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('674','1842','250','0'); -- CLOUD_EVOKER
+INSERT INTO `bcnm_loot` VALUES ('674','0','1500','1'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('674','1769','2500','1'); -- SQUARE_OF_GALATEIA
+INSERT INTO `bcnm_loot` VALUES ('674','1764','2500','1'); -- SQUARE_OF_KEJUSU_SATIN
+INSERT INTO `bcnm_loot` VALUES ('674','1763','3500','1'); -- POT_OF_VIRIDIAN_URUSHI
+INSERT INTO `bcnm_loot` VALUES ('674','0','7500','2'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('674','17829','500','2'); -- HAGUN
+INSERT INTO `bcnm_loot` VALUES ('674','17945','500','2'); -- MARTIAL_AXE
+INSERT INTO `bcnm_loot` VALUES ('674','17467','500','2'); -- MARTIAL_WAND
+INSERT INTO `bcnm_loot` VALUES ('674','13690','500','2'); -- FORAGERS_MANTLE
+INSERT INTO `bcnm_loot` VALUES ('674','13109','500','2'); -- HARMONIAS_TORQUE
+INSERT INTO `bcnm_loot` VALUES ('674','0','7500','3'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('674','17829','500','3'); -- HAGUN
+INSERT INTO `bcnm_loot` VALUES ('674','17945','500','3'); -- MARTIAL_AXE
+INSERT INTO `bcnm_loot` VALUES ('674','17467','500','3'); -- MARTIAL_WAND
+INSERT INTO `bcnm_loot` VALUES ('674','13690','500','3'); -- FORAGERS_MANTLE
+INSERT INTO `bcnm_loot` VALUES ('674','13109','500','3'); -- HARMONIAS_TORQUE
+
+-- shell_we_dance (bcnmId 675, LootDropId 675)
+-- Source: LSB ee1f794 scripts/battlefields/Boneyard_Gully/shell_we_dance.lua content.loot
+INSERT INTO `bcnm_loot` VALUES ('675','1762','3750','0'); -- PIECE_OF_CASSIA_LUMBER
+INSERT INTO `bcnm_loot` VALUES ('675','1767','3750','0'); -- SQUARE_OF_ELTORO_LEATHER
+INSERT INTO `bcnm_loot` VALUES ('675','1771','2500','0'); -- DRAGON_BONE
+INSERT INTO `bcnm_loot` VALUES ('675','0','9750','1'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('675','1842','250','1'); -- CLOUD_EVOKER
+INSERT INTO `bcnm_loot` VALUES ('675','0','2750','2'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('675','18099','1500','2'); -- STONE_SPLITTER
+INSERT INTO `bcnm_loot` VALUES ('675','17365','1500','2'); -- FRENZY_FIFE
+INSERT INTO `bcnm_loot` VALUES ('675','18015','1500','2'); -- BLAU_DOLCH
+INSERT INTO `bcnm_loot` VALUES ('675','4990','2750','2'); -- SCROLL_OF_ARMYS_PAEON_V
+INSERT INTO `bcnm_loot` VALUES ('675','0','2750','3'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('675','18099','1500','3'); -- STONE_SPLITTER
+INSERT INTO `bcnm_loot` VALUES ('675','17365','1500','3'); -- FRENZY_FIFE
+INSERT INTO `bcnm_loot` VALUES ('675','18015','1500','3'); -- BLAU_DOLCH
+INSERT INTO `bcnm_loot` VALUES ('675','4990','2750','3'); -- SCROLL_OF_ARMYS_PAEON_V
+
+-- requiem_of_a_sin (bcnmId 678, LootDropId 678)
+-- Source: LSB ee1f794 scripts/battlefields/Boneyard_Gully/requiem_of_sin.lua content.loot
+INSERT INTO `bcnm_loot` VALUES ('678','0','7500','0'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('678','1763','3500','0'); -- POT_OF_VIRIDIAN_URUSHI
+INSERT INTO `bcnm_loot` VALUES ('678','1762','2500','0'); -- PIECE_OF_CASSIA_LUMBER
+INSERT INTO `bcnm_loot` VALUES ('678','1771','2500','0'); -- DRAGON_BONE
+INSERT INTO `bcnm_loot` VALUES ('678','1767','2500','0'); -- SQUARE_OF_ELTORO_LEATHER
+INSERT INTO `bcnm_loot` VALUES ('678','1769','2500','0'); -- SQUARE_OF_GALATEIA
+INSERT INTO `bcnm_loot` VALUES ('678','1764','2500','0'); -- SQUARE_OF_KEJUSU_SATIN
+INSERT INTO `bcnm_loot` VALUES ('678','0','7500','1'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('678','1763','3500','1'); -- POT_OF_VIRIDIAN_URUSHI
+INSERT INTO `bcnm_loot` VALUES ('678','1762','2500','1'); -- PIECE_OF_CASSIA_LUMBER
+INSERT INTO `bcnm_loot` VALUES ('678','1771','2500','1'); -- DRAGON_BONE
+INSERT INTO `bcnm_loot` VALUES ('678','1767','2500','1'); -- SQUARE_OF_ELTORO_LEATHER
+INSERT INTO `bcnm_loot` VALUES ('678','1769','2500','1'); -- SQUARE_OF_GALATEIA
+INSERT INTO `bcnm_loot` VALUES ('678','1764','2500','1'); -- SQUARE_OF_KEJUSU_SATIN
+INSERT INTO `bcnm_loot` VALUES ('678','0','7500','2'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('678','18019','500','2'); -- XS_KNIFE
+INSERT INTO `bcnm_loot` VALUES ('678','18057','500','2'); -- YS_SCYTHE
+INSERT INTO `bcnm_loot` VALUES ('678','18101','500','2'); -- ZS_TRIDENT
+INSERT INTO `bcnm_loot` VALUES ('678','1446','50','2'); -- LACQUER_TREE_LOG
+INSERT INTO `bcnm_loot` VALUES ('678','844','50','2'); -- PHOENIX_FEATHER
+INSERT INTO `bcnm_loot` VALUES ('678','942','50','2'); -- PHILOSOPHERS_STONE
+INSERT INTO `bcnm_loot` VALUES ('678','0','750','3'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('678','1446','50','3'); -- LACQUER_TREE_LOG
+INSERT INTO `bcnm_loot` VALUES ('678','844','50','3'); -- PHOENIX_FEATHER
+INSERT INTO `bcnm_loot` VALUES ('678','942','50','3'); -- PHILOSOPHERS_STONE
+INSERT INTO `bcnm_loot` VALUES ('678','0','800','4'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('678','703','40','4'); -- PETRIFIED_LOG
+INSERT INTO `bcnm_loot` VALUES ('678','722','40','4'); -- DIVINE_LOG
+INSERT INTO `bcnm_loot` VALUES ('678','831','40','4'); -- SQUARE_OF_SHINING_CLOTH
+INSERT INTO `bcnm_loot` VALUES ('678','1132','40','4'); -- SQUARE_OF_RAXA
+INSERT INTO `bcnm_loot` VALUES ('678','1465','40','4'); -- SLAB_OF_GRANITE
+
+-- bionic_bug (bcnmId 738, LootDropId 738)
+-- Source: LSB ee1f794 scripts/battlefields/Mine_Shaft_2716/bionic_bug.lua content.loot
+INSERT INTO `bcnm_loot` VALUES ('738','1771','3334','0'); -- DRAGON_BONE
+INSERT INTO `bcnm_loot` VALUES ('738','1762','3333','0'); -- PIECE_OF_CASSIA_LUMBER
+INSERT INTO `bcnm_loot` VALUES ('738','1767','3333','0'); -- SQUARE_OF_ELTORO_LEATHER
+INSERT INTO `bcnm_loot` VALUES ('738','0','9750','1'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('738','1842','250','1'); -- CLOUD_EVOKER
+INSERT INTO `bcnm_loot` VALUES ('738','0','6250','2'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('738','13695','750','2'); -- COMMANDERS_CAPE
+INSERT INTO `bcnm_loot` VALUES ('738','15195','1000','2'); -- FAERIE_HAIRPIN
+INSERT INTO `bcnm_loot` VALUES ('738','18009','750','2'); -- MARTIAL_KNIFE
+INSERT INTO `bcnm_loot` VALUES ('738','18056','750','2'); -- MARTIAL_SCYTHE
+INSERT INTO `bcnm_loot` VALUES ('738','4748','500','2'); -- SCROLL_OF_RAISE_III
+INSERT INTO `bcnm_loot` VALUES ('738','0','6250','3'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('738','13695','750','3'); -- COMMANDERS_CAPE
+INSERT INTO `bcnm_loot` VALUES ('738','15195','1000','3'); -- FAERIE_HAIRPIN
+INSERT INTO `bcnm_loot` VALUES ('738','18009','750','3'); -- MARTIAL_KNIFE
+INSERT INTO `bcnm_loot` VALUES ('738','18056','750','3'); -- MARTIAL_SCYTHE
+INSERT INTO `bcnm_loot` VALUES ('738','4748','500','3'); -- SCROLL_OF_RAISE_III
+
+-- simulant (bcnmId 769, LootDropId 769)
+-- Source: LSB ee1f794 scripts/battlefields/Spire_of_Holla/simulant.lua content.loot
+INSERT INTO `bcnm_loot` VALUES ('769','0','200','0'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('769','5286','100','0'); -- CLUSTER_OF_BURNING_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('769','5287','100','0'); -- CLUSTER_OF_BITTER_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('769','5288','100','0'); -- CLUSTER_OF_FLEETING_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('769','5289','100','0'); -- CLUSTER_OF_PROFANE_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('769','5290','100','0'); -- CLUSTER_OF_STARTLING_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('769','5291','100','0'); -- CLUSTER_OF_SOMBER_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('769','5292','100','0'); -- CLUSTER_OF_RADIANT_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('769','5293','100','0'); -- CLUSTER_OF_MALEVOLENT_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('769','0','200','1'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('769','5286','100','1'); -- CLUSTER_OF_BURNING_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('769','5287','100','1'); -- CLUSTER_OF_BITTER_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('769','5288','100','1'); -- CLUSTER_OF_FLEETING_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('769','5289','100','1'); -- CLUSTER_OF_PROFANE_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('769','5290','100','1'); -- CLUSTER_OF_STARTLING_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('769','5291','100','1'); -- CLUSTER_OF_SOMBER_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('769','5292','100','1'); -- CLUSTER_OF_RADIANT_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('769','5293','100','1'); -- CLUSTER_OF_MALEVOLENT_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('769','0','200','2'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('769','5286','100','2'); -- CLUSTER_OF_BURNING_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('769','5287','100','2'); -- CLUSTER_OF_BITTER_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('769','5288','100','2'); -- CLUSTER_OF_FLEETING_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('769','5289','100','2'); -- CLUSTER_OF_PROFANE_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('769','5290','100','2'); -- CLUSTER_OF_STARTLING_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('769','5291','100','2'); -- CLUSTER_OF_SOMBER_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('769','5292','100','2'); -- CLUSTER_OF_RADIANT_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('769','5293','100','2'); -- CLUSTER_OF_MALEVOLENT_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('769','0','500','3'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('769','1798','100','3'); -- VERNAL_VISION
+INSERT INTO `bcnm_loot` VALUES ('769','1799','100','3'); -- PUNCTILIOUS_VISION
+INSERT INTO `bcnm_loot` VALUES ('769','1802','100','3'); -- AUDACIOUS_VISION
+INSERT INTO `bcnm_loot` VALUES ('769','1807','100','3'); -- VIVID_VISION
+INSERT INTO `bcnm_loot` VALUES ('769','1810','100','3'); -- ENDEARING_VISION
+
+-- playing_host (bcnmId 833, LootDropId 833)
+-- Source: LSB ee1f794 scripts/battlefields/Spire_of_Mea/playing_host.lua content.loot
+INSERT INTO `bcnm_loot` VALUES ('833','0','200','0'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('833','5286','100','0'); -- CLUSTER_OF_BURNING_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('833','5287','100','0'); -- CLUSTER_OF_BITTER_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('833','5288','100','0'); -- CLUSTER_OF_FLEETING_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('833','5289','100','0'); -- CLUSTER_OF_PROFANE_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('833','5290','100','0'); -- CLUSTER_OF_STARTLING_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('833','5291','100','0'); -- CLUSTER_OF_SOMBER_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('833','5292','100','0'); -- CLUSTER_OF_RADIANT_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('833','5293','100','0'); -- CLUSTER_OF_MALEVOLENT_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('833','0','200','1'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('833','5286','100','1'); -- CLUSTER_OF_BURNING_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('833','5287','100','1'); -- CLUSTER_OF_BITTER_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('833','5288','100','1'); -- CLUSTER_OF_FLEETING_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('833','5289','100','1'); -- CLUSTER_OF_PROFANE_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('833','5290','100','1'); -- CLUSTER_OF_STARTLING_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('833','5291','100','1'); -- CLUSTER_OF_SOMBER_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('833','5292','100','1'); -- CLUSTER_OF_RADIANT_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('833','5293','100','1'); -- CLUSTER_OF_MALEVOLENT_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('833','0','200','2'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('833','5286','100','2'); -- CLUSTER_OF_BURNING_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('833','5287','100','2'); -- CLUSTER_OF_BITTER_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('833','5288','100','2'); -- CLUSTER_OF_FLEETING_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('833','5289','100','2'); -- CLUSTER_OF_PROFANE_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('833','5290','100','2'); -- CLUSTER_OF_STARTLING_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('833','5291','100','2'); -- CLUSTER_OF_SOMBER_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('833','5292','100','2'); -- CLUSTER_OF_RADIANT_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('833','5293','100','2'); -- CLUSTER_OF_MALEVOLENT_MEMORIES
+INSERT INTO `bcnm_loot` VALUES ('833','0','500','3'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('833','1801','100','3'); -- SOLEMN_VISION
+INSERT INTO `bcnm_loot` VALUES ('833','1804','100','3'); -- VALIANT_VISION
+INSERT INTO `bcnm_loot` VALUES ('833','1806','100','3'); -- PRETENTIOUS_VISION
+INSERT INTO `bcnm_loot` VALUES ('833','1809','100','3'); -- MALICIOUS_VISION
+INSERT INTO `bcnm_loot` VALUES ('833','1812','100','3'); -- PRISTINE_VISION
+
+-- fire_in_the_sky (bcnmId 962, LootDropId 962)
+-- Source: LSB ee1f794 scripts/battlefields/Monarch_Linn/fire_in_the_sky.lua content.loot
+INSERT INTO `bcnm_loot` VALUES ('962','0','9750','0'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('962','1842','250','0'); -- CLOUD_EVOKER
+INSERT INTO `bcnm_loot` VALUES ('962','0','5000','1'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('962','17215','2500','1'); -- THUGS_ZAMBURAK
+INSERT INTO `bcnm_loot` VALUES ('962','16708','2500','1'); -- HORROR_VOULGE
+INSERT INTO `bcnm_loot` VALUES ('962','0','3500','2'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('962','13550','2000','2'); -- CROSSBOWMANS_RING
+INSERT INTO `bcnm_loot` VALUES ('962','14675','1500','2'); -- WOODSMAN_RING
+INSERT INTO `bcnm_loot` VALUES ('962','13549','3000','2'); -- ETHER_RING
+
+-- bugard_in_the_clouds (bcnmId 964, LootDropId 964)
+-- Source: LSB ee1f794 scripts/battlefields/Monarch_Linn/bugard_in_the_clouds.lua content.loot
+INSERT INTO `bcnm_loot` VALUES ('964','0','9750','0'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('964','1842','250','0'); -- CLOUD_EVOKER
+INSERT INTO `bcnm_loot` VALUES ('964','678','10000','1'); -- CHUNK_OF_ALUMINUM_ORE
+INSERT INTO `bcnm_loot` VALUES ('964','678','10000','2'); -- CHUNK_OF_ALUMINUM_ORE
+INSERT INTO `bcnm_loot` VALUES ('964','0','7000','3'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('964','17133','1000','3'); -- CHANTERS_STAFF
+INSERT INTO `bcnm_loot` VALUES ('964','16965','1000','3'); -- KORYUKAGEMITSU
+INSERT INTO `bcnm_loot` VALUES ('964','18411','1000','3'); -- BUBOSO
+INSERT INTO `bcnm_loot` VALUES ('964','0','6000','4'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('964','14682','1000','4'); -- KSHAMA_RING_NO_2
+INSERT INTO `bcnm_loot` VALUES ('964','14684','1000','4'); -- KSHAMA_RING_NO_3
+INSERT INTO `bcnm_loot` VALUES ('964','14683','1000','4'); -- KSHAMA_RING_NO_4
+INSERT INTO `bcnm_loot` VALUES ('964','14685','1000','4'); -- KSHAMA_RING_NO_5
+
+-- beloved_of_the_atlantes (bcnmId 965, LootDropId 965)
+-- Source: LSB ee1f794 scripts/battlefields/Monarch_Linn/beloved_of_the_atlantes.lua content.loot
+INSERT INTO `bcnm_loot` VALUES ('965','678','10000','0'); -- CHUNK_OF_ALUMINUM_ORE
+INSERT INTO `bcnm_loot` VALUES ('965','678','10000','1'); -- CHUNK_OF_ALUMINUM_ORE
+INSERT INTO `bcnm_loot` VALUES ('965','678','10000','2'); -- CHUNK_OF_ALUMINUM_ORE
+INSERT INTO `bcnm_loot` VALUES ('965','678','10000','3'); -- CHUNK_OF_ALUMINUM_ORE
+INSERT INTO `bcnm_loot` VALUES ('965','0','9750','4'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('965','1842','250','4'); -- CLOUD_EVOKER
+INSERT INTO `bcnm_loot` VALUES ('965','0','6000','5'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('965','17133','1000','5'); -- CHANTERS_STAFF
+INSERT INTO `bcnm_loot` VALUES ('965','16965','1000','5'); -- KORYUKAGEMITSU
+INSERT INTO `bcnm_loot` VALUES ('965','18411','1000','5'); -- BUBOSO
+INSERT INTO `bcnm_loot` VALUES ('965','17468','1000','5'); -- RAISE_ROD
+INSERT INTO `bcnm_loot` VALUES ('965','0','3000','6'); -- NONE
+INSERT INTO `bcnm_loot` VALUES ('965','14682','1000','6'); -- KSHAMA_RING_NO_2
+INSERT INTO `bcnm_loot` VALUES ('965','14684','1000','6'); -- KSHAMA_RING_NO_3
+INSERT INTO `bcnm_loot` VALUES ('965','14683','1000','6'); -- KSHAMA_RING_NO_4
+INSERT INTO `bcnm_loot` VALUES ('965','14685','1000','6'); -- KSHAMA_RING_NO_5
+INSERT INTO `bcnm_loot` VALUES ('965','14687','1000','6'); -- KSHAMA_RING_NO_6
+INSERT INTO `bcnm_loot` VALUES ('965','13551','1000','6'); -- KSHAMA_RING_NO_8
+INSERT INTO `bcnm_loot` VALUES ('965','14686','1000','6'); -- KSHAMA_RING_NO_9
