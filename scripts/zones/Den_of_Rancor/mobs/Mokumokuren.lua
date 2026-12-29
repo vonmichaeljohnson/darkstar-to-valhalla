@@ -3,6 +3,7 @@
 --   NM: Mokumokuren
 -- Ported from LSB ee1f794: EXP_BONUS -100.
 -- Combined with feat/quests-ws-2 (#233): wsQuest Annals of Truth death callback.
+-- Mob id 17433006 from sql/mob_spawn_points.sql
 -----------------------------------
 require("scripts/globals/status");
 require("scripts/globals/keyitems");
