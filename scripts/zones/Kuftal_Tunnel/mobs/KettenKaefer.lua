@@ -1,11 +1,21 @@
 -----------------------------------
 -- Area: Kuftal Tunnel
---  MOB: Kettenkaefer
--- Involved in Quest: Weaponskill Trials (Annals of Truth)
--- Mob id 17490235 from sql/mob_spawn_points.sql
+--   NM: Kettenkaefer (spawn name KettenKaefer)
+-- Ported from LSB ee1f794: EXP_BONUS -100.
+-- Combined with feat/quests-ws-2 (#233): wsQuest Annals of Truth death callback.
 -----------------------------------
+require("scripts/globals/status");
 require("scripts/globals/keyitems");
 require("scripts/globals/ws_quest");
+
+-----------------------------------
+-- onMobInitialize
+-----------------------------------
+
+function onMobInitialize(mob)
+    mob:setMobMod(MOBMOD_IDLE_DESPAWN, 180);
+    mob:setMobMod(MOBMOD_EXP_BONUS, -100);
+end;
 
 -----------------------------------
 -- onMobDeath
