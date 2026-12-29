@@ -1,0 +1,24 @@
+{
+  "region": "derfland",
+  "stats": {
+    "groups": 9,
+    "spawns": 16,
+    "pools": 1,
+    "npcs": 63,
+    "files": 4,
+    "scripts": 0
+  },
+  "next_group": 19081,
+  "next_drop": 9000,
+  "zones": [
+    "Beadeaux",
+    "Beadeaux_[S]",
+    "Crawlers_Nest",
+    "Crawlers_Nest_[S]",
+    "Pashhow_Marshlands_[S]",
+    "Rolanberry_Fields",
+    "Rolanberry_Fields_[S]"
+  ],
+  "skipped_count": 617,
+  "scripts": []
+}
