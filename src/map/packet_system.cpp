@@ -955,6 +955,13 @@ void SmallPacket0x028(map_session_data_t* session, CCharEntity* PChar, CBasicPac
     uint8 container = RBUFB(data, (0x08));
     uint8    slotID = RBUFB(data, (0x09));
 
+    // Same class as #51 / SmallPacket0x029: invalid container ID must not reach getStorage().
+    if (container >= MAX_CONTAINER_ID)
+    {
+        ShowWarning(CL_YELLOW"SmallPacket0x028: invalid container %u\n" CL_RESET, container);
+        return;
+    }
+
     CItem* PItem = PChar->getStorage(container)->GetItem(slotID);
 
     if (PItem != nullptr && !PItem->isSubType(ITEM_LOCKED))
@@ -5202,6 +5209,13 @@ void SmallPacket0x0FA(map_session_data_t* session, CCharEntity* PChar, CBasicPac
     uint8  row = RBUFB(data, (0x0B));
     uint8  rotation = RBUFB(data, (0x0C));
 
+    // Same class as #51 / SmallPacket0x029: invalid container ID must not reach getStorage().
+    if (containerID >= MAX_CONTAINER_ID)
+    {
+        ShowWarning(CL_YELLOW"SmallPacket0x0FA: invalid container %u\n" CL_RESET, containerID);
+        return;
+    }
+
     CItemFurnishing* PItem = (CItemFurnishing*)PChar->getStorage(containerID)->GetItem(slotID);
 
     if (PItem != nullptr &&
@@ -5261,6 +5275,13 @@ void SmallPacket0x0FB(map_session_data_t* session, CCharEntity* PChar, CBasicPac
 
     uint8  slotID = RBUFB(data, (0x06));
     uint8 containerID = RBUFB(data, (0x07));
+
+    // Same class as #51 / SmallPacket0x029: invalid container ID must not reach getStorage().
+    if (containerID >= MAX_CONTAINER_ID)
+    {
+        ShowWarning(CL_YELLOW"SmallPacket0x0FB: invalid container %u\n" CL_RESET, containerID);
+        return;
+    }
 
     CItemContainer* PItemContainer = PChar->getStorage(containerID);
 
