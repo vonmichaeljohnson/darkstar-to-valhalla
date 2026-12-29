@@ -22,6 +22,12 @@ end;
 -----------------------------------
 
 function onTrigger(player,npc)
+    -- WotG mission 16
+    if (player:getCurrentMission(WOTG) == SANDSWEPT_MEMORIES) then
+        player:startEvent(146, player:getCampaignAllegiance(), 0, 0, 0, 0, 0, 0, 4095);
+        return;
+    end
+
 
     if (player:getCurrentMission(WOTG) == THE_QUEEN_OF_THE_DANCE) then
         if (player:getVar("QueenOfTheDance") == 0) then
@@ -47,6 +53,12 @@ end;
 -----------------------------------
 
 function onEventFinish(player,csid,option)
+    -- WotG mission 16
+    if (csid == 146 and player:getCurrentMission(WOTG) == SANDSWEPT_MEMORIES) then
+        player:completeMission(WOTG, SANDSWEPT_MEMORIES);
+        player:addMission(WOTG, NORTHLAND_EXPOSURE);
+    end
+
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
     if (csid == 0x0044) then

@@ -44,6 +44,13 @@ function onZoneIn(player,prevZone)
         end
         player:setVar("PlayerMainJob",0);
     end
+    -- WotG mission 15
+    if (cs == -1 and player:getCurrentMission(WOTG) == CROSSROADS_OF_TIME and prevZone == 81 and (player:getQuestStatus(CRYSTAL_WAR, HONOR_UNDER_FIRE) == QUEST_COMPLETED or
+        player:getQuestStatus(CRYSTAL_WAR, BONDS_THAT_NEVER_DIE) == QUEST_COMPLETED or
+        player:getQuestStatus(CRYSTAL_WAR, THE_FORBIDDEN_PATH) == QUEST_COMPLETED)) then
+        cs = 145;
+    end
+
     return cs;
 end;
 
@@ -68,6 +75,12 @@ end;
 -----------------------------------
 
 function onEventFinish(player,csid,option)
+    -- WotG mission 15
+    if (csid == 145 and player:getCurrentMission(WOTG) == CROSSROADS_OF_TIME) then
+        player:completeMission(WOTG, CROSSROADS_OF_TIME);
+        player:addMission(WOTG, SANDSWEPT_MEMORIES);
+    end
+
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
     if (csid == 0x003E) then
