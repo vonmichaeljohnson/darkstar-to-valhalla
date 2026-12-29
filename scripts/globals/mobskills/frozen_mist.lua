@@ -1,9 +1,9 @@
 ---------------------------------------------
 -- Frozen Mist
 -- Family: Ruszor
--- Description: Ice magical AoE. Additional Effect: Terror. Sets ice aura anim sub 1.
+-- Description: Ice magical AoE. Additional Effect: Terror. Physical-damage shield (ice aura).
 -- Source: LSB ee1f794 scripts/actions/mobskills/frozen_mist.lua (adapted to DSP API)
--- LSB special stoneskin (physical-only absorb) not fully ported — AnimationSub + plain stoneskin.
+-- LSB physical-only stoneskin (subType 1) -> DSP EFFECT_PHYSICAL_SHIELD power 1 (block physical).
 ---------------------------------------------
 require("scripts/globals/settings");
 require("scripts/globals/status");
@@ -22,10 +22,12 @@ function onMobWeaponSkill(target, mob, skill)
 
     MobStatusEffectMove(mob, target, EFFECT_TERROR, 1, 0, 30);
 
-    -- Ice aura marker (LSB setFinalAnimationSub(1)); physical-absorb stoneskin needs engine work
+    -- Ice aura (LSB AnimationSub 1) + physical block
     mob:AnimationSub(1);
     mob:delStatusEffectSilent(EFFECT_STONESKIN);
-    mob:addStatusEffect(EFFECT_STONESKIN, 1500, 0, 180);
+    mob:delStatusEffectSilent(EFFECT_PHYSICAL_SHIELD);
+    mob:delStatusEffectSilent(EFFECT_MAGIC_SHIELD);
+    mob:addStatusEffect(EFFECT_PHYSICAL_SHIELD, 1, 0, 180);
 
     return dmg;
 end;

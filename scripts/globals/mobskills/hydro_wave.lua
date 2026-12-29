@@ -1,9 +1,9 @@
 ---------------------------------------------
 -- Hydro Wave
 -- Family: Ruszor
--- Description: Water magical AoE. Removes 1 equipment piece. Sets water aura anim sub 2.
+-- Description: Water magical AoE. Removes 1 equipment piece. Magical-damage shield (water aura).
 -- Source: LSB ee1f794 scripts/actions/mobskills/hydro_wave.lua (adapted to DSP API)
--- Water-absorb aura handled by Ruszor mixin on LSB — not present in DSP; AnimationSub only.
+-- LSB magical-only stoneskin (subType 2) -> DSP EFFECT_MAGIC_SHIELD power 1 (block magic).
 ---------------------------------------------
 require("scripts/globals/settings");
 require("scripts/globals/status");
@@ -33,9 +33,12 @@ function onMobWeaponSkill(target, mob, skill)
         end
     end
 
+    -- Water aura (LSB AnimationSub 2) + magic block
     mob:AnimationSub(2);
     mob:delStatusEffectSilent(EFFECT_STONESKIN);
-    mob:addStatusEffect(EFFECT_STONESKIN, 1500, 0, 180);
+    mob:delStatusEffectSilent(EFFECT_PHYSICAL_SHIELD);
+    mob:delStatusEffectSilent(EFFECT_MAGIC_SHIELD);
+    mob:addStatusEffect(EFFECT_MAGIC_SHIELD, 1, 0, 180);
 
     return dmg;
 end;
