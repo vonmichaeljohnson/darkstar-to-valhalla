@@ -33,6 +33,7 @@ This file is part of DarkStar-server source code.
 #include <mutex>
 #include <bitset>
 
+#include "../auction_display.h"
 #include "battleentity.h"
 #include "petentity.h"
 
@@ -116,6 +117,7 @@ struct PetInfo_t
 
 struct AuctionHistory_t
 {
+    uint32		listingId = 0; // auction_house.id (0 when unknown)
     uint16		itemid;
     uint8		stack;
     uint32		price;
@@ -284,6 +286,8 @@ public:
     uint16            m_Costum;                     // карнавальный костюм персонажа (модель)
     uint16			  m_Monstrosity;				// Monstrosity model ID
     uint32			  m_AHHistoryTimestamp;			// Timestamp when last asked to view history
+    uint8             m_ahAskSlot = 0;              // last AH commission request (AH-SELL-1)
+    uint16            m_ahAskItem = 0;
     uint32            m_DeathCounter;               // Counter when you last died. This is set when you first login
     uint32            m_DeathTimestamp;             // Timestamp when death counter has been saved to database
 
@@ -323,6 +327,7 @@ public:
     int32 addMP(int32 mp) override;
 
     std::vector<GearSetMod_t> m_GearSetMods;		// The list of gear set mods currently applied to the character.
+    auction_display::Page m_ahDisplayPage;
     std::vector<AuctionHistory_t> m_ah_history;		// AH history list (в будущем нужно использовать UContainer)
 
     void SetPlayTime(uint32 playTime);				// Set playtime

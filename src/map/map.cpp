@@ -37,6 +37,8 @@ This file is part of DarkStar-server source code.
 
 #include "alliance.h"
 #include "ability.h"
+#include "utils/ah_cancel_inventory_adapter.h"
+#include "utils/ah_purchase_adapter.h"
 #include "utils/battleutils.h"
 #include "utils/charutils.h"
 #include "utils/chocoboracingutils.h"
@@ -174,6 +176,8 @@ int32 do_init(int32 argc, int8** argv)
     CmdHandler.init(luautils::LuaHandle);
     PacketParserInitialize();
     SqlHandle = Sql_Malloc();
+    ah_cancel::initIntegration();
+    ah_purchase::initIntegration();
 
     ShowStatus("do_init: sqlhandle is allocating");
     if (Sql_Connect(SqlHandle, map_config.mysql_login.c_str(),
@@ -262,6 +266,8 @@ int32 do_init(int32 argc, int8** argv)
 
     g_PBuff = new int8[map_config.buffer_size + 20];
     PTempBuff = new int8[map_config.buffer_size + 20];
+
+    ah_purchase::sweepMarket(); // AH-GIL-1: needs the database connection and managed handles
 
     ShowStatus("The map-server is " CL_GREEN"ready" CL_RESET" to work...\n");
     ShowMessage("=======================================================================\n");
@@ -725,6 +731,19 @@ int32 send_parse(int8 *buff, size_t* buffsize, sockaddr_in* from, map_session_da
     } while (PacketSize == static_cast<uint32>(-1));
     chocobo_playback::TraceOutgoing(*PChar, reinterpret_cast<uint8*>(buff + FFXI_HEADER_SIZE),
                                     *buffsize - FFXI_HEADER_SIZE);
+    if (map_config.ah_trace)
+    {
+        for (size_t offset = FFXI_HEADER_SIZE; offset < *buffsize; offset += 2 * (RBUFB(buff, offset + 1) & 0xFE))
+        {
+            if ((RBUFW(buff, offset) & 0x1FF) == 0x04C)
+            {
+                ShowInfo("AH trace tx actor=%u sub=%u ack=%u action=%02X slot=%02X result=%02X item=%u\n",
+                    PChar->id, RBUFW(buff, offset + 2), map_session_data->client_packet_id,
+                    RBUFB(buff, offset + 4), RBUFB(buff, offset + 5), RBUFB(buff, offset + 6),
+                    RBUFW(buff, offset + 0x28));
+            }
+        }
+    }
     PChar->erasePackets(packets);
 
     //Запись размера данных без учета заголовка
@@ -977,6 +996,13 @@ int32 map_config_default()
     map_config.ah_tax_rate_single = 1.0;
     map_config.ah_tax_rate_stacks = 0.5;
     map_config.ah_max_fee = 10000;
+    map_config.ah_cancel_ledger = 0;
+    map_config.ah_purchase_ledger = 0;
+    map_config.ah_readonly_pages = false;
+    map_config.ah_poc_writable = false;
+    map_config.ah_trace = false;
+    map_config.ah_unlimited_listings = false;
+    map_config.ah_listing_limit = 7;
     map_config.garden_day_matters       = false;
     map_config.garden_moonphase_matters = false;
     map_config.garden_pot_matters       = false;
@@ -1127,6 +1153,35 @@ int32 map_config_read(const int8* cfgName)
         else if (strcmp(w1, "ah_max_fee") == 0)
         {
             map_config.ah_max_fee = atoi(w2);
+        }
+        else if (strcmp(w1, "ah_purchase_ledger") == 0)
+        {
+            map_config.ah_purchase_ledger = atoi(w2) ? 1 : 0;
+        }
+        else if (strcmp(w1, "ah_cancel_ledger") == 0)
+        {
+            map_config.ah_cancel_ledger = atoi(w2) ? 1 : 0;
+        }
+        else if (strcmp(w1, "ah_readonly_pages") == 0)
+        {
+            map_config.ah_readonly_pages = config_switch(w2);
+        }
+        else if (strcmp(w1, "ah_poc_writable") == 0)
+        {
+            map_config.ah_poc_writable = config_switch(w2);
+        }
+        else if (strcmp(w1, "ah_trace") == 0)
+        {
+            map_config.ah_trace = config_switch(w2);
+        }
+        else if (strcmp(w1, "ah_unlimited_listings") == 0)
+        {
+            map_config.ah_unlimited_listings = config_switch(w2);
+        }
+        else if (strcmp(w1, "ah_listing_limit") == 0)
+        {
+            const int32 limit = atoi(w2);
+            map_config.ah_listing_limit = limit > 0 ? static_cast<uint32>(limit) : 0;
         }
         else if (strcmp(w1, "exp_rate") == 0)
         {

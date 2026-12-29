@@ -458,6 +458,11 @@
     <ClInclude Include="..\..\src\map\utils\chocoboracingutils.h" />
     <ClInclude Include="..\..\src\map\utils\racingpayloadcrypto.h" />
     <ClInclude Include="..\..\src\map\utils\fishingutils.h" />
+    <ClInclude Include="..\..\src\map\utils\ah_cancel_repository.h" />
+    <ClInclude Include="..\..\src\map\utils\ah_cancel_consumer.h" />
+    <ClInclude Include="..\..\src\map\utils\ah_cancel_inventory_adapter.h" />
+    <ClInclude Include="..\..\src\map\utils\ah_purchase_adapter.h" />
+    <ClInclude Include="..\..\src\map\utils\ah_purchase_repository.h" />
     <ClInclude Include="..\..\src\map\utils\gardenutils.h" />
     <ClInclude Include="..\..\src\map\utils\guildutils.h" />
     <ClInclude Include="..\..\src\map\utils\battlefieldutils.h" />
@@ -706,6 +711,11 @@
     <ClCompile Include="..\..\src\map\utils\chocoboracingutils.cpp" />
     <ClCompile Include="..\..\src\map\utils\racingpayloadcrypto.cpp" />
     <ClCompile Include="..\..\src\map\utils\fishingutils.cpp" />
+    <ClCompile Include="..\..\src\map\utils\ah_cancel_repository.cpp" />
+    <ClCompile Include="..\..\src\map\utils\ah_cancel_consumer.cpp" />
+    <ClCompile Include="..\..\src\map\utils\ah_cancel_inventory_adapter.cpp" />
+    <ClCompile Include="..\..\src\map\utils\ah_purchase_adapter.cpp" />
+    <ClCompile Include="..\..\src\map\utils\ah_purchase_repository.cpp" />
     <ClCompile Include="..\..\src\map\utils\gardenutils.cpp" />
     <ClCompile Include="..\..\src\map\utils\guildutils.cpp" />
     <ClCompile Include="..\..\src\map\utils\battlefieldutils.cpp" />
