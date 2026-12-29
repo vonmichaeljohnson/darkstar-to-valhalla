@@ -4443,6 +4443,18 @@ INSERT INTO `synth_recipes` VALUES (4332,1,0,0,0,0,0,0,0,70,113,4099,4241,1350,4
 INSERT INTO `synth_recipes` VALUES (4333,1,0,0,0,0,0,0,0,0,91,4098,4240,1353,9130,0,0,0,0,0,0,27390,27391,27391,27391,1,1,1,1); -- Bewitched Sune-ate/Voodoo Sune-ate
 INSERT INTO `synth_recipes` VALUES (4334,1,0,0,0,0,0,0,0,70,111,4098,4240,1352,4014,9058,9130,0,0,0,0,27390,27391,27391,27391,1,1,1,1); -- Bewitched Sune-ate/Voodoo Sune-ate
 
+
+-- BEGIN missing pre-SoA Bone recipes from LSB ee1f794 (8 rows)
+INSERT INTO `synth_recipes` VALUES (4493,1,0,0,90,0,0,40,0,0,0,4099,4241,760,760,760,1715,1835,0,0,0,10963,10963,10963,10963,1,1,1,1); -- Airmid's Gorget [ABYSSEA] (from LSB ID 54038)
+INSERT INTO `synth_recipes` VALUES (4494,1,0,0,100,0,0,0,0,60,0,4096,4238,654,735,1816,0,0,0,0,0,19741,19742,19742,19742,1,1,1,1); -- Handgonne [ABYSSEA] (from LSB ID 54566)
+INSERT INTO `synth_recipes` VALUES (4495,0,0,0,22,0,0,0,0,0,0,4100,4242,12966,0,0,0,0,0,0,0,880,850,850,850,1,1,2,2); -- Bone Leggings (desynth) (desynth) (from LSB ID 49953)
+INSERT INTO `synth_recipes` VALUES (4496,0,0,0,24,0,0,0,0,0,0,4100,4242,12834,0,0,0,0,0,0,0,817,880,850,850,3,1,1,2); -- Bone Subligar (desynth) (desynth) (from LSB ID 49955)
+INSERT INTO `synth_recipes` VALUES (4497,0,0,0,26,0,0,0,0,0,0,4100,4242,12582,0,0,0,0,0,0,0,880,868,893,893,1,1,1,1); -- Bone Harness (desynth) (desynth) (from LSB ID 49957)
+INSERT INTO `synth_recipes` VALUES (4498,0,0,0,39,0,0,0,0,0,0,4100,4242,17026,0,0,0,0,0,0,0,817,880,880,893,3,5,6,1); -- Bone Cudgel (desynth) (desynth) (from LSB ID 59935)
+INSERT INTO `synth_recipes` VALUES (4499,0,0,0,96,0,0,0,0,0,0,4100,4242,15813,0,0,0,0,0,0,0,5466,5466,5466,5466,1,1,1,1); -- Trumpet ring (desynth) [WOTG] (desynth) (from LSB ID 75525)
+INSERT INTO `synth_recipes` VALUES (4500,0,0,0,96,0,0,0,0,0,0,4100,4242,15814,0,0,0,0,0,0,0,5466,5466,5466,5466,1,1,1,1); -- Nereid ring (desynth) [WOTG] (desynth) (from LSB ID 75526)
+-- END missing pre-SoA Bone recipes
+
 -- INSERT INTO `synth_recipes` VALUES (ID,Type,KeyItem,AL,BO,CL,CK,GO,LE,SM,WD,Crystal,HQCrystal,I1,I2,I3,I4,I5,I6,I7,I8,R1,R2,R3,R4,Q1,Q2,Q3,Q4); -- template
 -- crystals = fire(4096,4238) ice(4097,4239) wind(4098,4240) earth(4099,4241) lightning(4100,4242) water(4101,4243) light(4102,4244) dark(4103,4245)
 
