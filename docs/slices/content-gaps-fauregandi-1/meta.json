@@ -1,0 +1,39 @@
+{
+  "region": "fauregandi",
+  "stats": {
+    "pools": 1,
+    "groups": 39,
+    "spawns": 71,
+    "npcs": 49,
+    "files": 4,
+    "scripts": 7
+  },
+  "next_group": 19142,
+  "next_drop": 9000,
+  "zones": [
+    "Beaucedine_Glacier",
+    "Beaucedine_Glacier_[S]",
+    "Castle_Zvahl_Baileys",
+    "Castle_Zvahl_Baileys_[S]",
+    "Castle_Zvahl_Keep",
+    "Castle_Zvahl_Keep_[S]",
+    "Dynamis-Beaucedine",
+    "Dynamis-Xarcabard",
+    "FeiYin",
+    "QuBia_Arena",
+    "Throne_Room",
+    "Throne_Room_[S]",
+    "Xarcabard",
+    "Xarcabard_[S]"
+  ],
+  "skipped_count": 1483,
+  "scripts": [
+    "scripts/zones/Dynamis-Xarcabard/mobs/Prototype_Eye.lua",
+    "scripts/zones/Xarcabard/mobs/Yilbegan.lua",
+    "scripts/zones/Xarcabard/mobs/Lord_Ruthven.lua",
+    "scripts/zones/Xarcabard/mobs/Feuerunke.lua",
+    "scripts/zones/Xarcabard/mobs/Erebus.lua",
+    "scripts/zones/Xarcabard/mobs/Gjenganger.lua",
+    "scripts/zones/Xarcabard/mobs/Gorehound.lua"
+  ]
+}
