@@ -76,6 +76,6 @@ Pool IDs already used include: **6695, 6996–6998, 7028, 7029, 7058, 7060**. Al
 | 2 | #51 | #178 | Complements draft #51 — `0x03A` container/null guard |
 | 3 | #83 | #180 | DSP CHOCOBO_LICENSE 138; refuse LSB 3072 mount gate |
 | 4 | #111 | #184 | Linux g++ portable HMAC probe qualified (84 vectors) |
-| 5 | #112 | — | Already on `main` (draft #113 closed into racing stack). Offline `test_betting_mutation.lua` **95/95** on current main. Remaining: live qualification only. |
-| 6 | #95 / draft #96 | — | Large open draft; do not compete. |
-| 9 | #55 / draft #106 | (next) | Bring handkerchief approach to fork as complement to draft #106. |
+| 5 | #112 | #186 | Already on `main` (draft #113). Offline receipt: mutation helper **95/95**. Live HOLD. |
+| 6 | #95 / draft #96 | — | Large open draft; do not compete this pass. |
+| 9 | #55 / draft #106 | #185 | Complements draft #106 — crying handkerchief on fork. |
