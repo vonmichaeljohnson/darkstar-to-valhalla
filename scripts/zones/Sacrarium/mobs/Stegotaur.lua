@@ -1,10 +1,9 @@
-
 -----------------------------------
--- Stegotaur
+-- Area: Sacrarium
+--  Mob: Stegotaur
 -----------------------------------
 
-
-
+mixins = { require("scripts/mixins/families/tauri") }
 
 -----------------------------------
 -- onMobSpawn Action

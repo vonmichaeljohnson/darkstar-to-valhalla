@@ -1,8 +1,9 @@
 -----------------------------------
 -- Area: Sacrarium
---  MOB: Teratotaur
+--  Mob: Teratotaur
 -----------------------------------
 
+mixins = { require("scripts/mixins/families/tauri") }
 
 -----------------------------------
 -- onMobSpawn Action

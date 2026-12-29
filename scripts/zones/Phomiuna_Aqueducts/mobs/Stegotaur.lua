@@ -1,7 +1,9 @@
 -----------------------------------
--- mob : Stegotaur
--- zone : Phomiuna_Aqueducts
+-- Area: Phomiuna Aqueducts
+--  Mob: Stegotaur
 -----------------------------------
+
+mixins = { require("scripts/mixins/families/tauri") }
 
 -----------------------------------
 -- onMobSpawn Action

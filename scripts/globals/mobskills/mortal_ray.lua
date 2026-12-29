@@ -12,6 +12,10 @@ require("scripts/globals/monstertpmoves");
 ---------------------------------------------
 
 function onMobSkillCheck(target,mob,skill)
+    -- Tauri family (240): Mortal Ray once per life (LSB ee1f794 tauri mixin).
+    if (mob:getFamily() == 240 and mob:getLocalVar("mortalRayUsed") == 1) then
+        return 1;
+    end
     return 0;
 end;
 
