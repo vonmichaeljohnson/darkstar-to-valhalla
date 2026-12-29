@@ -87,10 +87,11 @@ No prior `qa/REVIEW-LOG.md` existed, so every open fork PR is technically “new
 | #114 | `fix/nm-scripts-6` | `1b0a9d1e6bdcbc54e8dc32e83d59640adf75e7e3` | **PASS / READY** (kickback; Cloister dropped) |
 | #126 | `fix/nm-scripts-7` | `acc3d26020def03db6ae4ac355903fb67c8aeb6a` | **FAIL** (still based on `feat/quests-ws-2`; WS files present) |
 | #127 | `fix/nm-scripts-8` | `ae13ea31a6770537d7b2cd97d7f1dc733d227060` | **PASS / READY** (kickback; cut from main) |
-| #131 | `fix/nm-scripts-11` | `c44d0c101945bbd64f89c9d67c0c311e35004810` | **PASS / READY** (kickback; Cloister dropped) |
+| #131 | `fix/nm-scripts-11` | `c44d0c101945bbd64f89c9d67c0c311e35004810` | **FAIL** (still carries Cloister Prime diffs; duplicates open #165/#149) |
 
 ### Notes
 
 - **#207**: Contains upstream #274 head `617b9f04`; Halvung `coordinates[62]` 15 pts match LSB; merge-tree clean vs main + all open von upstream PRs; pairwise clean vs other HELM coord PRs.
 - **#209/#210/#211**: LSB coord/drop tables match; merge-tree clean; luac OK. #211 Newton `extracted[12]` weights sum 10000 incl. Red Rock 769 / Aluminum 678.
+- **#131**: Commit claims Cloister drop for #100/#165, but tip still diffs all 6 Cloister Prime scripts vs main (duplicates open #165/#149). Rebase unique NM-11 scripts onto clean `main` without Cloister commits.
 - **#126**: Cloister conflict fixed, but GitHub base remains `feat/quests-ws-2` and diff vs main still includes `ws_quest.lua` / WS NPC / slice SQL — duplicate of open quests-ws PRs. Fix: rebase unique NM-7 commits onto `main` (or stack parent that is already on the open upstream path without WS).
