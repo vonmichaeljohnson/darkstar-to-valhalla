@@ -1,9 +1,9 @@
 ---------------------------------------------
 -- Granite Skin
 -- Family: Wivre
--- Description: Defense Boost; LSB sets subpower 90 for frontal physical nullify.
+-- Description: Nullifies physical damage (LSB: frontal via DEFENSE_BOOST subpower; DSP has no frontal hook).
 -- Source: LSB ee1f794 scripts/actions/mobskills/granite_skin.lua (adapted to DSP API)
--- Frontal-nullify via subpower needs engine/effect support — setSubPower ported; verify live.
+-- Implemented with EFFECT_PHYSICAL_SHIELD (power 1 = block all physical) — existing DSP effect.
 ---------------------------------------------
 require("scripts/globals/settings");
 require("scripts/globals/status");
@@ -16,10 +16,7 @@ end;
 
 function onMobWeaponSkill(target, mob, skill)
     -- LSB TP-scales 60-120s; midpoint 90
-    skill:setMsg(MobBuffMove(mob, EFFECT_DEFENSE_BOOST, 0, 0, 90));
-    local effect = mob:getStatusEffect(EFFECT_DEFENSE_BOOST);
-    if (effect ~= nil) then
-        effect:setSubPower(90);
-    end
-    return EFFECT_DEFENSE_BOOST;
+    local typeEffect = EFFECT_PHYSICAL_SHIELD;
+    skill:setMsg(MobBuffMove(mob, typeEffect, 1, 0, 90));
+    return typeEffect;
 end;

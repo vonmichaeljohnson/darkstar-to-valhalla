@@ -1,15 +1,14 @@
 ---------------------------------------------
 -- Boiling Blood
 -- Family: Wivre
--- Description: Self Haste + Berserk.
+-- Description: Self Haste + Berserk (+50% ATK / -25% DEF).
 -- Source: LSB ee1f794 scripts/actions/mobskills/boiling_blood.lua (adapted to DSP API)
--- LSB Haste 2500 (25% /10000) -> DSP 1024-scale: floor(2500/10000*1024)=256
--- DSP EFFECT_BERSERK script is fixed ±25% (ignores power); LSB claimed +50% ATK.
+-- EFFECT_BERSERK is hard-coded +25% ATK in DSP; add ATTACK_BOOST +25% to reach +50%.
+-- Haste: LSB 2500/10000 -> DSP 256/1024.
 ---------------------------------------------
 require("scripts/globals/settings");
 require("scripts/globals/status");
 require("scripts/globals/monstertpmoves");
-require("scripts/globals/msg");
 ---------------------------------------------
 
 function onMobSkillCheck(target,mob,skill)
@@ -18,6 +17,7 @@ end;
 
 function onMobWeaponSkill(target, mob, skill)
     MobBuffMove(mob, EFFECT_HASTE, 256, 0, 180);
-    skill:setMsg(MobBuffMove(mob, EFFECT_BERSERK, 1, 0, 180));
+    MobBuffMove(mob, EFFECT_BERSERK, 1, 0, 180);
+    skill:setMsg(MobBuffMove(mob, EFFECT_ATTACK_BOOST, 25, 0, 180));
     return EFFECT_BERSERK;
 end;
