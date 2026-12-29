@@ -1,0 +1,33 @@
+{
+  "region": "sarutabaruta",
+  "stats": {
+    "groups": 4,
+    "spawns": 67,
+    "npcs": 37,
+    "files": 3,
+    "scripts": 8,
+    "pools": 0
+  },
+  "next_group": 19072,
+  "next_drop": 9000,
+  "zones": [
+    "Balgas_Dais",
+    "East_Sarutabaruta",
+    "Full_Moon_Fountain",
+    "Giddeus",
+    "Outer_Horutoto_Ruins",
+    "West_Sarutabaruta",
+    "West_Sarutabaruta_[S]"
+  ],
+  "skipped_count": 657,
+  "scripts": [
+    "scripts/zones/Balgas_Dais/mobs/Chest_OPlenty.lua",
+    "scripts/zones/Balgas_Dais/mobs/Coffer_OPlenty.lua",
+    "scripts/zones/West_Sarutabaruta/mobs/Yilbegan.lua",
+    "scripts/zones/West_Sarutabaruta/mobs/Orcus.lua",
+    "scripts/zones/West_Sarutabaruta/mobs/Farruca_Fly.lua",
+    "scripts/zones/West_Sarutabaruta/mobs/Jyeshtha.lua",
+    "scripts/zones/West_Sarutabaruta/mobs/Rummager_Beetle.lua",
+    "scripts/zones/West_Sarutabaruta/mobs/Raker_Bee.lua"
+  ]
+}
