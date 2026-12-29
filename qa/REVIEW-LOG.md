@@ -95,3 +95,19 @@ No prior `qa/REVIEW-LOG.md` existed, so every open fork PR is technically “new
 - **#209/#210/#211**: LSB coord/drop tables match; merge-tree clean; luac OK. #211 Newton `extracted[12]` weights sum 10000 incl. Red Rock 769 / Aluminum 678.
 - **#131**: Commit claims Cloister drop for #100/#165, but tip still diffs all 6 Cloister Prime scripts vs main (duplicates open #165/#149). Rebase unique NM-11 scripts onto clean `main` without Cloister commits.
 - **#126**: Cloister conflict fixed, but GitHub base remains `feat/quests-ws-2` and diff vs main still includes `ws_quest.lua` / WS NPC / slice SQL — duplicate of open quests-ws PRs. Fix: rebase unique NM-7 commits onto `main` (or stack parent that is already on the open upstream path without WS).
+
+
+## 2026-12-29 (round 4)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #126 | `fix/nm-scripts-7` | `291d5d816f355024de990be982ac132773cd607e` | **PASS / READY** (rebuilt off main) |
+| #131 | `fix/nm-scripts-11` | `44d1f7720e9c096f14fc000e5a584aae0d651fc6` | **PASS / READY** (rebuilt off main) |
+| #212 | `cursor/nm-scripts-12-489e` | `fae0f4823d2e9053adfe1f77fd12acfad24da933` | **PASS / READY** (new) |
+
+### Notes
+
+- **#126**: Base `main`; no WS/Cloister. Micholas pool 7201 / Odontotyrannus 7028; keep-row 7029; Bukki list 787; luac OK; merge-tree clean vs main + 181 open von upstream heads; pairwise clean vs #131/#212 and READY NM peers. UDMG/immunity/cmb fills on unique NM pools; Graoully.lua deferred to #140.
+- **#131**: Base `main`; zero Cloister paths. Keeper pool 7029 cmbDmgMult 150; keep-rows 7028/7201; luac OK; merge-tree clean; pairwise clean.
+- **#212**: 30 new Lua scripts only; MOD_UDMG* -100 (LSB /10000→DSP /100); skills 710/324/322 cited in `mob_skills.sql`; JobSpecialMix defaults; luac OK; merge-tree clean.
+- Other previously logged fork PRs: heads unchanged → no re-review. Never-logged open PRs left for later rounds (cost cap).
