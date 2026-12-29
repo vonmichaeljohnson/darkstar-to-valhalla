@@ -42,7 +42,6 @@ stock =
     0x1234,125069,   --Shell V    (Not Implemented yet)
     0x13CF,143451, --Crusade (RUN)
      0x13DA,96075,        -- LSB ee1f794
-     0x13EF,155925,        -- LSB ee1f794
 }
 showShop(player, STATIC, stock);
 end;
