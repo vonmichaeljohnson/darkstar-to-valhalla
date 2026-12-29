@@ -4447,6 +4447,21 @@ INSERT INTO `synth_recipes` VALUES (4334,1,0,0,0,0,0,0,0,70,111,4098,4240,1352,4
 -- crystals = fire(4096,4238) ice(4097,4239) wind(4098,4240) earth(4099,4241) lightning(4100,4242) water(4101,4243) light(4102,4244) dark(4103,4245)
 
 /*!40000 ALTER TABLE `synth_recipes` ENABLE KEYS */;
+
+-- BEGIN missing pre-Adoulin ≤90 Cloth recipes from LSB ee1f794 (12 rows)
+INSERT INTO `synth_recipes` VALUES (4431,1,0,0,0,58,0,9,0,0,0,4099,4241,822,827,827,828,828,2826,0,0,11340,11348,11348,11348,1,1,1,1); -- Salutary Robe [WOTG] (from LSB ID 32537)
+INSERT INTO `synth_recipes` VALUES (4432,1,0,0,0,65,0,52,0,0,0,4099,4241,752,822,828,829,829,0,0,0,12476,13843,13843,13843,1,1,1,1); -- Silk Hat (from LSB ID 33022)
+INSERT INTO `synth_recipes` VALUES (4433,1,2010,0,0,69,0,53,0,0,0,4099,4241,746,746,746,816,816,816,2128,0,2476,2476,2476,2476,6,12,12,12); -- Platinum Silk [TOAU] (from LSB ID 33046)
+INSERT INTO `synth_recipes` VALUES (4434,1,0,0,0,77,0,0,0,0,0,4098,4240,2150,2150,0,0,0,0,0,0,2649,2649,2649,2649,6,8,10,12); -- Colibri Fletchings [ABYSSEA] (from LSB ID 33548)
+INSERT INTO `synth_recipes` VALUES (4435,1,2011,0,0,77,0,0,0,0,0,4098,4240,2145,2150,2150,2150,2150,2150,2150,0,2649,2649,2649,2649,18,24,30,36); -- Colibri Fletchings [ABYSSEA] (from LSB ID 33551)
+INSERT INTO `synth_recipes` VALUES (4436,1,0,59,0,88,0,22,0,0,0,4099,4241,746,823,823,829,830,834,834,1133,13772,13773,13773,13773,1,1,1,1); -- Bloody Aketon [ROTZ] (from LSB ID 34042)
+INSERT INTO `synth_recipes` VALUES (4437,0,0,0,0,1,0,0,0,0,0,4098,4240,498,0,0,0,0,0,0,0,817,817,817,817,3,6,9,12); -- Yagudo Necklace (desynth) (desynth) (from LSB ID 30002)
+INSERT INTO `synth_recipes` VALUES (4438,0,0,0,0,25,0,0,0,0,0,4100,4242,14325,0,0,0,0,0,0,0,818,819,820,850,4,3,1,1); -- Seer's Slacks (desynth) [COP] (desynth) (from LSB ID 39960)
+INSERT INTO `synth_recipes` VALUES (4439,0,0,0,0,22,0,0,0,0,0,4100,4242,15207,0,0,0,0,0,0,0,1828,818,818,818,3,3,6,6); -- Trader's Chapeau (desynth) [COP] (desynth) (from LSB ID 49962)
+INSERT INTO `synth_recipes` VALUES (4440,0,0,0,0,24,0,0,0,0,0,4100,4242,15161,0,0,0,0,0,0,0,840,819,819,819,2,2,4,4); -- Noct Beret (desynth) [COP] (desynth) (from LSB ID 49968)
+INSERT INTO `synth_recipes` VALUES (4441,0,0,0,0,34,0,0,0,0,0,4100,4242,12970,0,0,0,0,0,0,0,818,819,819,819,1,7,8,8); -- Soil Kyahan (desynth) (desynth) (from LSB ID 49972)
+INSERT INTO `synth_recipes` VALUES (4442,0,0,0,0,25,0,0,0,0,0,4100,4242,12722,0,0,0,0,0,0,0,834,819,819,819,2,5,6,7); -- Bracers (desynth) (desynth) (from LSB ID 75533)
+-- END missing pre-Adoulin ≤90 Cloth recipes
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
