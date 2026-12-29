@@ -1,0 +1,27 @@
+{
+  "region": "norvallen",
+  "stats": {
+    "groups": 21,
+    "spawns": 48,
+    "npcs": 27,
+    "files": 3,
+    "pools": 0,
+    "scripts": 0
+  },
+  "next_group": 19103,
+  "next_drop": 9000,
+  "zones": [
+    "Batallia_Downs_[S]",
+    "Carpenters_Landing",
+    "Jugner_Forest_[S]",
+    "Middle_Delkfutts_Tower",
+    "Monastic_Cavern",
+    "Phanauet_Channel",
+    "Qulun_Dome",
+    "The_Eldieme_Necropolis",
+    "The_Eldieme_Necropolis_[S]",
+    "Upper_Delkfutts_Tower"
+  ],
+  "skipped_count": 510,
+  "scripts": []
+}

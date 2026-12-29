@@ -1,0 +1,52 @@
+-- Additive content gaps for region=norvallen
+-- Source: LandSandBoat ee1f794 YAML (+ pre-YAML SQL for pool/npc binary fields)
+-- DSP schema conversion only; no existing Valhalla rates/levels/stats modified.
+
+INSERT INTO `mob_spawn_points` VALUES (17121877,'Dirtyhanded_Gochakzuk','Dirtyhanded Gochakzuk',19082,180.102,6.744,14.099,25);
+INSERT INTO `mob_spawn_points` VALUES (17122036,'Eurytos','Eurytos',19083,250.209,7.394,29.623,183);
+INSERT INTO `mob_spawn_points` VALUES (17121743,'Ashmea_B_Greinner','Ashmea B Greinner',19084,201.451,7.699,47.987,79);
+INSERT INTO `mob_spawn_points` VALUES (17121789,'Allied_Mantelet','Allied Mantelet',19085,238.776,7.952,51.623,192);
+INSERT INTO `mob_spawn_points` VALUES (17121790,'Allied_Mantelet','Allied Mantelet',19085,210.794,7.575,51.744,192);
+INSERT INTO `mob_spawn_points` VALUES (17121791,'Allied_Mantelet','Allied Mantelet',19085,197.583,7.768,23.674,128);
+INSERT INTO `mob_spawn_points` VALUES (17121792,'Allied_Mantelet','Allied Mantelet',19085,202.828,7.500,0.151,96);
+INSERT INTO `mob_spawn_points` VALUES (17121793,'Allied_Mantelet','Allied Mantelet',19085,250.093,7.761,-1.587,32);
+INSERT INTO `mob_spawn_points` VALUES (17121794,'Allied_Mantelet','Allied Mantelet',19085,252.119,8.785,24.687,0);
+INSERT INTO `mob_spawn_points` VALUES (17121824,'Conqueror_Bakgodek','Conqueror Bakgodek',19086,221.024,7.259,56.538,226);
+INSERT INTO `mob_spawn_points` VALUES (17121844,'Deathlord_Rojgnoj','Deathlord Rojgnoj',19087,186.231,6.183,17.059,209);
+INSERT INTO `mob_spawn_points` VALUES (17121854,'Jagidbods_Warmachine','Jagidbods Warmachine',19088,221.389,9.492,71.452,38);
+INSERT INTO `mob_spawn_points` VALUES (17121878,'Gravemaker_Mesmerizer','Gravemaker Mesmerizer',19089,211.576,7.876,48.854,34);
+INSERT INTO `mob_spawn_points` VALUES (17121879,'Gravemaker_Mesmerizer','Gravemaker Mesmerizer',19089,221.095,7.990,57.018,239);
+INSERT INTO `mob_spawn_points` VALUES (17121880,'Gravemaker_Mesmerizer','Gravemaker Mesmerizer',19089,182.540,6.801,14.159,38);
+INSERT INTO `mob_spawn_points` VALUES (17121881,'Gravemaker_Mesmerizer','Gravemaker Mesmerizer',19089,205.122,7.668,165.429,53);
+INSERT INTO `mob_spawn_points` VALUES (17121882,'Gravemaker_Mesmerizer','Gravemaker Mesmerizer',19089,242.056,8.053,101.732,23);
+INSERT INTO `mob_spawn_points` VALUES (17121883,'Gravemaker_Mesmerizer','Gravemaker Mesmerizer',19089,200.089,7.426,-0.584,92);
+INSERT INTO `mob_spawn_points` VALUES (17121884,'Gravemaker_Mesmerizer','Gravemaker Mesmerizer',19089,215.595,7.984,44.342,1);
+INSERT INTO `mob_spawn_points` VALUES (17121885,'Gravemaker_Mesmerizer','Gravemaker Mesmerizer',19089,214.982,7.982,153.174,58);
+INSERT INTO `mob_spawn_points` VALUES (17121886,'Gravemaker_Mesmerizer','Gravemaker Mesmerizer',19089,247.591,8.023,99.971,23);
+INSERT INTO `mob_spawn_points` VALUES (17121899,'Iron_Bomb','Iron Bomb',19090,240.076,7.770,30.510,145);
+INSERT INTO `mob_spawn_points` VALUES (17121900,'Iron_Bomb','Iron Bomb',19090,226.412,7.845,6.922,157);
+INSERT INTO `mob_spawn_points` VALUES (17121901,'Iron_Bomb','Iron Bomb',19090,228.229,7.888,39.497,73);
+INSERT INTO `mob_spawn_points` VALUES (17121902,'Iron_Bomb','Iron Bomb',19090,225.048,7.937,8.098,152);
+INSERT INTO `mob_spawn_points` VALUES (17121903,'Iron_Bomb','Iron Bomb',19090,228.268,7.886,41.119,66);
+INSERT INTO `mob_spawn_points` VALUES (17121904,'Iron_Bomb','Iron Bomb',19090,226.664,7.793,7.065,151);
+INSERT INTO `mob_spawn_points` VALUES (17121905,'Confederate_Belfry','Confederate Belfry',19091,165.794,-0.275,38.058,15);
+INSERT INTO `mob_spawn_points` VALUES (17121906,'Orcish_Strongarm','Orcish Strongarm',19092,195.529,7.699,11.121,97);
+INSERT INTO `mob_spawn_points` VALUES (17121907,'Orcish_Strongarm','Orcish Strongarm',19092,195.521,7.699,10.977,99);
+INSERT INTO `mob_spawn_points` VALUES (17121908,'Orcish_Strongarm','Orcish Strongarm',19092,195.561,7.699,10.896,102);
+INSERT INTO `mob_spawn_points` VALUES (17121909,'Orcish_Strongarm','Orcish Strongarm',19092,195.834,7.699,11.282,99);
+INSERT INTO `mob_spawn_points` VALUES (17121910,'Orcish_Strongarm','Orcish Strongarm',19092,203.127,7.840,50.801,175);
+INSERT INTO `mob_spawn_points` VALUES (17121911,'Orcish_Strongarm','Orcish Strongarm',19092,210.569,7.828,43.947,176);
+INSERT INTO `mob_spawn_points` VALUES (17121912,'Orcish_Turret','Orcish Turret',19093,231.927,7.696,-3.525,174);
+INSERT INTO `mob_spawn_points` VALUES (17121925,'Shadowhorn','Shadowhorn',19094,228.662,7.629,6.370,125);
+INSERT INTO `mob_spawn_points` VALUES (17121965,'Fortification_NV88','Fortification',19095,209.714,8.062,23.838,0);
+INSERT INTO `mob_spawn_points` VALUES (17121966,'Fortification_NV88','Fortification',19095,228.176,7.902,39.276,0);
+INSERT INTO `mob_spawn_points` VALUES (17121967,'Fortification_NV88','Fortification',19095,240.030,7.751,30.532,0);
+INSERT INTO `mob_spawn_points` VALUES (17121968,'Fortification_NV88','Fortification',19095,225.048,7.641,8.099,0);
+INSERT INTO `mob_spawn_points` VALUES (17122037,'Gigas_Mercenary','Gigas Mercenary',19096,195.934,7.274,22.521,204);
+INSERT INTO `mob_spawn_points` VALUES (17122038,'Gigas_Mercenary','Gigas Mercenary',19096,248.194,7.524,40.323,173);
+INSERT INTO `mob_spawn_points` VALUES (17122048,'Excenmille_S','Excenmille S',19097,-71.997,-0.550,438.734,222);
+INSERT INTO `mob_spawn_points` VALUES (17113089,'Stag_Crab','Stag Crab',19098,1.000,1.000,1.000,0);
+INSERT INTO `mob_spawn_points` VALUES (17113090,'Spring_Pugil','Spring Pugil',19099,1.000,1.000,1.000,0);
+INSERT INTO `mob_spawn_points` VALUES (17113091,'Ferocious_Pugil','Ferocious Pugil',19100,1.000,1.000,1.000,0);
+INSERT INTO `mob_spawn_points` VALUES (17113092,'Thread_Leech_fished','Thread Leech',19101,1.000,1.000,1.000,0);
+INSERT INTO `mob_spawn_points` VALUES (17113093,'Huge_Leech','Huge Leech',19102,1.000,1.000,1.000,0);
