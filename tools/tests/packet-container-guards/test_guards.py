@@ -41,11 +41,11 @@ def main() -> int:
         if "MAX_CONTAINER_ID" not in body:
             print(f"FAIL: {name} missing MAX_CONTAINER_ID guard")
             return 1
-        # Guard must appear before first getStorage call.
+        # Guard must appear before the first real getStorage call (ignore comments).
         g = body.find("MAX_CONTAINER_ID")
-        s = body.find("getStorage(")
+        s = body.find("->getStorage(")
         if s < 0 or g < 0 or g > s:
-            print(f"FAIL: {name} must check MAX_CONTAINER_ID before getStorage()")
+            print(f"FAIL: {name} must check MAX_CONTAINER_ID before ->getStorage()")
             return 1
         if not re.search(r"return\s*;", body[g:s]):
             print(f"FAIL: {name} must return after invalid container check")
