@@ -111,3 +111,16 @@ No prior `qa/REVIEW-LOG.md` existed, so every open fork PR is technically “new
 - **#131**: Base `main`; zero Cloister paths. Keeper pool 7029 cmbDmgMult 150; keep-rows 7028/7201; luac OK; merge-tree clean; pairwise clean.
 - **#212**: 30 new Lua scripts only; MOD_UDMG* -100 (LSB /10000→DSP /100); skills 710/324/322 cited in `mob_skills.sql`; JobSpecialMix defaults; luac OK; merge-tree clean.
 - Other previously logged fork PRs: heads unchanged → no re-review. Never-logged open PRs left for later rounds (cost cap).
+
+
+## 2026-12-29 (round 5)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #213 | `cursor/nm-scripts-13-489e` | `084eb5b0775457fff640b4d8c474cc433dc93f4a` | **PASS / READY** |
+
+### Notes
+
+- **cmbDmgMult**: 9 rows only; each was schema-default **100** → 150 (Climbpix/Namtar/Peallaidh/Tros/Meww/Jody) or 200 (Bune/Onryo/Doman). No non-default Valhalla values overwritten. Roc pool **3376** left at deliberate **125** (also in nyzul slice).
+- **Exclusivity**: spawn/group audit — each edited pool only serves that NM name (Jody: two same-name spawns; Peallaidh field 3109 only — Nyzul `Peallaidh_NI` 5359 untouched). No slice collisions on the 9 pools.
+- Lua: quest/regime/title hooks retained; Dalham absent (clears #161); luac OK; merge-tree clean vs main + all open von upstream heads.
