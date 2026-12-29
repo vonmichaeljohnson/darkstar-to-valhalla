@@ -1,0 +1,33 @@
+{
+  "region": "ronfaure",
+  "stats": {
+    "groups": 31,
+    "spawns": 184,
+    "npcs": 53,
+    "files": 3,
+    "scripts": 7,
+    "pools": 0
+  },
+  "next_group": 19061,
+  "next_drop": 9000,
+  "zones": [
+    "Diorama_Abdhaljs-Ghelsba",
+    "East_Ronfaure",
+    "East_Ronfaure_[S]",
+    "Fort_Ghelsba",
+    "Horlais_Peak",
+    "King_Ranperres_Tomb",
+    "West_Ronfaure",
+    "Yughott_Grotto"
+  ],
+  "skipped_count": 789,
+  "scripts": [
+    "scripts/zones/East_Ronfaure/mobs/Yilbegan.lua",
+    "scripts/zones/East_Ronfaure/mobs/Krabkatoa.lua",
+    "scripts/zones/East_Ronfaure/mobs/Yacumama.lua",
+    "scripts/zones/East_Ronfaure/mobs/Capricornus.lua",
+    "scripts/zones/East_Ronfaure/mobs/Quagmire_Pugil.lua",
+    "scripts/zones/East_Ronfaure/mobs/Sunderclaw.lua",
+    "scripts/zones/Horlais_Peak/mobs/Coffer_OPlenty.lua"
+  ]
+}
