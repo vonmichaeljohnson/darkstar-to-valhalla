@@ -1,17 +1,31 @@
 -----------------------------------
--- EFFECT_UNDA (slice run-geo-jobs)
+--
+--    EFFECT_UNDA
+--    LSB *_MEVA mapped to Valhalla element *RES
+--
 -----------------------------------
 
 require("scripts/globals/status");
-require("scripts/globals/runefencer");
+
+-----------------------------------
+-- onEffectGain Action
+-----------------------------------
 
 function onEffectGain(target,effect)
-    RUNEFENCER.onRuneGain(target,effect);
+    target:addMod(MOD_FIRERES,effect:getPower());
 end;
+
+-----------------------------------
+-- onEffectTick Action
+-----------------------------------
 
 function onEffectTick(target,effect)
 end;
 
+-----------------------------------
+-- onEffectLose Action
+-----------------------------------
+
 function onEffectLose(target,effect)
-    RUNEFENCER.onRuneLose(target,effect);
+    target:delMod(MOD_FIRERES,effect:getPower());
 end;

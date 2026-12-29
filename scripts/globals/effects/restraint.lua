@@ -1,8 +1,11 @@
 -----------------------------------
 --
---
+--    EFFECT_RESTRAINT
+--    Power is accumulated by the ability script; clear on lose.
 --
 -----------------------------------
+
+require("scripts/globals/status");
 
 -----------------------------------
 -- onEffectGain Action
@@ -23,4 +26,5 @@ end;
 -----------------------------------
 
 function onEffectLose(target,effect)
+    target:delMod(MOD_ALL_WSDMG_FIRST_HIT,effect:getPower());
 end;

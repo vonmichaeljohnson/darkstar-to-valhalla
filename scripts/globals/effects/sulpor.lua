@@ -1,17 +1,31 @@
 -----------------------------------
--- EFFECT_SULPOR (slice run-geo-jobs)
+--
+--    EFFECT_SULPOR
+--    LSB *_MEVA mapped to Valhalla element *RES
+--
 -----------------------------------
 
 require("scripts/globals/status");
-require("scripts/globals/runefencer");
+
+-----------------------------------
+-- onEffectGain Action
+-----------------------------------
 
 function onEffectGain(target,effect)
-    RUNEFENCER.onRuneGain(target,effect);
+    target:addMod(MOD_WATERRES,effect:getPower());
 end;
+
+-----------------------------------
+-- onEffectTick Action
+-----------------------------------
 
 function onEffectTick(target,effect)
 end;
 
+-----------------------------------
+-- onEffectLose Action
+-----------------------------------
+
 function onEffectLose(target,effect)
-    RUNEFENCER.onRuneLose(target,effect);
+    target:delMod(MOD_WATERRES,effect:getPower());
 end;
