@@ -22,6 +22,14 @@ end;
 -----------------------------------
 
 function onTrigger(player,npc)
+    -- WotG mission 38
+    if (player:getCurrentMission(WOTG) == ADIEU__LILISETTE and (player:getQuestStatus(CRYSTAL_WAR, BONDS_OF_MYTHRIL) == QUEST_COMPLETED or
+        player:getQuestStatus(CRYSTAL_WAR, FACE_OF_THE_FUTURE) == QUEST_COMPLETED or
+        player:getQuestStatus(CRYSTAL_WAR, AT_JOURNEYS_END) == QUEST_COMPLETED)) then
+        player:startEvent(166, player:getCampaignAllegiance());
+        return;
+    end
+
 
     if (player:getCurrentMission(WOTG) == THE_QUEEN_OF_THE_DANCE) then
         if (player:getVar("QueenOfTheDance") == 0) then
@@ -47,6 +55,12 @@ end;
 -----------------------------------
 
 function onEventFinish(player,csid,option)
+    -- WotG mission 38
+    if (csid == 166 and player:getCurrentMission(WOTG) == ADIEU__LILISETTE) then
+        player:completeMission(WOTG, ADIEU__LILISETTE);
+        player:addMission(WOTG, BY_THE_FADING_LIGHT);
+    end
+
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
     if (csid == 0x0044) then

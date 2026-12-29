@@ -13,6 +13,8 @@ require("scripts/globals/titles");
 require("scripts/globals/quests");
 require("scripts/globals/settings");
 
+require("scripts/globals/missions");
+
 -----------------------------------
 -- onTrade Action
 -----------------------------------
@@ -30,6 +32,12 @@ end;
 -----------------------------------
 
 function onTrigger(player,npc)
+    -- WotG mission 35
+    if (player:getCurrentMission(WOTG) == FLIGHT_OF_THE_LION and (player:getQuestStatus(CRYSTAL_WAR, KNOT_QUITE_THERE) ~= QUEST_ACCEPTED or player:getVar("KnotQuiteThere") ~= 0)) then
+        player:startEvent(10, 98, 300, 200, 100, 0, 9240578, 0, 0);
+        return;
+    end
+
     if (player:getQuestStatus(CRYSTAL_WAR, KNOT_QUITE_THERE) == QUEST_ACCEPTED) then
         if (player:getVar("KnotQuiteThere") == 0) then
             player:startEvent(0x0069);
@@ -51,6 +59,12 @@ end;
 -----------------------------------
 
 function onEventFinish(player,csid,option)
+    -- WotG mission 35
+    if (csid == 10 and player:getCurrentMission(WOTG) == FLIGHT_OF_THE_LION) then
+        player:completeMission(WOTG, FLIGHT_OF_THE_LION);
+        player:addMission(WOTG, FALL_OF_THE_HAWK);
+    end
+
     -- printf("CSID:",csid);
     -- printf("RESULT:",option);
     if (csid == 0x0069) then
