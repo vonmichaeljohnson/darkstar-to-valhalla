@@ -4,6 +4,14 @@
 -----------------------------------
 
 require("scripts/globals/allyassist");
+require("scripts/mixins/families/khimaira");
+
+-----------------------------------
+-- onCriticalHit
+-----------------------------------
+function onCriticalHit(mob)
+    KhimairaMix.onCriticalHit(mob)
+end
 
 -----------------------------------
 -- onMobInitialize Action

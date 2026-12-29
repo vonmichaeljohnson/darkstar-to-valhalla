@@ -1,9 +1,17 @@
 -----------------------------------
 -- Area: Caedarva Mire
---  MOB: Khimaira
+--  Mob: Khimaira
 -----------------------------------
 
 require("scripts/globals/titles");
+require("scripts/mixins/families/khimaira");
+
+-----------------------------------
+-- onCriticalHit
+-----------------------------------
+function onCriticalHit(mob)
+    KhimairaMix.onCriticalHit(mob)
+end
 
 -----------------------------------
 -- onMobSpawn Action

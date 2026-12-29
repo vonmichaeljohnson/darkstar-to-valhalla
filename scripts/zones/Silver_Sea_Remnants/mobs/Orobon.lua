@@ -7,7 +7,12 @@
 -- the drop-chest call belongs here rather than in a shared/centralized hook.
 -----------------------------------
 require("scripts/globals/salvage")
+require("scripts/mixins/families/orobon")
 -----------------------------------
+function onCriticalHit(mob)
+    OrobonMix.onCriticalHit(mob)
+end
+
 function onMobDeath(mob, player, isKiller)
     salvageUtil.spawnTempChest(mob)
 end
