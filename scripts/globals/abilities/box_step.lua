@@ -177,6 +177,10 @@ function onUseAbility(player,target,ability,action)
             player:addStatusEffect(EFFECT_FINISHING_MOVE_1 - 1 + daze,1,0,7200);
         end;
 
+        if (player:hasStatusEffect(EFFECT_PRESTO)) then
+            player:delStatusEffect(EFFECT_PRESTO);
+        end
+
     else
         ability:setMsg(158);
     end
