@@ -4447,6 +4447,13 @@ INSERT INTO `synth_recipes` VALUES (4334,1,0,0,0,0,0,0,0,70,111,4098,4240,1352,4
 -- crystals = fire(4096,4238) ice(4097,4239) wind(4098,4240) earth(4099,4241) lightning(4100,4242) water(4101,4243) light(4102,4244) dark(4103,4245)
 
 /*!40000 ALTER TABLE `synth_recipes` ENABLE KEYS */;
+
+-- BEGIN missing pre-Adoulin ≤90 Leather recipes from LSB ee1f794 (4 rows)
+INSERT INTO `synth_recipes` VALUES (4443,1,2018,0,0,0,0,0,70,0,0,4103,4245,635,635,635,860,860,860,2129,4509,862,862,862,862,3,3,3,3); -- Behem. Leather [COP] (from LSB ID 43501)
+INSERT INTO `synth_recipes` VALUES (4444,1,2018,0,0,0,0,0,90,0,0,4103,4245,635,635,635,2129,2750,2750,2750,4509,2751,2751,2751,2751,3,3,3,3); -- Amphiptere Leather [WOTG] (from LSB ID 44058)
+INSERT INTO `synth_recipes` VALUES (4445,0,0,0,0,0,0,0,26,0,0,4100,4242,12698,0,0,0,0,0,0,0,817,850,848,651,3,2,1,2); -- Studded Gloves (desynth) (desynth) (from LSB ID 49950)
+INSERT INTO `synth_recipes` VALUES (4446,0,0,0,0,0,0,0,34,0,0,4100,4242,12994,0,0,0,0,0,0,0,818,818,848,848,2,3,1,2); -- Shoes (desynth) (desynth) (from LSB ID 75532)
+-- END missing pre-Adoulin ≤90 Leather recipes
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
