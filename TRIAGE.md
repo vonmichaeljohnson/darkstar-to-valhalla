@@ -72,10 +72,11 @@ Pool IDs already used include: **6695, 6996–6998, 7028, 7029, 7058, 7060**. Al
 | Rank | Upstream | Fork PR | Status |
 |------|----------|---------|--------|
 | — | triage | #176 | TRIAGE.md landed |
-| 1 | #60 | #177 | Garden two-Safe fail-closed guard + offline selection tests |
-| 2 | #51 | #178 | Complements draft #51 — `0x03A` container/null guard |
-| 3 | #83 | #180 | DSP CHOCOBO_LICENSE 138; refuse LSB 3072 mount gate |
-| 4 | #111 | #184 | Linux g++ portable HMAC probe qualified (84 vectors) |
-| 5 | #112 | #186 | Already on `main` (draft #113). Offline receipt: mutation helper **95/95**. Live HOLD. |
-| 6 | #95 / draft #96 | — | Large open draft; do not compete this pass. |
-| 9 | #55 / draft #106 | #185 | Complements draft #106 — crying handkerchief on fork. |
+| 1 | #60 | #177 | **Open.** Negatives except `-1` rejected; C++ harness exercises real `garden_debug_select.h` (pots unchanged on refuse). |
+| 2 | #51 | #178 | **Closed** — duplicates Sarthax draft #51 (comment-only delta). |
+| 3 | #83 | #180 | **Open.** MountID 0 → KI 138 only; MountID ≥ 1 keep `3072+MountID`. |
+| 4 | #111 | #184 | Linux HMAC probe; also upstream as sarthax#275. |
+| 5 | #112 | #186 | **Closed** — receipt only; code already on `main`. |
+| 6–7 | AH #88–#101 | — | **No fork PR.** Full draft stack #91–#105 covers offline work; #88 deferred; #101 needs owner decision. Do not rewrite drafts. |
+| 8 | #87 racing residual | — | **No fork PR.** Closed drafts #107–#116 are already ancestors of `main`. Remaining PHASE3C items (chocobucks, grandstand, city gates) are DAT/capture/live-blocked. Linux build uses `gensources.sh` → `sources.am` from vcxproj (not legacy `src/map/Makefile.in`). |
+| 9 | #55 / draft #106 | #185 | **Closed** — tree identical to draft #106. Handkerchief stays with Sarthax draft; guild-shop Lost Chick owners remain DAT-blocked. |
