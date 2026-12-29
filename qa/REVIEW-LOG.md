@@ -1,0 +1,47 @@
+# QA Review Log — vonmichaeljohnson/darkstar-to-valhalla → sarthax/darkstar-to-valhalla
+
+Reference: LSB `ee1f794` (`ee1f794dd35b3c721d4706fcfdf95dd07fe4675d`).
+Reviewer: QA cloud agent (review-only). Date: 2026-12-29.
+
+Legend: **PASS** = ready to upstream to sarthax `main`; **FAIL** = do not upstream; **READY** = PASS but `gh pr create` lacked permission.
+
+---
+
+## 2026-12-29
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #157 | `cursor/mobskills-15-0a32` | `58d54540b3d8d26c30dbea054590c271a6b2f8a6` | **PASS / READY** |
+| #159 | `cursor/mobskills-16-0a32` | `95ea8d5d66f0250eae0a280b06c7b436076e4850` | **FAIL** |
+| #108 | `fix/nm-scripts-2` | `3aadc36f970545fc9e60b66c48f0c12a05520219` | **FAIL** |
+| #112 | `fix/nm-scripts-5` | `8d0a7b41c81ca010db184d82fec252804010a253` | **FAIL** |
+| #114 | `fix/nm-scripts-6` | `7273988b1cb5db66dd7fd1af295ee51c7aced4d7` | **FAIL** |
+| #126 | `fix/nm-scripts-7` | `37dfe319d741b641271d3101a95f2ccbf29140c6` | **FAIL** |
+| #127 | `fix/nm-scripts-8` | `793bff0d90f9aeecea7bbff15686345bfee48ea8` | **FAIL** |
+| #131 | `fix/nm-scripts-11` | `bcf81cfb54612dcd32956aa659c54d841aa65060` | **FAIL** |
+| #193 | `cursor/helm-newton-coords-ec45` | `4d4dcbe4cd18795c01a4dadad262daf70ecdfd9c` | **PASS / READY** |
+| #201 | `cursor/helm-abyssea-npc-scripts-ec45` | `6a72a5135bcb9e2537c57d9fd91221e0eb3cd4f2` | **FAIL** |
+| upstream #170 | `feat/fishing-and-helm-lv90-gaps` | `92bf0a1f18e5015c3179f3f5b18ef0befacdc779` | **PASS** (already open as sarthax#170; update re-reviewed) |
+| #203 | `cursor/fix-instance-zoneout-crash-f1a9` | `1655a979ee894b259901d8dd8c37cf95680f079e` | **PASS / READY** |
+
+### Notes (PASS)
+
+- **#157**: SQL anim/aoe/radius/prepare/knockback match LSB for 819/820/1339/1698/1794/2104; luac OK; merge-tree clean vs `valhalla/main` + all 166 open von upstream heads. PR body still mentions 2157/2186/2221 but those are not in the diff (doc only).
+- **#193**: `coordinates[12]` matches LSB Newton points; merge-tree clean (complements upstream #274).
+- **#170 update** (`92bf0a1f`): Abyssea excav/logging drops + fishing gaps in `sql/*.sql`; NPC ids present in `npc_list`; luac OK; merge-tree clean. Already upstreamed.
+- **#203**: Matches LSB #6404 pattern (no eager `delete` in `DecreaseZoneCounter`; `ZoneServer` still reaps Failed/Completed+empty). Wipe-time uses `get_server_start_time()+elapsed` (DSP Lua convention). Regression test PASS. Full map compile not run here.
+
+### Notes (FAIL) — see final report for exact fixes
+
+- **#159 (-0a32)**: Duplicates open upstream #278; trebuchet fTP/shadows wrong; mucus_spread edits shared live skill 1317.
+- **#108/#112/#127 (-489e NM)**: Cannot open vs `main` without duplicating open stacked parents (WS quests / other NM batches); #112 Forger `MOD_DMG 7500` wrong for Valhalla `/100` scale (should be `75`).
+- **#114/#126/#131 (-489e NM)**: Claim stacked on upstream #165 but do not contain it; merge-tree **CONFLICT** on `Garuda_Prime` / `Titan_Prime`.
+- **#201 (-ec45)**: TextIDs left as `TODO(ID needs Claude lookup)` — must be resolved, not placeholders.
+
+### Other open fork PRs
+
+No prior `qa/REVIEW-LOG.md` existed, so every open fork PR is technically “newer than last review note.” This round covered the listed priority targets only (cost cap). Remaining open fork PRs are **UNREVIEWED** and need later rounds.
+
+### Upstream create attempts (2026-12-29)
+
+`gh pr create -R sarthax/darkstar-to-valhalla --base main --head vonmichaeljohnson:<branch>` → **Resource not accessible by integration** for #157, #193, #203. Listed as READY for Von to open.
