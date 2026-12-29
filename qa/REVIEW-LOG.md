@@ -45,3 +45,30 @@ No prior `qa/REVIEW-LOG.md` existed, so every open fork PR is technically “new
 ### Upstream create attempts (2026-12-29)
 
 `gh pr create -R sarthax/darkstar-to-valhalla --base main --head vonmichaeljohnson:<branch>` → **Resource not accessible by integration** for #157, #193, #203. Listed as READY for Von to open.
+
+
+## 2026-12-29 (round 2)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #205 | `cursor/helm-mining-coords-oldton-gusgen-ec45` | `1593c07f581bcc591183045c354d0f514e9e53f4` | **PASS / READY** |
+| #206 | `cursor/helm-mining-coords-yughott-ec45` | `bfb740ca854054f14241ed49208813b51d202724` | **PASS / READY** |
+| #159 | `cursor/mobskills-16-0a32` | `72d1af7334b801325afcc50075e9ee027cfcacad` | **PASS / READY** (kickback re-review) |
+| #204 | `cursor/mobskills-23-0a32` | `84468de9749fb412a59988a9212f3681dcf6b37d` | **PASS / READY** (new; no prior log entry) |
+| #108 | `fix/nm-scripts-2` | `3aadc36f970545fc9e60b66c48f0c12a05520219` | **SKIP** (no new commits since FAIL) |
+| #112 | `fix/nm-scripts-5` | `8d0a7b41c81ca010db184d82fec252804010a253` | **SKIP** (no new commits) |
+| #114 | `fix/nm-scripts-6` | `7273988b1cb5db66dd7fd1af295ee51c7aced4d7` | **SKIP** (no new commits) |
+| #126 | `fix/nm-scripts-7` | `37dfe319d741b641271d3101a95f2ccbf29140c6` | **SKIP** (no new commits) |
+| #127 | `fix/nm-scripts-8` | `793bff0d90f9aeecea7bbff15686345bfee48ea8` | **SKIP** (no new commits) |
+| #131 | `fix/nm-scripts-11` | `bcf81cfb54612dcd32956aa659c54d841aa65060` | **SKIP** (no new commits) |
+| #201 | — | — | closed; skipped |
+
+### Notes (PASS)
+
+- **#205 / #206**: Oldton/Gusgen/Yughott relocate coords match LSB ee1f794 helm `data.lua` exactly; luac OK; merge-tree clean vs main, each other, #193, and upstream #274.
+- **#159 kickback**: Stacked on upstream #278 (ancestor). Unique tip enables 2551/2552/2576/2578; Fistule spreads use separate scripts (1317/1319 untouched); colossal_slam matches LSB; trebuchet 1.6/1-shadow fixed on #278 base. merge-tree clean.
+- **#204**: petro_gaze SQL matches LSB (anim 183, cone 10, ready 3000); Tavnazia gate removed (LSB always allows); Ophanim/Amun/Blazing_Eruca lists enabled; incinerate already live in SQL. merge-tree clean.
+
+### Still FAIL from round 1 (unchanged heads)
+
+- NM kickbacks #108/#112/#114/#126/#127/#131 — no new commits after 4:20 PM kickbacks.
