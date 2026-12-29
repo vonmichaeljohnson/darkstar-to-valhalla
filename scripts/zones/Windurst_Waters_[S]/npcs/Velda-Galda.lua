@@ -4,16 +4,15 @@
 --  Type: Mission NPC
 -- @zone 94
 -- !pos 138.631 -3.112 61.658
--- WotG: Affairs of State (LSB 12 / DSP 11)
--- Events 178/179/180 from LSB ee1f794
+--
+-- Auto-Script: Requires Verification (Verified by Brawndo)
 -----------------------------------
 package.loaded["scripts/zones/Windurst_Waters_[S]/TextIDs"] = nil;
 -----------------------------------
-require("scripts/globals/missions");
+
 require("scripts/globals/keyitems");
-require("scripts/globals/settings");
-require("scripts/globals/wotg");
-require("scripts/globals/npc_util");
+require("scripts/globals/missions");
+require("scripts/zones/Windurst_Waters_[S]/TextIDs");
 
 -----------------------------------
 -- onTrade Action
@@ -27,24 +26,22 @@ end;
 -----------------------------------
 
 function onTrigger(player,npc)
-    local wotgMission = player:getCurrentMission(WOTG);
-    local wotgStatus = player:getVar("WotgStatus");
-
-    if (wotgMission == AFFAIRS_OF_STATE) then
-        if (wotgStatus == 0) then
-            player:startEvent(178, 3, 2);
-            return;
-        elseif (wotgStatus == 1) then
-            if (player:getVar("WotgOption") == 1) then
-                -- Spoke Windurst first — reminder
-                player:startEvent(180, 94, 7);
-            else
-                -- Spoke Bastok first — complete
-                player:startEvent(179, player:getCampaignAllegiance(), 0, 1);
-            end
-            return;
+    -- WotG mission 12
+    if (player:getCurrentMission(WOTG) == AFFAIRS_OF_STATE and player:getVar("Wotg12Status") == 0) then
+        player:startEvent(178, 3, 2);
+        return;
+    end
+    -- WotG mission 12
+    if (player:getCurrentMission(WOTG) == AFFAIRS_OF_STATE and player:getVar("Wotg12Status") == 1) then
+        if (player:getVar("Wotg12WindurstFirst") == 1) then
+            player:startEvent(180, 94, 7);
+        else
+            player:startEvent(179, player:getCampaignAllegiance(), 0, 1);
         end
-    elseif (wotgMission == BORNE_BY_THE_WIND) then
+        return;
+    end
+    -- WotG mission 13
+    if (player:getCurrentMission(WOTG) == BORNE_BY_THE_WIND) then
         player:startEvent(180, 94, 3);
         return;
     end
@@ -66,15 +63,22 @@ end;
 -----------------------------------
 
 function onEventFinish(player,csid,option)
-    -- printf("CSID: %u",csid);
-    -- printf("RESULT: %u",option);
-    if (csid == 178) then
-        player:setVar("WotgOption", 1); -- WindurstFirst
-        player:setVar("WotgStatus", 1);
-    elseif (csid == 179) then
-        npcUtil.giveKeyItem(player, COUNT_BORELS_LETTER);
+    -- WotG mission 12
+    if (csid == 178 and player:getCurrentMission(WOTG) == AFFAIRS_OF_STATE) then
+        player:setVar("Wotg12WindurstFirst", 1);
+        player:setVar("Wotg12Status", 1);
+    end
+    -- WotG mission 12
+    if (csid == 179 and player:getCurrentMission(WOTG) == AFFAIRS_OF_STATE) then
+        player:addKeyItem(COUNT_BORELS_LETTER);
+        player:messageSpecial(KEYITEM_OBTAINED, COUNT_BORELS_LETTER);
         player:completeMission(WOTG, AFFAIRS_OF_STATE);
         player:addMission(WOTG, BORNE_BY_THE_WIND);
-        wotgClearProgress(player);
+        player:setVar("Wotg12Status", 0);
+        player:setVar("Wotg12WindurstFirst", 0);
     end
+
+    -- printf("CSID: %u",csid);
+    -- printf("RESULT: %u",option);
 end;
+

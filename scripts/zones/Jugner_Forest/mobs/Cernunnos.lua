@@ -1,18 +1,12 @@
 -----------------------------------
 -- Area: Jugner Forest
--- Mob: Cernunnos
--- WotG: Daughter of a Knight (LSB 10 / DSP 9)
--- Mob id 17203677 from sql/mob_spawn_points.sql
+-- NM: Cernunnos (17203677)
+-- Ported from LandSandBoat ee1f794
 -----------------------------------
-
 require("scripts/globals/missions");
 
------------------------------------
--- onMobDeath
------------------------------------
-
 function onMobDeath(mob, player, isKiller)
-    if (player:getCurrentMission(WOTG) == DAUGHTER_OF_A_KNIGHT and player:getVar("WotgStatus") == 4) then
-        player:setVar("cernunnosDefeated", 1);
+    if (player ~= nil and player:getCurrentMission(WOTG) == DAUGHTER_OF_A_KNIGHT and player:getVar("Wotg10Status") == 4) then
+        player:setLocalVar("Wotg10Defeated", 1);
     end
 end;
