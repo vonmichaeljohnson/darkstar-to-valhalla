@@ -72,3 +72,25 @@ No prior `qa/REVIEW-LOG.md` existed, so every open fork PR is technically “new
 ### Still FAIL from round 1 (unchanged heads)
 
 - NM kickbacks #108/#112/#114/#126/#127/#131 — no new commits after 4:20 PM kickbacks.
+
+
+## 2026-12-29 (round 3)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #207 | `cursor/helm-mining-coords-halvung-ec45` | `14b9b7d84df16ec2bdb1591c2b7ce33a0b3395cf` | **PASS / READY** (stacked; contains #274) |
+| #209 | `cursor/helm-mining-coords-gustaberg-s-ec45` | `d92213f5f4aaa8721cda3ee66a5934fe081740c5` | **PASS / READY** |
+| #210 | `cursor/helm-mining-coords-palb-zeruhn-ifrit-ec45` | `9865fb248aa27e0178462fd3c361fa78bf83dcda` | **PASS / READY** |
+| #211 | `cursor/helm-mining-drops-newton-ec45` | `599bdee707e80870c9289393b2e9eb7011ec15bf` | **PASS / READY** |
+| #108 | `fix/nm-scripts-2` | `28f341ad2aa74588bf95bc1d5bb34f66951ce6c6` | **PASS / READY** (kickback; base `fix/nm-scripts-9` / upstream #255) |
+| #112 | `fix/nm-scripts-5` | `43f2e6f4ea9e733990f8f2782425c72e6270bfef` | **PASS / READY** (kickback; Forger MOD_DMG=75) |
+| #114 | `fix/nm-scripts-6` | `1b0a9d1e6bdcbc54e8dc32e83d59640adf75e7e3` | **PASS / READY** (kickback; Cloister dropped) |
+| #126 | `fix/nm-scripts-7` | `acc3d26020def03db6ae4ac355903fb67c8aeb6a` | **FAIL** (still based on `feat/quests-ws-2`; WS files present) |
+| #127 | `fix/nm-scripts-8` | `ae13ea31a6770537d7b2cd97d7f1dc733d227060` | **PASS / READY** (kickback; cut from main) |
+| #131 | `fix/nm-scripts-11` | `c44d0c101945bbd64f89c9d67c0c311e35004810` | **PASS / READY** (kickback; Cloister dropped) |
+
+### Notes
+
+- **#207**: Contains upstream #274 head `617b9f04`; Halvung `coordinates[62]` 15 pts match LSB; merge-tree clean vs main + all open von upstream PRs; pairwise clean vs other HELM coord PRs.
+- **#209/#210/#211**: LSB coord/drop tables match; merge-tree clean; luac OK. #211 Newton `extracted[12]` weights sum 10000 incl. Red Rock 769 / Aluminum 678.
+- **#126**: Cloister conflict fixed, but GitHub base remains `feat/quests-ws-2` and diff vs main still includes `ws_quest.lua` / WS NPC / slice SQL — duplicate of open quests-ws PRs. Fix: rebase unique NM-7 commits onto `main` (or stack parent that is already on the open upstream path without WS).
