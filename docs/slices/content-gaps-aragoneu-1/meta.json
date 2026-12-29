@@ -1,0 +1,39 @@
+{
+  "region": "aragoneu",
+  "stats": {
+    "groups": 1,
+    "spawns": 5,
+    "npcs": 39,
+    "files": 3,
+    "scripts": 13,
+    "pools": 0
+  },
+  "next_group": 19082,
+  "next_drop": 9000,
+  "zones": [
+    "Altar_Room",
+    "Castle_Oztroja",
+    "Castle_Oztroja_[S]",
+    "Garlaige_Citadel",
+    "Meriphataud_Mountains",
+    "Meriphataud_Mountains_[S]",
+    "Sauromugue_Champaign",
+    "Sauromugue_Champaign_[S]"
+  ],
+  "skipped_count": 283,
+  "scripts": [
+    "scripts/zones/Sauromugue_Champaign/mobs/Bashe.lua",
+    "scripts/zones/Sauromugue_Champaign/mobs/Yilbegan.lua",
+    "scripts/zones/Sauromugue_Champaign/mobs/Verthandi.lua",
+    "scripts/zones/Sauromugue_Champaign/mobs/Urd.lua",
+    "scripts/zones/Sauromugue_Champaign/mobs/Skuld.lua",
+    "scripts/zones/Sauromugue_Champaign/mobs/Aither.lua",
+    "scripts/zones/Sauromugue_Champaign/mobs/Deorc.lua",
+    "scripts/zones/Sauromugue_Champaign/mobs/Eorthe.lua",
+    "scripts/zones/Sauromugue_Champaign/mobs/Puretos.lua",
+    "scripts/zones/Sauromugue_Champaign/mobs/Pruina.lua",
+    "scripts/zones/Sauromugue_Champaign/mobs/Thunor.lua",
+    "scripts/zones/Sauromugue_Champaign/mobs/Lacus.lua",
+    "scripts/zones/Sauromugue_Champaign/mobs/Macro_Test.lua"
+  ]
+}
