@@ -4443,6 +4443,36 @@ INSERT INTO `synth_recipes` VALUES (4332,1,0,0,0,0,0,0,0,70,113,4099,4241,1350,4
 INSERT INTO `synth_recipes` VALUES (4333,1,0,0,0,0,0,0,0,0,91,4098,4240,1353,9130,0,0,0,0,0,0,27390,27391,27391,27391,1,1,1,1); -- Bewitched Sune-ate/Voodoo Sune-ate
 INSERT INTO `synth_recipes` VALUES (4334,1,0,0,0,0,0,0,0,70,111,4098,4240,1352,4014,9058,9130,0,0,0,0,27390,27391,27391,27391,1,1,1,1); -- Bewitched Sune-ate/Voodoo Sune-ate
 
+
+-- BEGIN missing pre-SoA Gold recipes from LSB ee1f794 (26 rows)
+INSERT INTO `synth_recipes` VALUES (4444,1,0,0,0,0,0,19,0,0,0,4096,4238,650,13003,0,0,0,0,0,0,14139,14140,14140,14140,1,1,1,1); -- Bastokan Leggings [ROTZ] (from LSB ID 20528)
+INSERT INTO `synth_recipes` VALUES (4445,1,0,0,0,0,0,35,0,0,0,4099,4241,1766,13456,0,0,0,0,0,0,15801,15802,15802,15802,1,1,1,1); -- Tigereye Ring [TOAU] (from LSB ID 21517)
+INSERT INTO `synth_recipes` VALUES (4446,1,1994,0,0,0,0,57,0,0,0,4096,4238,653,653,2853,0,0,0,0,0,19046,19047,19047,19047,1,1,1,1); -- Reaver Grip [WOTG] (from LSB ID 22555)
+INSERT INTO `synth_recipes` VALUES (4447,1,0,0,0,0,0,63,0,53,31,4096,4238,664,717,2749,2749,2767,0,0,0,18764,18764,18764,18764,1,1,1,1); -- Oberon's Knuckles [WOTG] (from LSB ID 23011)
+INSERT INTO `synth_recipes` VALUES (4448,1,0,0,0,45,0,94,0,0,37,4096,4238,653,671,717,746,754,810,810,1996,187,187,187,187,1,1,1,1); -- Buckler Plaque [COP] (from LSB ID 24523)
+INSERT INTO `synth_recipes` VALUES (4449,1,0,0,0,0,0,103,0,0,0,4096,4238,755,758,765,1977,2275,2275,0,0,10410,10411,10411,10411,1,1,1,1); -- Ugol Salade [ABYSSEA] (from LSB ID 25013)
+INSERT INTO `synth_recipes` VALUES (4450,1,0,0,0,0,0,103,40,0,0,4099,4241,766,766,2418,2570,15339,0,0,0,10353,10358,10358,10358,1,1,1,1); -- Hexed Gambieras [ABYSSEA] (from LSB ID 25014)
+INSERT INTO `synth_recipes` VALUES (4451,1,0,0,0,0,0,108,39,0,0,4099,4241,766,2418,2570,14010,0,0,0,0,10303,10308,10308,10308,1,1,1,1); -- Hexed Gauntlets [ABYSSEA] (from LSB ID 25027)
+INSERT INTO `synth_recipes` VALUES (4452,1,0,0,0,30,0,110,0,0,0,4099,4241,766,766,766,1445,1700,2418,14382,0,10240,10245,10245,10245,1,1,1,1); -- Hexed Haubert [ABYSSEA] (from LSB ID 25028)
+INSERT INTO `synth_recipes` VALUES (4453,0,0,0,0,0,0,29,0,0,0,4100,4242,12433,0,0,0,0,0,0,0,649,850,650,650,1,1,1,1); -- Brass Mask (desynth) (desynth) (from LSB ID 29944)
+INSERT INTO `synth_recipes` VALUES (4454,0,0,0,0,0,0,85,0,0,0,4100,4242,13352,0,0,0,0,0,0,0,786,786,746,746,1,1,1,2); -- Ruby Earring (desynth) [ROTZ] (desynth) (from LSB ID 29955)
+INSERT INTO `synth_recipes` VALUES (4455,0,0,0,0,0,0,100,0,0,0,4100,4242,2357,0,0,0,0,0,0,0,1227,1227,2275,2275,1,3,1,2); -- Medusa's Armlet (desynth) [TOAU] (desynth) (from LSB ID 29977)
+INSERT INTO `synth_recipes` VALUES (4456,0,0,0,0,0,0,85,0,0,0,4100,4242,13357,0,0,0,0,0,0,0,813,813,746,746,1,1,1,2); -- Angel's Earring (desynth) [ROTZ] (desynth) (from LSB ID 75515)
+INSERT INTO `synth_recipes` VALUES (4457,0,0,0,0,0,0,85,0,0,0,4100,4242,13414,0,0,0,0,0,0,0,813,813,746,746,1,1,1,2); -- Heavens_Earring_Desynth [ROTZ] (desynth) (from LSB ID 75520)
+INSERT INTO `synth_recipes` VALUES (4458,0,0,0,0,0,0,85,0,0,0,4100,4242,14719,0,0,0,0,0,0,0,813,813,746,746,1,1,1,2); -- Heavens_Earring_+1_Desynth [ROTZ] (desynth) (from LSB ID 75521)
+INSERT INTO `synth_recipes` VALUES (4459,0,0,0,0,0,0,57,0,0,0,4100,4242,14018,0,0,0,0,0,0,0,653,653,745,745,1,2,1,1); -- Gigas Bracelets (desynth) (desynth) (from LSB ID 75534)
+INSERT INTO `synth_recipes` VALUES (4460,0,0,0,0,0,0,69,0,0,0,4100,4242,16618,0,0,0,0,0,0,0,744,744,651,745,1,1,1,1); -- Mailbreaker +1 (desynth) (desynth) (from LSB ID 75536)
+INSERT INTO `synth_recipes` VALUES (4461,0,0,0,0,0,0,85,0,0,0,4100,4242,13318,0,0,0,0,0,0,0,789,789,746,746,1,1,1,2); -- Topaz Earring (desynth) [ROTZ] (desynth) (from LSB ID 75551)
+INSERT INTO `synth_recipes` VALUES (4462,0,0,0,0,0,0,85,0,0,0,4100,4242,13351,0,0,0,0,0,0,0,785,785,746,746,1,1,1,2); -- Emerald Earring (desynth) [ROTZ] (desynth) (from LSB ID 75552)
+INSERT INTO `synth_recipes` VALUES (4463,0,0,0,0,0,0,85,0,0,0,4100,4242,13354,0,0,0,0,0,0,0,804,804,746,746,1,1,1,2); -- Spinel Earring (desynth) [ROTZ] (desynth) (from LSB ID 75554)
+INSERT INTO `synth_recipes` VALUES (4464,0,0,0,0,0,0,85,0,0,0,4100,4242,13356,0,0,0,0,0,0,0,812,812,746,746,1,1,1,2); -- Death Earring (desynth) [ROTZ] (desynth) (from LSB ID 75555)
+INSERT INTO `synth_recipes` VALUES (4465,0,0,0,0,0,0,93,0,0,0,4100,4242,13466,0,0,0,0,0,0,0,747,747,747,747,1,1,2,2); -- Orichalcum Ring (desynth) [ROTZ] (desynth) (from LSB ID 75556)
+INSERT INTO `synth_recipes` VALUES (4466,0,0,0,0,0,0,9,0,0,0,4100,4242,12527,0,0,0,0,0,0,0,648,648,650,650,1,1,1,1); -- Circlet +1 (desynth) (desynth) (from LSB ID 75558)
+INSERT INTO `synth_recipes` VALUES (4467,0,0,0,0,0,0,10,0,0,0,4100,4242,12528,0,0,0,0,0,0,0,649,650,850,850,1,1,1,2); -- Brass Cap +1 (desynth) (desynth) (from LSB ID 75560)
+INSERT INTO `synth_recipes` VALUES (4468,0,0,0,0,0,0,14,0,0,0,4100,4242,13027,0,0,0,0,0,0,0,649,650,850,850,1,1,1,2); -- Brass Leggings +1 (desynth) (desynth) (from LSB ID 75562)
+INSERT INTO `synth_recipes` VALUES (4469,0,0,0,0,0,0,37,0,0,0,4100,4242,2545,0,0,0,0,0,0,0,650,2536,745,745,1,1,1,1); -- Lynx Collar (desynth) [WOTG] (desynth) (from LSB ID 75569)
+-- END missing pre-SoA Gold recipes
+
 -- INSERT INTO `synth_recipes` VALUES (ID,Type,KeyItem,AL,BO,CL,CK,GO,LE,SM,WD,Crystal,HQCrystal,I1,I2,I3,I4,I5,I6,I7,I8,R1,R2,R3,R4,Q1,Q2,Q3,Q4); -- template
 -- crystals = fire(4096,4238) ice(4097,4239) wind(4098,4240) earth(4099,4241) lightning(4100,4242) water(4101,4243) light(4102,4244) dark(4103,4245)
 
