@@ -1,0 +1,23 @@
+{
+  "region": "kuzotz",
+  "stats": {
+    "npcs": 30,
+    "files": 1,
+    "pools": 0,
+    "groups": 0,
+    "spawns": 0,
+    "scripts": 0
+  },
+  "next_group": 19030,
+  "next_drop": 9000,
+  "zones": [
+    "Chamber_of_Oracles",
+    "Cloister_of_Tremors",
+    "Eastern_Altepa_Desert",
+    "Quicksand_Caves",
+    "Rabao",
+    "Western_Altepa_Desert"
+  ],
+  "skipped_count": 259,
+  "scripts": []
+}
