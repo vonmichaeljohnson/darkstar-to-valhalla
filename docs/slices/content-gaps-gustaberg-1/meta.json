@@ -1,0 +1,25 @@
+{
+  "region": "gustaberg",
+  "stats": {
+    "groups": 7,
+    "spawns": 15,
+    "npcs": 38,
+    "files": 3,
+    "pools": 0,
+    "scripts": 0
+  },
+  "next_group": 19068,
+  "next_drop": 9000,
+  "zones": [
+    "Dangruf_Wadi",
+    "Korroloka_Tunnel",
+    "North_Gustaberg",
+    "North_Gustaberg_[S]",
+    "Palborough_Mines",
+    "South_Gustaberg",
+    "Waughroon_Shrine",
+    "Zeruhn_Mines"
+  ],
+  "skipped_count": 1051,
+  "scripts": []
+}
