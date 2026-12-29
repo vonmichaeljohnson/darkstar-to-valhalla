@@ -1,0 +1,34 @@
+{
+  "region": "tavnazia",
+  "stats": {
+    "groups": 10,
+    "spawns": 31,
+    "npcs": 61,
+    "files": 3,
+    "scripts": 3,
+    "pools": 0
+  },
+  "next_group": 19020,
+  "next_drop": 9000,
+  "zones": [
+    "Abyssea-Attohwa",
+    "Abyssea-Uleguerand",
+    "Attohwa_Chasm",
+    "Bibiki_Bay",
+    "Dynamis-Tavnazia",
+    "Lufaise_Meadows",
+    "Manaclipper",
+    "Misareaux_Coast",
+    "Phomiuna_Aqueducts",
+    "Riverne-Site_A01",
+    "Riverne-Site_B01",
+    "Sacrarium",
+    "Uleguerand_Range"
+  ],
+  "skipped_count": 234,
+  "scripts": [
+    "scripts/zones/Bibiki_Bay/mobs/Dalham.lua",
+    "scripts/zones/Bibiki_Bay/mobs/Shen.lua",
+    "scripts/zones/Bibiki_Bay/mobs/Shens_Filtrate.lua"
+  ]
+}
