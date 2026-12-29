@@ -107,6 +107,11 @@ ABILITY_CORSAIRS_ROLL      = 98;
 ABILITY_PUPPET_ROLL        = 99;
 ABILITY_DANCERS_ROLL       = 100;
 ABILITY_SCHOLARS_ROLL      = 101;
+ABILITY_BOLTERS_ROLL       = 102;
+ABILITY_CASTERS_ROLL       = 103;
+ABILITY_COURSERS_ROLL      = 104;
+ABILITY_BLITZERS_ROLL      = 105;
+ABILITY_TACTICIANS_ROLL    = 106;
 ABILITY_DOUBLE_UP          = 107;
 ABILITY_QUICK_DRAW         = 108;
 ABILITY_FIRE_SHOT          = 109;
@@ -469,7 +474,7 @@ function checkForElevenRoll(caster)
     local effects = caster:getStatusEffects()
     for _,effect in ipairs(effects) do
         if (effect:getType() >= EFFECT_FIGHTERS_ROLL and
-            effect:getType() <= EFFECT_SCHOLARS_ROLL and
+            effect:getType() <= EFFECT_ALLIES_ROLL and
             effect:getSubPower() == 11) then
             return true
         end
