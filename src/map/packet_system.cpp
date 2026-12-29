@@ -2358,6 +2358,7 @@ static void HandleAuctionDisplay(CCharEntity* PChar, auction_display::Request re
                 return;
             }
             PChar->m_ah_history.clear();
+            ah_cancel::sweepSeller(PChar); // grants returns still owed from earlier cancels (no-op unless ah_cancel_ledger=1)
             if (map_config.ah_poc_writable)
             {
                 for (size_t slot = 0; slot < auction_display::NativeSlots; ++slot)
@@ -2809,6 +2810,34 @@ void SmallPacket0x04E(map_session_data_t* session, CCharEntity* PChar, CBasicPac
             const uint16 itemId = displayed->item;
             const uint8 stack = displayed->stack;
             const uint32 price = displayed->price;
+            if (map_config.ah_cancel_ledger)
+            {
+                // Integrated path: the paged display supplies the real listing id; the ledger makes the cancel atomic and recoverable.
+                AuctionHistory_t cancelRequest{};
+                cancelRequest.itemid    = itemId;
+                cancelRequest.stack     = stack;
+                cancelRequest.price     = price;
+                cancelRequest.listingId = listingId;
+                const ah_cancel::CancelResult ledgerResult = ah_cancel::cancelListing(PChar, cancelRequest);
+                if (ledgerResult == ah_cancel::CancelResult::Returned || ledgerResult == ah_cancel::CancelResult::Pending)
+                {
+                    auction_display::cancellationSucceeded(page, slotid, listingId);
+                    if (map_config.ah_trace)
+                        ShowInfo("AH trace cancel actor=%u slot=%02X listing=%u result=success ledger=%s\n",
+                            PChar->id, slotid, listingId,
+                            ledgerResult == ah_cancel::CancelResult::Returned ? "returned" : "pending");
+                    PChar->pushPacket(auction_display::parcel(action, slotid, 0, page));
+                    PChar->pushPacket(new CInventoryFinishPacket());
+                    break;
+                }
+                page.markDirty();
+                if (map_config.ah_trace)
+                    ShowInfo("AH trace cancel actor=%u slot=%02X listing=%u result=refused reason=ledger-%s\n",
+                        PChar->id, slotid, listingId,
+                        ledgerResult == ah_cancel::CancelResult::Unresolved ? "unresolved" : "refused");
+                PChar->pushPacket(auction_display::parcel(action, slotid, 0xE5, page, PChar->GetName()));
+                break;
+            }
             bool isAutoCommitOn = Sql_GetAutoCommit(SqlHandle);
             const char* transactionFailure = "transaction-start-failed";
             if (Sql_SetAutoCommit(SqlHandle, false) && Sql_TransactionStart(SqlHandle))
