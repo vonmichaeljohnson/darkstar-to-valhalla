@@ -22,6 +22,14 @@ end;
 -----------------------------------
 
 function onTrigger(player,npc)
+    -- WotG mission 26
+    if (player:getCurrentMission(WOTG) == FATE_IN_HAZE and (player:getQuestStatus(CRYSTAL_WAR, WHAT_PRICE_LOYALTY) == QUEST_COMPLETED or
+        player:getQuestStatus(CRYSTAL_WAR, BLOOD_OF_HEROES) == QUEST_COMPLETED or
+        player:getQuestStatus(CRYSTAL_WAR, HOWL_FROM_THE_HEAVENS) == QUEST_COMPLETED)) then
+        player:startEvent(151, player:getCampaignAllegiance(), 0, 1, 0);
+        return;
+    end
+
 
     if (player:getCurrentMission(WOTG) == THE_QUEEN_OF_THE_DANCE) then
         if (player:getVar("QueenOfTheDance") == 0) then
@@ -47,6 +55,12 @@ end;
 -----------------------------------
 
 function onEventFinish(player,csid,option)
+    -- WotG mission 26
+    if (csid == 151 and player:getCurrentMission(WOTG) == FATE_IN_HAZE) then
+        player:setVar("Wotg26Status", 1);
+        player:setPos(100.801, 1, 103.211, 31, 80);
+    end
+
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
     if (csid == 0x0044) then

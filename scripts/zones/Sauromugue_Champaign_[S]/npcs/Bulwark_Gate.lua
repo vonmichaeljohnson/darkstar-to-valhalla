@@ -13,6 +13,8 @@ require("scripts/globals/titles");
 require("scripts/globals/quests");
 require("scripts/globals/settings");
 
+require("scripts/globals/missions");
+
 -----------------------------------
 -- onTrade Action
 -----------------------------------
@@ -30,6 +32,12 @@ end;
 -----------------------------------
 
 function onTrigger(player,npc)
+    -- WotG mission 27
+    if (player:getCurrentMission(WOTG) == THE_SCENT_OF_BATTLE and (player:getQuestStatus(CRYSTAL_WAR, KNOT_QUITE_THERE) ~= QUEST_ACCEPTED or player:getVar("KnotQuiteThere") ~= 0)) then
+        player:startEvent(9, 98, 5, 0, 0, -1611137537, -41990202, 3, 1);
+        return;
+    end
+
     if (player:getQuestStatus(CRYSTAL_WAR, KNOT_QUITE_THERE) == QUEST_ACCEPTED) then
         if (player:getVar("KnotQuiteThere") == 0) then
             player:startEvent(0x0069);
@@ -51,6 +59,12 @@ end;
 -----------------------------------
 
 function onEventFinish(player,csid,option)
+    -- WotG mission 27
+    if (csid == 9 and player:getCurrentMission(WOTG) == THE_SCENT_OF_BATTLE) then
+        player:completeMission(WOTG, THE_SCENT_OF_BATTLE);
+        player:addMission(WOTG, ANOTHER_WORLD);
+    end
+
     -- printf("CSID:",csid);
     -- printf("RESULT:",option);
     if (csid == 0x0069) then

@@ -44,6 +44,19 @@ function onZoneIn(player,prevZone)
         end
         player:setVar("PlayerMainJob",0);
     end
+    -- WotG mission 26
+    if (cs == -1 and player:getCurrentMission(WOTG) == FATE_IN_HAZE and player:getVar("Wotg26Status") == 1 and (player:getQuestStatus(CRYSTAL_WAR, WHAT_PRICE_LOYALTY) == QUEST_COMPLETED or
+        player:getQuestStatus(CRYSTAL_WAR, BLOOD_OF_HEROES) == QUEST_COMPLETED or
+        player:getQuestStatus(CRYSTAL_WAR, HOWL_FROM_THE_HEAVENS) == QUEST_COMPLETED)) then
+        cs = 154;
+    end
+    -- WotG mission 26
+    if (cs == -1 and player:getCurrentMission(WOTG) == FATE_IN_HAZE and player:getVar("Wotg26Status") == 2 and (player:getQuestStatus(CRYSTAL_WAR, WHAT_PRICE_LOYALTY) == QUEST_COMPLETED or
+        player:getQuestStatus(CRYSTAL_WAR, BLOOD_OF_HEROES) == QUEST_COMPLETED or
+        player:getQuestStatus(CRYSTAL_WAR, HOWL_FROM_THE_HEAVENS) == QUEST_COMPLETED)) then
+        cs = 155;
+    end
+
     return cs;
 end;
 
@@ -59,6 +72,19 @@ end;
 -----------------------------------
 
 function onEventUpdate(player,csid,option)
+    -- WotG mission 26
+    if (csid == 154 and player:getCurrentMission(WOTG) == FATE_IN_HAZE) then
+        if (option == 1) then
+            player:updateEvent(player:getCampaignAllegiance(), 0, 1756);
+        end
+    end
+    -- WotG mission 26
+    if (csid == 155 and player:getCurrentMission(WOTG) == FATE_IN_HAZE) then
+        if (option == 1) then
+            player:updateEvent(player:getCampaignAllegiance(), 0, 1756);
+        end
+    end
+
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
 end;
@@ -68,6 +94,18 @@ end;
 -----------------------------------
 
 function onEventFinish(player,csid,option)
+    -- WotG mission 26
+    if (csid == 154 and player:getCurrentMission(WOTG) == FATE_IN_HAZE) then
+        player:setVar("Wotg26Status", 2);
+        player:setPos(100.801, 1, 103.211, 31, 80);
+    end
+    -- WotG mission 26
+    if (csid == 155 and player:getCurrentMission(WOTG) == FATE_IN_HAZE) then
+        player:completeMission(WOTG, FATE_IN_HAZE);
+        player:addMission(WOTG, THE_SCENT_OF_BATTLE);
+        player:setVar("Wotg26Status", 0);
+    end
+
     -- printf("CSID: %u",csid);
     -- printf("RESULT: %u",option);
     if (csid == 0x003E) then
