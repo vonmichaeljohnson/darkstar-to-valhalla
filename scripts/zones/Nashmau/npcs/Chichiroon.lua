@@ -33,8 +33,6 @@ stock = {0x1579,99224,    --Bolter's Die
      0x157F,96250,        -- LSB ee1f794
      0x1580,95800,        -- LSB ee1f794
      0x1581,123744,        -- LSB ee1f794
-     0x18E0,69288,        -- LSB ee1f794
-     0x18E1,73920,        -- LSB ee1f794
 }    --Allies' Die
 
 showShop(player, STATIC, stock);
