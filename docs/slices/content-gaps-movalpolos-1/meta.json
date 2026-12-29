@@ -1,0 +1,20 @@
+{
+  "region": "movalpolos",
+  "stats": {
+    "npcs": 37,
+    "files": 1,
+    "pools": 0,
+    "groups": 0,
+    "spawns": 0,
+    "scripts": 0
+  },
+  "next_group": 19142,
+  "next_drop": 9000,
+  "zones": [
+    "Mine_Shaft_2716",
+    "Newton_Movalpolos",
+    "Oldton_Movalpolos"
+  ],
+  "skipped_count": 46,
+  "scripts": []
+}
