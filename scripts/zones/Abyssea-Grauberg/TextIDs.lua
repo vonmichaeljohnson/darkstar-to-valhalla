@@ -7,4 +7,3 @@ ITEM_CANNOT_BE_OBTAINED = 6382; -- You cannot obtain the item <item> come back a
        KEYITEM_OBTAINED = 6391; -- Obtained key item: <keyitem>
          CRUOR_OBTAINED = 7493; -- <Possible Special Code: 1F>y<Player Name> obtains <Numeric Parameter 0> cruor.
             CRUOR_TOTAL = 6984; -- Obtained <Numeric Parameter 0> cruor. (Total: <Numeric Parameter 1>)<Prompt>
--- TODO(ID needs Claude lookup): HARVESTING_IS_POSSIBLE_HERE (not in LSB Abyssea IDs.lua)
