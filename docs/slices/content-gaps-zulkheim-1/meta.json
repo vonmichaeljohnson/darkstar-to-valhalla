@@ -1,0 +1,36 @@
+{
+  "region": "zulkheim",
+  "stats": {
+    "groups": 8,
+    "spawns": 17,
+    "npcs": 28,
+    "files": 3,
+    "scripts": 9,
+    "pools": 0
+  },
+  "next_group": 19028,
+  "next_drop": 9000,
+  "zones": [
+    "Abyssea-Konschtat",
+    "Batallia_Downs",
+    "Dynamis-Valkurm",
+    "Jugner_Forest",
+    "Konschtat_Highlands",
+    "La_Theine_Plateau",
+    "Pashhow_Marshlands",
+    "Selbina",
+    "Ship_bound_for_Selbina"
+  ],
+  "skipped_count": 546,
+  "scripts": [
+    "scripts/zones/Dynamis-Valkurm/mobs/Warchief_Tombstone.lua",
+    "scripts/zones/Dynamis-Valkurm/mobs/Avatar_Idol.lua",
+    "scripts/zones/Dynamis-Valkurm/mobs/Goblin_Statue.lua",
+    "scripts/zones/Jugner_Forest/mobs/Yilbegan.lua",
+    "scripts/zones/Jugner_Forest/mobs/Krabkatoa.lua",
+    "scripts/zones/Jugner_Forest/mobs/Yacumama.lua",
+    "scripts/zones/Jugner_Forest/mobs/Capricornus.lua",
+    "scripts/zones/Jugner_Forest/mobs/Quagmire_Pugil.lua",
+    "scripts/zones/Jugner_Forest/mobs/Sunderclaw.lua"
+  ]
+}
