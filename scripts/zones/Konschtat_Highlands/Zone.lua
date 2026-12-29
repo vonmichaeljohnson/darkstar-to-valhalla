@@ -136,7 +136,9 @@ end;
 -- onGameHour
 -- Haty (17220000): night + full moon + cooldown.
 -- Bendigeit Vran (17220001): night + new moon + cooldown.
--- Groups use SPAWNTYPE_SCRIPTED so engine evening auto-spawn does not pop them.
+-- Groups use SPAWNTYPE_SCRIPTED (nm-scripts-1 / nm-scripts-5) so engine
+-- evening auto-spawn does not pop them. Do not change other evening-spawn
+-- mobs in this zone.
 -----------------------------------
 
 function onGameHour(zone)
