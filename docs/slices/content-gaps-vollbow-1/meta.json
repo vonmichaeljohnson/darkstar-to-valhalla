@@ -1,0 +1,27 @@
+{
+  "region": "vollbow",
+  "stats": {
+    "pools": 6,
+    "groups": 10,
+    "spawns": 24,
+    "npcs": 6,
+    "files": 4,
+    "scripts": 3
+  },
+  "next_group": 19010,
+  "next_drop": 9000,
+  "zones": [
+    "Cape_Teriggan",
+    "Cloister_of_Gales",
+    "Gustav_Tunnel",
+    "Kuftal_Tunnel",
+    "Qufim_Island",
+    "Valley_of_Sorrows"
+  ],
+  "skipped_count": 84,
+  "scripts": [
+    "scripts/zones/Gustav_Tunnel/mobs/Renfred.lua",
+    "scripts/zones/Gustav_Tunnel/mobs/Gorattz.lua",
+    "scripts/zones/Gustav_Tunnel/mobs/Bompupu.lua"
+  ]
+}
