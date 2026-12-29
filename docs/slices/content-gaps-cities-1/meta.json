@@ -1,0 +1,38 @@
+{
+  "region": "cities",
+  "stats": {
+    "groups": 27,
+    "spawns": 85,
+    "npcs": 141,
+    "files": 3,
+    "scripts": 1,
+    "pools": 0
+  },
+  "next_group": 19169,
+  "next_drop": 9000,
+  "zones": [
+    "Bastok_Markets",
+    "Bastok_Markets_[S]",
+    "Bastok_Mines",
+    "Chateau_dOraguille",
+    "Dynamis-Jeuno",
+    "Heavens_Tower",
+    "Lower_Jeuno",
+    "Metalworks",
+    "Northern_San_dOria",
+    "Port_Bastok",
+    "Port_Jeuno",
+    "Port_Windurst",
+    "RuLude_Gardens",
+    "Southern_San_dOria",
+    "Upper_Jeuno",
+    "Windurst-Jeuno_Airship",
+    "Windurst_Walls",
+    "Windurst_Waters",
+    "Windurst_Waters_[S]"
+  ],
+  "skipped_count": 1202,
+  "scripts": [
+    "scripts/zones/Dynamis-Jeuno/mobs/Slystix_Megapeepers.lua"
+  ]
+}
