@@ -1,0 +1,29 @@
+{
+  "region": "elvion",
+  "stats": {
+    "groups": 2,
+    "spawns": 7,
+    "npcs": 22,
+    "files": 3,
+    "scripts": 1,
+    "pools": 0
+  },
+  "next_group": 19030,
+  "next_drop": 9000,
+  "zones": [
+    "Den_of_Rancor",
+    "Ifrits_Cauldron",
+    "RoMaeve",
+    "RuAun_Gardens",
+    "Sacrificial_Chamber",
+    "Temple_of_Uggalepih",
+    "The_Boyahda_Tree",
+    "The_Sanctuary_of_ZiTah",
+    "Yhoator_Jungle",
+    "Yuhtunga_Jungle"
+  ],
+  "skipped_count": 412,
+  "scripts": [
+    "scripts/zones/The_Sanctuary_of_ZiTah/mobs/Huwasi.lua"
+  ]
+}
