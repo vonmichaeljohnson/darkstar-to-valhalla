@@ -18,9 +18,9 @@ function onMobWeaponSkill(target, mob, skill)
     local dmgmod = 3.5;
     local info = MobRangedMove(mob,target,skill,numhits,accmod,dmgmod,TP_NO_EFFECT);
     local dmg = MobFinalAdjustments(info.dmg,mob,skill,target,MOBSKILL_RANGED,MOBPARAM_SLASH,info.hitslanded);
-    -- LSB Slow power 3000/10000 ≈ 307 on DSP /1024 scale; tick/subPower 3.
-    -- Apply via MobStatusEffectMove so Slow can land even on a physical miss.
-    MobStatusEffectMove(mob, target, EFFECT_SLOW, 307, 3, 120);
+    -- LSB Slow power 3000/10000 ≈ 307 on DSP /1024 scale; tick 3.
+    -- Apply only when the ranged hit lands (LSB processDamage gate).
+    MobPhysicalStatusEffectMove(mob, target, skill, EFFECT_SLOW, 307, 3, 120);
     target:delHP(dmg);
     return dmg;
 end;
