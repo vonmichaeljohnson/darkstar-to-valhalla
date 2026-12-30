@@ -730,3 +730,13 @@ Priority tips unchanged vs 19d/19f — reconfirmed: #195/#278 still tip-owned CO
 ### PASS notes
 
 - **#190** `caea7ea2f8`: unchanged tip; still an **ancestor** of #136 `64a9c30ad8`. Led Astray fully carried there. **Close #190**; do not upstream separately (same as 19d).
+
+## 2026-12-30 (round 19n)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #191 | `cursor/npc-scripts-8-489e` | `bc6c0540a8fa53af8d760ac92586e8ff3fd9ef32` | **PASS** |
+
+### PASS notes
+
+- **#191** `bc6c0540a8`: Den `_4gb` blue rancor altar (items **1138→1141**, LANTERN_OFFSET+13) matches Valhalla `_4gc`/`_4gd` trade pattern + LSB trigger text; Pecca-Pocca Requiem CS 233/234 + SHEAF **970**; Vunkerl qm4 Redeeming Rocks prog 3→4 + KIONITE **953** (npc **17117955** coords). Quest/KI IDs from globals; tip-owned clean; luac OK.
