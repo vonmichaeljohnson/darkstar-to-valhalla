@@ -303,3 +303,21 @@ New merge rule: any textual merge-tree CONFLICT (including adjacent keep-both) v
 - **#249**: LSB-aligned mods (ATT/STORETP/UDMG scale −7500→−75; SDT −5000→`*RES` 500); no pool/SQL edits; Wind Wall ability **815** sourced.
 - **#250**: CSIDs 724–728; KI RIVERNEWORT **621**; item **4247**; qm ids **16900392**/**16896235** from `npc_list`; conquest wait uses Valhalla `getConquestTally()` pattern.
 - Merge-tree: clean vs main + batch peers + all open upstream **except** inherited `src/map/map.cpp` CONFLICT vs stale AH stack **#91/#97–#104** (main itself conflicts the same way; none of these tips touch `map.cpp`). No tip-owned file conflicts under the new strict rule.
+
+
+## 2026-12-30 (round 12)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #255 | `cursor/mobskills-29-0a32` | `757e58dcf57bf61731d25041088254e9095b8a5c` | **FAIL** |
+
+### FAIL details
+
+- **#255**:
+  1. `sql/mob_skill_lists.sql:596` — adds live `Hippogryph` list **141** skill **1330** (`hoof_volley`) while leaving the commented row at `:595`. Identical to open upstream **#229** / **#322** (`cursor/mob-skill-lists-2-0a32` / stacked Gears tip): same `INSERT ... (141,1330)` + same `-- hoof_volley: LSB hippogryph_nm` comment. Agent note admits this is only for merge-clean with #229/#322 — out of scope for choke_breath/fantod and duplicates another PR’s change. Fix: delete the live **1330** insert; leave `:595` commented; let #229 own hoof_volley (or restack on #229 without re-adding 1330).
+
+### Notes (otherwise)
+
+- Skills **579**/**580**: anim 913/914, aoe cone/self, scripts (para 25 / silence 1 / Fantod power 400 + subPower 1) match LSB ee1f794; lists 140/141/786 enables for 579/580 are in-scope.
+- `scripts/globals/effects/boost.lua`: Fantod path gated on `subPower == 1 and isMob()`; player Boost / `quake_stomp` stay on ATTP (subPower 0). No impact on existing BOOST users.
+- merge-tree clean vs main + #229/#322 + other non-AH open upstream (tip-owned files).
