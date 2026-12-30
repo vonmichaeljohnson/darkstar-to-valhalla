@@ -395,6 +395,8 @@ _(none)_
 | Fork PR | Branch | Head SHA | Result |
 |--------:|--------|----------|--------|
 | #267 | `cursor/quests-omens-c11b` | `b069e400cd65b7bfd83d745bcdfe38554af70caa` | **PASS** |
+| #269 | `cursor/mobskills-33-0a32` | `4d0c8837517c89767e95e933f77e6e7f29dfe9c6` | **PASS** |
+| #271 | `cursor/mobskills-ec45-01` | `3f733d82170d726062df99cfdf78306c93caa3e1` | **PASS** |
 
 ### FAIL details
 
@@ -406,3 +408,9 @@ _(none)_
 - **BCNM 1122** (was previously skipped): `bcnm.lua` entry gate Prog==0; `bcnms/omens.lua` win→Prog 1; `bcnm_info` **1122** already on main; slice only **INSERT**s free spawn ids **17039374/81/88** (LSB primary flan/area coords) + `bcnm_battlefield` rows — no edits to live `mob_pools`/`mob_groups`/`bcnm_info`. Solo one-flan (LSB party-scaled extras omitted; documented).
 - `Immortal_Flan.lua`: ports ALWAYS_AGGRO + MAGIC_COOL **35**; omits LSB SIGHT_RANGE / engage REGAIN / SetMagicCastingEnabled and non-DSP `BASE_DAMAGE_MULTIPLIER` — combat polish gap only; quest/BCNM path OK (local-test flan feel).
 - Stacked on #258/#254; luac OK; tip-owned merge-clean vs main + all fork/upstream (inherited AH `map.cpp` only; no `bcnm.lua` tip-owned peers).
+
+- **#269** `4d0c883751` (unique vs #248 `a3827afc3b`): skill **1540** citadel_buster — uncomment only; SQL anim **1081**, aoe **2** (target sphere), dist **20**, valid **4** match LSB yaml; script fixed base **2088** × fTP 1 Light magical, ignore shadows, `resetEnmity` match LSB. List enable **Proto-Ultima 729** only (Ultima **728** untouched). Note: LSB Proto-Ultima also scripts timed `useMobAbility(1540)` in phase 4; Valhalla zone script still lacks that telegraph — list enable is the dump-gap fill. Luac OK; tip-owned merge-clean vs main + fork/upstream + #271 (inherited AH `map.cpp` only).
+
+- **#271** `3f733d8217`: skill **1847** frenzy_pollen — uncomment only; anim **79**, self (valid **1**) match LSB; script Hundred Fists power **1** duration **20** match LSB (monipulator capture; JP wiki notes under 10s for mobs). List **Chasmic_Hornet 814** only (Abyssea-La Theine NM; pool **699**). No shared bee/hornet list enables; no open-PR dup. Luac OK; tip-owned merge-clean vs main + fork/upstream + #269.
+
+- Merge-tree vs main `03aa232` + all open upstream + all fork heads + batch peers (#269↔#271): no tip-owned CONFLICT.
