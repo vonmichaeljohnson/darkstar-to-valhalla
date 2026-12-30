@@ -486,3 +486,23 @@ _(none this item)_
 ### PASS notes
 
 _(none this item)_
+
+
+## 2026-12-30 (round 18c)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #280 | `cursor/mobskills-ec45-03` | `e1e2c42640c8c49de9c37906f6453e5492aeb3a2` | **PASS** (recheck) |
+
+### FAIL details
+
+_(none this item)_
+
+### PASS notes
+
+- **#280** `e1e2c42640` (recheck; was `cd53084c7e`): restacked on `cursor/mobskills-17-0a32` / upstream sarthax **#280** (`5e11ab4a5d`). Unique vs parent is frog_song only (`frog_song.lua` + uncomment 196/827 list rows + skill **1957** anim **1359**); **1956 fire_break** retained from parent — adjacent conflict gone. tip-owned merge-clean vs main + all fork/upstream heads (inherited AH `map.cpp` only). LSB poroggo **196** / Dom Juan **827** enable still OK.
+
+### Quest follow-ups
+
+- **#277**: CLOSED (duplicate) — no recheck.
+- **#136**: still `c216399b1850` OPEN — no fix tip landed; prior FAIL stands.
