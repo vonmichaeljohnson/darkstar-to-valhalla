@@ -12,6 +12,10 @@
 -- Damage Multipliers by TP:
 --  100%TP    200%TP    300%TP
 --  5.5      5.5     5.5
+--
+-- enmityMult from LSB ee1f794 scripts/actions/weaponskills/marksmanship/wildfire.lua
+-- (DAT/BG: 1 - fTP(tp, {0.1, 0.4, 0.75})). Aftermath left TODO — LSB uses
+-- xi.aftermath EMPYREAN helper without inline power/duration in this file.
 -----------------------------------
 require("scripts/globals/magic");
 require("scripts/globals/status");
@@ -28,9 +32,9 @@ function onUseWeaponSkill(player, target, wsID, tp, primary, action, taChar)
     params.ele = ELE_FIRE;
     params.skill = SKILL_MRK;
     params.includemab = true;
+    params.enmityMult = 1 - fTP(math.min(tp, 3000), 0.1, 0.4, 0.75);
 
-    -- TODO: needs to give enmity down at varying tp percent's that is treated separately than the gear cap of -50% enmity http://www.bg-wiki.com/bg/Wildfire
-    -- TODO: also needs aftermath effects added
+    -- TODO: Empyrean aftermath for Armageddon (needs sourced AM table / helper port)
 
     local damage, tpHits, extraHits = doMagicWeaponskill(player, target, wsID, tp, primary, action, params);
     return tpHits, extraHits, criticalHit, damage;
