@@ -321,3 +321,499 @@ New merge rule: any textual merge-tree CONFLICT (including adjacent keep-both) v
 
 - **#255** `0f86367c65`: live `('Hippogryph',141,1330)` removed; `:595` remains `-- INSERT ... 1330`. Skills **579**/**580** (anim 913/914; choke para 25 / silence 1; Fantod power 400 + subPower 1) + lists 140/141/786 enables match LSB. `boost.lua` Fantod path `subPower==1 and isMob()` only. merge-tree clean vs main, #229/#322, batch peer #256, and tip-owned files vs open PRs (only inherited AH `map.cpp`).
 - **#256** `3b3ddc65bb`: unique vs #245 is droplist-only — fills empty main tables **6860** / **17709** / **2020** (0 rows on main; groups already wired). Loot matches LSB YAML (Fire_Elemental always+2×common fire_cluster; Cwn_Cyrff very_common swan_bilbo; Land_Pugil uncommon/common + steal/despoil). No `mob_groups` edits in unique diff; no dropid overlap with other open tips; merge-clean vs main + open PRs (tip-owned).
+
+
+## 2026-12-30 (round 13)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #254 | `cursor/quests-striking-balance-c11b` | `42811dab0a3d811cf7edad144fdf53b1c639d672` | **PASS** |
+| #257 | `cursor/mobskills-30-0a32` | `865e3e5a6df8bc9e3d85bac55ef0303441ae11d2` | **PASS** |
+| #258 | `cursor/quests-transformations-c11b` | `4fa806770d6e90a1950af8c74e29626012b8e4df` | **FAIL** |
+| #259 | `cursor/helm-logging-abyssea-ec45` | `11ddc3b1feb9b53c586ac7f95844ee2587dc128c` | **FAIL** |
+
+### FAIL details
+
+- **#258** `4fa806770d`: tip-owned merge-tree **CONFLICT** vs open upstream **#191** (`feat/missions-toau-1` `8e77fed9b3`) on `scripts/zones/Aht_Urhgan_Whitegate/npcs/Imperial_Whitegate.lua` — both edit the `csid == 3155` finish block (#191 wraps `addItem(129)` in free-slot check; #258 appends `elseif (csid == 722)` Transformations). Round-11 rule: any textual CONFLICT (incl. adjacent keep-both) → FAIL. Fix: restack on #191 (or keep-both the inventory guard + CS 722). Content otherwise OK: stacked on #254; CSIDs/vars LSB-aligned; does **not** edit #249 `Soulflayer.lua`.
+
+- **#259** `11ddc3b1fe`:
+  1. Duplicates open upstream **#170** (`feat/fishing-and-helm-lv90-gaps` `92bf0a1f18`) which already adds Abyssea-La Theine **132** + Abyssea-Misareaux **216** logging NPC/drop tables (same ids/rates).
+  2. tip-owned merge-tree **CONFLICT** vs #170 on `scripts/globals/logging.lua` (zone-order/comment wording only; same payload).
+  Fix: close as dup of #170, or restack only if #170 is abandoned.
+  Content checks (would PASS alone): zones **132/216** absent on main `03aa232`; LSB ee1f794 weights (sum 10000) → DSP cumulatives match tip exactly (La Theine 0.218…1.0; Misareaux 0.232…1.0 incl. depletion-pool ELM/OAK at base weights); NPC ids **17318671–76** / **17662716–21** = `Logging_Point` in `sql/npc_list.sql`; existing zones untouched except Ghelsba **140** terminator `,`↔`;`.
+
+### PASS notes
+
+- **#254** `42811dab0a`: `STRIKING_A_BALANCE=63`; blank NPC **16974404** from LSB al_zahbi npcs.yaml + slice SQL; Saliyahf/Wazyih/cuboid/CS flow LSB-aligned. merge-tree tip-owned clean vs main + open PRs + round-13 peers (only inherited AH `map.cpp`).
+- **#257** `865e3e5a6d`: skill **1820** vitriolic_shower — anim **1295**, aoe frontal cone dist **10**, Burn 30/3/60; lists **254** Wamouracampa + **289** BrassBorer uncommented only; no other live 1820 enables. Luac OK; tip-owned merge-clean vs main/open/peers.
+- Merge-tree vs main `03aa232` + all open upstream + batch peers: tip-owned FAILs are #258↔#191 and #259↔#170; #254/#257 clean (inherited AH `map.cpp` only).
+
+
+## 2026-12-30 (round 14)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #261 | `cursor/mobskills-31-0a32` | `b424b9e7d148c61af685a5a0a2cb2871d74ffdf7` | **PASS** |
+| #258 | `cursor/quests-transformations-c11b` | `bb059b37e3dd091eff97854941e80f7cb601d7d1` | **PASS** (recheck; was FAIL @ `4fa806770d`) |
+
+### FAIL details
+
+_(none)_
+
+### PASS notes
+
+- **#261** `b424b9e7d1`: skill **1026** arbor_storm — anim **727**, aoe sphere **1**, dist **10**, knockback **2**, ready 2000/1500 match LSB `mob_skills.yaml`; script fTP **2.0** → `dmgmod=2`, pierce, Weight **75**/60 match LSB `arbor_storm.lua` (LSB `NUMSHADOWS_3` is TODO; DSP uses `info.hitslanded`). Lists: uncomment only **853** Siranpa-kamuy + **870** Mielikki (LSB Mielikki has `# arbor_storm`; Siranpa list stub is arbor_storm-only). No other open PR enables 1026. Luac OK. tip-owned merge-clean vs main + all fork/upstream heads (inherited AH `map.cpp` only; main conflicts the same way).
+
+- **#258** `bb059b37e3` (recheck): CS **722** finish moved above the mission `if/elseif` chain — no longer adjacent to `csid==3155`. merge-tree vs upstream **#191** `8e77fed9b3` **clean**; 3-way merge keeps #191’s free-slot guard + `ITEM_OBTAINED` on `3155/option==6` unchanged. tip-owned clean vs main + all fork/upstream heads (inherited AH `map.cpp` only). Still stacked on #254; does not edit #249 Soulflayer.
+
+- Merge-tree vs main `03aa232` + all open upstream + all fork heads + batch peers: no tip-owned CONFLICT for either tip.
+
+
+## 2026-12-30 (round 15)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #263 | `cursor/mobskills-32-0a32` | `68051ee2a4fa53a667bf2dc9e9a34ea68f94e7b4` | **FAIL** (superseded) |
+| #263 | `cursor/mobskills-32-0a32` | `34e300cb28a0ddc5ba16a0c3a9549ebeb01c77fc` | **PASS** (recheck; Tiger 242 dropped) |
+| #265 | `cursor/droplists-remaining-gaps-ec45` | `99a49cfcf505fca0901d5e0f8bd41b0d85fc010c` | **PASS** |
+
+### FAIL details (prior tip)
+
+- **#263** `68051ee2a4`: enabled **2207** on generic **Tiger** list **242** (~50 pools). Fixed on `34e300cb28` (242 left commented).
+
+### PASS notes
+
+- **#263** `34e300cb28`: Tiger **242** remains `-- INSERT ... 2207`; enables only **822** Megantereon / **926** Rakshas / **974** Yaguarogui_group_1. Skill SQL anim **1606**, sphere r**8**, ready **2000**; Amnesia **35**/60. Abyssea NMs in Valhalla zones 132/217/253. Luac OK. tip-owned merge-clean vs main + all fork/upstream (inherited AH `map.cpp` only).
+
+- **#265** `99a49cfcf5` (unique vs #256 `3b3ddc65bb`): **7** `mob_groups` rows — dropid **0→new only**, no other columns: **10181** Chasm_Gnat→**4795**, **10253** Brine_Crab→**4796**, **2402** Poroggo_Madame→**4797**, **2474** Troll_Engraver→**4798**, Hazhalm **2708/2714/2715**→shared **4794**. Droplist loot matches LSB ee1f794 (gnat_wing common+despoil; powder_casket uncommon; Poroggo/Troll remnant `one_of` armor; page **5415**). New dropids **4795–4798** absent on main; no unique dup vs open upstream #170/#316/#332 (stack ancestors only). tip-owned merge-clean vs main + all fork/upstream (inherited AH `map.cpp` only).
+
+- Merge-tree vs main `03aa232` + all open upstream + all fork heads + batch peers: no tip-owned CONFLICT for either tip.
+
+
+## 2026-12-30 (round 16)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #267 | `cursor/quests-omens-c11b` | `b069e400cd65b7bfd83d745bcdfe38554af70caa` | **PASS** (held: thin flan / solo; superseded) |
+| #267 | `cursor/quests-omens-c11b` | `3861b381c13c47f47b15b86063123a9c0c54cd6a` | **PASS** (recheck) |
+| #269 | `cursor/mobskills-33-0a32` | `4d0c8837517c89767e95e933f77e6e7f29dfe9c6` | **PASS** |
+| #271 | `cursor/mobskills-ec45-01` | `3f733d82170d726062df99cfdf78306c93caa3e1` | **PASS** |
+
+### FAIL details
+
+_(none)_
+
+### PASS notes
+
+- **#267** `3861b381c1` (recheck; unique vs #258 `bb059b37e3`): prior tip lacked LSB flan combat hooks and party-scale flans. Now: `Immortal_Flan.lua` has **SIGHT_RANGE 15**, spawn `SetMagicCastingEnabled(false)`, engage **REGAIN 30** + magic on (`onMobEngaged` = DSP dispatch); skips only `BASE_DAMAGE_MULTIPLIER` (no Valhalla MOBMOD — stated in PR/README). Slice inserts all **18** LSB Omens flans (ids/coords from `navukgo_execution_chamber/mobs.yaml`; free on main). `omens.lua` spawns extras `1 + floor((n-1)/3)` max 6 matching LSB; extras use bcnm condition **0** with concrete Valhalla reason (`battlefield.cpp` `allEnemiesDefeated` softlocks unspawned `CONDITION_WIN_REQUIREMENT`). Quest CSIDs/KI/reward unchanged OK. Luac OK; tip-owned merge-clean vs main + all fork/upstream + #269/#271 (inherited AH `map.cpp` only).
+
+- **#269** `4d0c883751` (unique vs #248 `a3827afc3b`): skill **1540** citadel_buster — uncomment only; SQL anim **1081**, aoe **2** (target sphere), dist **20** match LSB; script fixed base **2088** Light + `resetEnmity` match LSB. List **Proto-Ultima 729** only. Luac OK; tip-owned merge-clean.
+
+- **#271** `3f733d8217`: skill **1847** frenzy_pollen — uncomment only; anim **79**, self; Hundred Fists **20s** match LSB. List **Chasmic_Hornet 814** only. Luac OK; tip-owned merge-clean.
+
+- Merge-tree vs main `03aa232` + all open upstream + all fork heads + batch peers: no tip-owned CONFLICT for #267/#269/#271.
+
+
+## 2026-12-30 (round 17)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #274 | `cursor/mobskills-ec45-02` | `8d16a05cc12ec13b2e2a86767e53d03ec64db090` | **FAIL** (superseded) |
+| #274 | `cursor/mobskills-ec45-02` | `57bb2ee9ea289469dacaaa5c1373f83fb5799e91` | **PASS** (recheck) |
+| #276 | `cursor/mobskills-34-0a32` | `516df4925b69d1e595f58551d94b2c4d77c75228` | **FAIL** |
+
+### FAIL details
+
+- **#274** `8d16a05cc1`: enables skill **1969** `reprobation` on **Kadraeth_the_Hatespawn** list **920**.
+  1. LSB ee1f794 `abyssea_vunkerl/mobs.yaml` lists Kadraeth skills with **`# - reprobation` commented** (only `mind_blast` live). Enabling 920 invents a move that NM does not use on LSB.
+  2. Fix: **drop** `INSERT ... ('Kadraeth_the_Hatespawn',920,1969)`; keep **Ashtaerh_the_Gallvexed 788** (LSB `skill_list: soulflayer_nm` id **234** includes reprobation) + skill SQL/script.
+  3. Otherwise OK: uncomment-only skill row — anim **1333**, aoe sphere **1**, dist **7** match LSB yaml; script `dispelAllStatusEffect(DISPELABLE|FOOD)` + `DISAPPEAR_NUM` matches LSB / Valhalla `mind_purge` pattern; no shared-list enables; no open-PR dup; tip-owned merge-clean (inherited AH `map.cpp` only).
+
+### FAIL details (continued)
+
+- **#276** `516df4925b69`: Shrouded Maw Diabolos list **378** enable of 1903/1904/1905/1906/1907/1910.
+  1. LSB ee1f794 `data/mob_skill_lists.yaml` list **`diabolos` id 378** contains only **`noctoshield_1`** (skill id **546**). The claimed six skills live on LSB **`pet_diabolos` id 380** — which Valhalla already has fully enabled (`Pet-Diabolos`,380). Enabling them on 378 invents list membership LSB does not give Shrouded Maw Diabolos.
+  2. **Existing-row changes** in `sql/mob_skills.sql`: live inserts 1904/1905/1906/1907 change anim **142→1126**, **143→916**, **144→917**, **145→1127**. Those skill ids are already used by Valhalla **Pet-Diabolos 380** (and shared by Dynamis list 35 when enabled) — anim edits override the existing Diabolos pet implementation.
+  3. Tip-owned **add/add CONFLICT** vs upstream sarthax **#205** `feat/mobskills-7-9-12` on `camisado.lua`, `dream_shroud.lua`, `nether_blast.lua` (and peers).
+  4. List **35** correctly untouched. Scripts are mostly faithful DSP ports of LSB pet scripts, but that does not clear (1)–(3). Fix direction: do **not** enable 378 bloodpacts; do **not** retarget live skill-row anims used by pet 380; if Shrouded Maw needs moves, align with LSB’s actual 378 content (`noctoshield_1` / id 546) or a Claude-sourced non-invented list plan.
+
+### PASS notes
+
+- **#274** `57bb2ee9ea` (recheck; was `8d16a05cc1`): Kadraeth **920** reprobation row remains commented; only **Ashtaerh 788** enabled. Skill SQL anim **1333** / sphere r7 + `reprobation.lua` food-dispel unchanged OK. tip-owned merge-clean vs main + all fork/upstream heads (inherited AH `map.cpp` only). No open-PR dup.
+
+
+## 2026-12-30 (round 18)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #277 | `cursor/quests-dawn-delectability-c11b` | `e750aac5831445a7ffaaf8b263c2d0aa07d0aec2` | **FAIL** |
+
+### FAIL details
+
+- **#277** `e750aac583`: The Dawn of Delectability (Crystal War 5).
+  1. **Duplicate open PR**: fork **#136** `cursor/quests-wotg-toau-2-c11b` (`c216399b1850`) already ports the same quest on the same Ranpi files. tip-owned **content CONFLICT** vs #136 in `scripts/globals/quests.lua`, `Windurst_Waters/npcs/Ranpi-Monpi.lua`, `Windurst_Waters_[S]/npcs/Ranpi-Monpi.lua`. Drop one; do not dual-enable.
+  2. **Unnecessary stack on #267 / upstream #339**: unique diff vs Omens tip is only the Dawn README + Ranpi present/S + a `-- + --` comment on existing `THE_DAWN_OF_DELECTABILITY = 5`. Omens∩unique = `quests.lua` comment-only overlap; **unique patch applies cleanly to `main`**; dawn-only tree vs Omens tip is merge-clean. **Rebase onto `main`** — do not depend on Omens/#339.
+  3. Content notes (for the surviving PR after rebase / dedupe): CSIDs 117–120 / 978–983, items 5473/5660–5662, reward 19101, KIs 954/955 match LSB ee1f794 + Valhalla tables; `vanaDay()` ≡ LSB `VanadielUniqueDay`. Present Ranpi keeps **In a Stew** then **Crisis** (including AVAILABLE offer `0x0102`) **above** Dawn — good / better than #136’s Dawn-above-Crisis-offers order. List 35 N/A. No SQL.
+
+### PASS notes
+
+_(none this item)_
+
+### Stack note
+
+**#277 does not need #267.** Rebase Dawn onto `main` (and close or strip Dawn from #136) before recheck.
+
+
+## 2026-12-30 (round 18b)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #136 | `cursor/quests-wotg-toau-2-c11b` | `c216399b1850aa05bde0b20e9337d538f093f4c8` | **FAIL** |
+| #280 | `cursor/mobskills-ec45-03` | `cd53084c7ef9887780fea43aece90bd1d68516c5` | **FAIL** |
+
+### FAIL details
+
+- **#136** `c216399b1850`: five-quest tip still packages **wotg-toau-1 + wotg-toau-2** vs `main`.
+  1. **Duplicates upstream #319** (Die is Cast + bundled toau-1): 25 overlapping paths; **22 identical** to #319, **3 differ** (`quests.lua`, `Ekhu_Pesshyadha.lua`, `Qutiba.lua`). Textual merge-tree vs #319 is clean only because most blobs match — still a duplicate enable. **Drop the eight toau-1 quests** (Cook-a-roon, Arts and Crafts, Rock Bottom, Hammering Hearts, Flipside, Lost in Translocation, Message on the Winds, Weekly Adventurer) and leave those to #319.
+  2. **Tip-owned CONFLICT** vs fork **#190** Led Astray: `Aht_Urhgan_Whitegate/Zone.lua`, `Mhasbaf.lua` (Such Sweet / Arts vs Led Astray regions).
+  3. **Dawn changes existing Valhalla behavior**: present Ranpi runs Dawn (`978`…) **above** Crisis **AVAILABLE** offer `0x0102` / completed defaults. Keep **In a Stew → full Crisis (incl. AVAILABLE) → Dawn**.
+  4. **Keep / rebase onto `main` only**: Dawn (after priority fix), Fumbling Friar, What Friends Are For, Such Sweet Sorrow, Taste of Honey — then restack Zone/Qutiba with #190/#319.
+
+- **#280** `cd53084c7e`: frog_song **1957**.
+  1. **Tip-owned CONFLICT** vs upstream sarthax **#280** `cursor/mobskills-17-0a32` (`5e11ab4a5d`) in `sql/mob_skills.sql` — adjacent uncomment **1956 fire_break** vs **1957 frog_song** (keep-both still FAIL).
+  2. Otherwise LSB-OK: `poroggo` id **196** includes `frog_song`; Dom Juan skills include it; anim **1359**; script charm+costume **1812** matches LSB. All **38** Valhalla pools on list 196 use **family 196** (Poroggo) — Toad/Crapaudy/Squib/etc. are family poroggos, not hitchhikers. List **827** NM-only OK. Rebase/restack after upstream #280 lands or keep-both with explicit adjacent resolution then recheck.
+
+### PASS notes
+
+_(none this item)_
+
+
+## 2026-12-30 (round 18c)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #280 | `cursor/mobskills-ec45-03` | `e1e2c42640c8c49de9c37906f6453e5492aeb3a2` | **PASS** (recheck) |
+
+### FAIL details
+
+_(none this item)_
+
+### PASS notes
+
+- **#280** `e1e2c42640` (recheck; was `cd53084c7e`): restacked on `cursor/mobskills-17-0a32` / upstream sarthax **#280** (`5e11ab4a5d`). Unique vs parent is frog_song only (`frog_song.lua` + uncomment 196/827 list rows + skill **1957** anim **1359**); **1956 fire_break** retained from parent — adjacent conflict gone. tip-owned merge-clean vs main + all fork/upstream heads (inherited AH `map.cpp` only). LSB poroggo **196** / Dom Juan **827** enable still OK.
+
+### Quest follow-ups
+
+- **#277**: CLOSED (duplicate) — no recheck.
+- **#136**: still `c216399b1850` OPEN — no fix tip landed; prior FAIL stands.
+
+
+## 2026-12-30 (round 19)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #278 | `cursor/mobskills-35-0a32` | `2fe2edfdf4bb7da0f32995203177c5440f995549` | **FAIL** |
+| #277 | `cursor/quests-dawn-delectability-c11b` | `1478adf22d36a62b5e1a625d31182d99c4229654` | **PASS** (recheck) |
+| #136 | `cursor/quests-wotg-toau-2-c11b` | `35dfb4cc141929218bd5d3bf1daf81cd4f522890` | **FAIL** (recheck) |
+
+### FAIL details
+
+- **#278** `2fe2edfdf4`: enables **1736** `axe_throw` on **MamoolJa 176**.
+  1. **Tip-owned CONFLICT** vs fork **#195** `cursor/mobskills-21-0a32` (`7a7f9cfc44`) in `sql/mob_skill_lists.sql` — same MamoolJa 176 block (#195 enables 1735/1737/1839/1840; this tip enables 1736 + comment on 1735). Restack on #195 or keep-both then recheck.
+  2. Otherwise LSB-OK: `mamool_ja` id **176** includes `axe_throw`; all **49** Valhalla pools on list 176 are **family 176**; uncomment-only for 1736 (skill already live via main `INSERT IGNORE` anim **1154** / range 15). javelin 1735 left commented.
+
+- **#136** `35dfb4cc14` (recheck; was `c216399b1850`): trimmed Dawn + toau-1; stacked on **#190** Led Astray.
+  1. Still **tip-owned CONFLICT** vs upstream **#319** / **#234** and forks **#237** / **#118** on `quests.lua` + **`Qutiba.lua`** (Taste of Honey vs Arts/Die-is-Cast Qutiba). Restack/keep-both with #319 (or ship Taste without fighting Arts markers) then recheck.
+  2. Progress since prior FAIL: no Ranpi/Dawn; no toau-1 file set; Zone.lua Such Sweet additive beside Led Astray.
+
+### PASS notes
+
+- **#277** `1478adf22d` (recheck; was `e750aac583`): based on **`main`** (Omens stack dropped). Present Ranpi: **In a Stew → full Crisis (incl. AVAILABLE `0x0102`) → Dawn**. CSIDs/items/KIs/reward match LSB; tip-owned merge-clean vs main + all heads including #136 (inherited AH `map.cpp` only).
+
+
+## 2026-12-30 (round 19b)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #278 | `cursor/mobskills-35-0a32` | `de4156a998c3a32205e8e67fea1f99737806840d` | **PASS** (recheck) |
+
+### FAIL details
+
+_(none this item)_
+
+### PASS notes
+
+- **#278** `de4156a998` (recheck; was `2fe2edfdf4`): restacked on **#195** `cursor/mobskills-21-0a32` @ **`7a7f9cfc44`** (unchanged vs prior QA tip). Unique vs #195 is **only** uncomment `MamoolJa,176,1736` axe_throw. tip-owned merge-clean vs main + all fork/upstream heads (inherited AH `map.cpp` only). #195’s javelin/vorpal/rushing enables retained. No open sarthax PR currently titled/headed as `cursor/mobskills-21-0a32` (fork #195 still open on `main` at same SHA).
+
+### Quest follow-ups
+
+- **#136**: still `35dfb4cc14` — no new tip; prior round-19 FAIL stands (Qutiba/quests.lua vs #319).
+
+
+## 2026-12-30 (round 19c)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #195 | `cursor/mobskills-21-0a32` | `7a7f9cfc44bedad9a6b5550e970258436365c19f` | **FAIL** (first full QA) |
+| #136 | `cursor/quests-wotg-toau-2-c11b` | `0a60790d4007b14420586538e3ddc545c4f7aaae` | **FAIL** (recheck) |
+| #286 | `cursor/mobskills-ec45-04` | `bbad01733c9f0720c44a81943e1d313dd7a3cda7` | **PASS** |
+
+### FAIL details
+
+- **#195** `7a7f9cfc44` — never previously PASS’d in REVIEW-LOG (only cited as #278’s stack parent).
+  1. **Amun list 856** enables **439** petro_gaze, but LSB `abyssea_attohwa` Amun skills have **`# - petro_gaze` commented** (only catharsis live). Drop 856/439.
+  2. **LividrootAmoo 296** enables **318** somersault, but LSB Lividroot skills have **`# - somersault_1` commented**. Drop 296/318.
+  3. **Existing-row change**: live `mob_skills` **318** somersault ready **1500→1000** (also used by FlyDark **375** / Flame_Skimmer **997**). Do not retune shared live rows.
+  4. Keep: MamoolJa **176** enables **1735/1737/1839/1840** (LSB `mamool_ja` has javelin_throw, vorpal_blade_1737, rushing_slash_2, rushing_stab); javelin SQL anim **1153** / range 15 + DRG AnimationSub script; petro_gaze skill SQL/script (anim 183 cone 10) OK to land without the bad list enables. tip-owned merge-clean.
+
+- **#136** `0a60790d40` (recheck; was `35dfb4cc14`): restacked on upstream **#319**. Prior Qutiba/quests.lua conflicts vs #319/#234/#118 **cleared** (ancestors). Unique vs #319 is the four quests only (no Dawn / no toau-1). **Still FAIL**: tip-owned **CONFLICT** vs fork **#190** Led Astray on `Aht_Urhgan_Whitegate/Zone.lua` (Such Sweet `onZoneIn` CS 956 vs Led Astray regions). Restack on #190+#319 or keep-both Zone.lua then recheck.
+
+### PASS notes
+
+- **#286** `bbad01733c`: immortal_shield **1965** on **233 / 311 / 788**; Kadraeth **920** left commented. LSB `soulflayer` id **233** includes immortal_shield (shared family — Valhalla’s 12 list-233 pools are all family 233 Soulflayers; spread to regulars matches LSB). List **311** (Mahjlaef/Taelmoth) mirrors LSB `soulflayer_nm` (immortal_shield); **788** Ashtaerh same. Skill SQL anim **1329** self; script `EFFECT_MAGIC_SHIELD` via MobBuffMove. tip-owned merge-clean vs main + all heads (inherited AH `map.cpp` only). Stacked on ec45-02 / upstream #342 reprobation parent OK.
+
+## 2026-12-30 (round 19d)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #195 | `cursor/mobskills-21-0a32` | `91217abe414a3ee4c00390e3b4a304aa8c23828f` | **FAIL** (recheck) |
+| #278 | `cursor/mobskills-35-0a32` | `8b4b57596cc6b8e74412cffbdb763d1895ae2f6d` | **FAIL** (recheck; was PASS @ `de4156a998`) |
+| #136 | `cursor/quests-wotg-toau-2-c11b` | `64a9c30ad82a5e283d4498d9529b90e39aca8e8b` | **PASS** (recheck; #190 contained) |
+| #287 | `cursor/mobskills-ec45-05` | `350fad82ffaa01933646fe35048b35ad98988192` | **PASS** (first full QA) |
+
+### FAIL details
+
+- **#195** `91217abe41` (recheck; was `7a7f9cfc44`): unique tip drops Amun **856/439** + LividrootAmoo **296/318** and restores somersault **318** ready **1500** (main) — prior invent/retune FAILs cleared. **Still FAIL**: tip-owned **CONFLICT** vs fork **#204** / upstream **#291** (`cursor/mobskills-23-0a32` @ `84468de974`) on `sql/mob_skill_lists.sql` Amun **856,439** (this tip comments per LSB `abyssea_attohwa`; #204 enables). Fix: strip petro_gaze list/SQL/script overlap from this tip (leave to #204) **or** wait until #204 drops Amun enable / lands, then recheck. Keep MamoolJa **176** **1735/1737/1839/1840** + javelin script.
+
+- **#278** `8b4b57596c` (recheck; was PASS on `de4156a998` / parent `7a7f9cfc44`): unique vs #195 is still only uncomment `MamoolJa,176,1736` axe_throw (LSB `mamool_ja` + anim **1154** / range 15 via existing `INSERT IGNORE`). **FAIL**: tip-owned **CONFLICT** vs fork **#204** / upstream **#291** on unique file `sql/mob_skill_lists.sql` (Amun hunk inherited from new #195 tip). Blocked until #195 clears the #204 clash (or #204 merges/drops Amun). Content of the 1736 enable itself is OK.
+
+### PASS notes
+
+- **#136** `64a9c30ad8` (recheck; was `0a60790d40`): merge commit `Merge Led Astray (#190) into wotg-toau-2 tip`. **Zero** tip-owned `Aht_Urhgan_Whitegate/Zone.lua` CONFLICT vs fork **#190**, base Die-is-Cast `#237`/`#319` tip `140108b890`, main `03aa232`, and all open fork/upstream heads that touch Zone (fork #267/#258/#254/#246/#190; up #339/#336/#333/#327). Full unique-file tip-owned sweep clean. Led Astray regions **7–8** + CS **809/813** present; Such Sweet CS **956** additive on the same Zone. **#190 fully contained**: `caea7ea2f8` is an ancestor of `64a9c30ad8`; all 8 #190-vs-main paths exist on the tip; only `quests.lua` / `Zone.lua` blobs differ, and both are supersets (Such Sweet + `-- + --` annotations). **Close #190** as superseded by #136 — do **not** upstream #190 separately.
+
+- **#287** `350fad82ff`: xenoglossia **1823** anim **1285** self (LSB `mob_skills.yaml`); enables **only** `Dextrose` list **299** (LSB `dextrose` skills include xenoglossia; Guimauve pool **1840** already shares skill_list **299**). Script uses existing `EFFECT_SPONTANEITY` (UFASTCAST **150** + `EFFECTFLAG_MAGIC_BEGIN`) — DSP equivalent of LSB UFASTCAST listener. Based on main; luac OK; tip-owned merge-clean vs main + all open heads (no other tip ±enables 1823). Odd-ID Abyssea, pre-Adoulin.
+
+## 2026-12-30 (round 19e) — backlog abilities + missions
+
+Oldest never-upstreamed backlog batch (abilities #132–#134, missions #152/#160/#161). Reviewed via [QA abilities 132-134](bc-f7cbeaab-f56e-54df-9e03-bf232d528cf6) + [QA missions 152 160 161](bc-f44b8a17-fa94-5070-8ad4-787231f21024); results verified against live tips.
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #132 | `cursor/fix-job-abilities-6-f24d` | `0535341b3cecc72823bcf9c5be22ccfe5992410f` | **FAIL** |
+| #133 | `cursor/fix-job-abilities-7-f24d` | `8f3ddf22fb6ed227b48da9a9036e4613d38ea367` | **PASS** |
+| #134 | `cursor/fix-job-abilities-8-f24d` | `1ca8f6b96a707d3cf6209ca511d9ba3e9ba02c40` | **PASS** |
+| #152 | `cursor/missions-cop-4-b181` | `fb236eefe05edeccafb2fb4de9979b5dfbbc2b6d` | **PASS** (stack on CoP-2) |
+| #160 | `cursor/missions-wotg-2-b181` | `0164c1f5a411276ae370fa981fca8e8b2f107cb9` | **FAIL** |
+| #161 | `cursor/missions-cop-5-b181` | `2353db27f96fb5bdc3d24dfb8d48823baabb1062` | **PASS** (stack on CoP-2) |
+
+### FAIL details
+
+- **#132** `0535341b3c`:
+  1. `despoil.lua` random debuff pool omits `EFFECT_SLOW`; order/contents ≠ LSB `thief.lua` `despoilDebuffs`.
+  2. Uses `getStealItem()` / `itemStolen()` (`DROP_STEAL`) instead of LSB despoil droplist (`getDespoilItem` / `DROP_DESPOIL`); ignores per-debuff power/messages (always power 10).
+  3. `sengikori.lua` applies `MOD_SKILLCHAINBONUS` / `MOD_MAG_BURST_BONUS` on gain — LSB applies/consumes via WS hooks (`SENGIKORI_*_DMG_DEBUFF`); not “until next WS.”
+  4. Tip-owned **CONFLICT** in `sql/abilities.sql` vs `cursor/fix-job-abilities-4-f24d` @ `c9395ad118` (Spur insert after id 235).
+
+- **#160** `0164c1f5a411`:
+  1. **Valhalla regression**: removes live **Gifts of the Griffon** quest wiring from NPCs (worst: `Louxiard.lua` offer/trade/finish wiped for PoV-only). Compose with `elseif` / early-return (as #113), do not delete.
+  2. Tip-owned **CONFLICT** vs fork **#113** / upstream **#231** on `Southern_San_dOria_[S]/npcs/Raustigne.lua` (PoV M21 vs M09 CS 86).
+  3. PR text says Raustigne CS **148** stays on #113; tip implements full PoV turn-in helpers — align docs or move turn-in onto #113 stack.
+
+### PASS notes
+
+- **#133** `8f3ddf22fb`: Bounty Shot **269** insert-only (lv87, recast 60/id 51, anim 189) matches LSB→DSP; TH pre-bump ≤4 + floor 2; luac OK; merge-clean vs main + #132 + abilities-4 peer.
+- **#134** `1ca8f6b96a`: script-only nightmare/ultimate_terror; SQL 642/643 already on main; Valhalla pet patterns; merge-clean.
+- **#152** `fb236eefe05e`: Mothercrystals leave-CS trailing **1**; Three Paths BCNM path vars on `0x7d01` finish; `desires_of_emptiness` TextIDs → Vahzl; Sacrarium key at status **4**. tip-owned clean vs main/#161; stack on `feat/missions-cop-2` (sarthax **#222**) — merge #222/#123/#263 first. `needs-local-test`.
+- **#161** `2353db27f96f`: sewer CS `0x0067` gated status **2** (Valhalla ladder); PsoXja `prevZone == 111`; Ru’Hmet portal TextIDs. tip-owned clean; same CoP-2 stack. `needs-local-test`.
+
+## 2026-12-30 (round 19f)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #288 | `cursor/mobskills-ec45-06` | `c47372c55daa0f9027c90bae23bd7991a2a23fd5` | **PASS** (first full QA) |
+
+### PASS notes
+
+- **#288** `c47372c55d`: strap_cutter **2359** anim **1201** range **20** (LSB `mob_skills.yaml`); enables **only** `CheeseHoarder` list **288** (LSB Alzadaal `Cheese_Hoarder_Gigiroon` skills include strap_cutter; sole pool with skill_list **288** is Cheese_Hoarder_Gigiroon **705**). Script ports LSB shuffle + unequip 3–5 slots + `EFFECT_ENCUMBRANCE_I` 60s via DSP `getEquipID`/`unequipItem`/`bit.bor` (no `hasSlotEquipped`). Based on main; luac OK; tip-owned merge-clean vs main + all open heads including #287.
+
+## 2026-12-30 (round 19g)
+
+Upstream note: fork **#133/#134/#288/#152/#161** landed as sarthax **#346–#350**. Priority rechecks **#195/#278/#136** and **#287** remain as logged in rounds **19d**/**19f** (no new tips). Backlog resumes oldest-first after those; **#132/#160** returned to their agents (no re-QA here).
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #166 | `cursor/missions-toau-5-b181` | `a71a7d07d7bfc06dac133ee98df16574c017e67d` | **FAIL** |
+
+### FAIL details
+
+- **#166** `a71a7d07d7`: ToAU-5 Unraveling / Mhaura / `_20t` printf.
+  1. Tip-owned **CONFLICT** on `RuLude_Gardens/npcs/Pherimociel.lua` vs open upstream **#222** (and fork CoP tips **#123/#152/#161** / up **#263/#349/#350**) — #222 already owns Unraveling `10098`+`option==1`+`AhtUrganStatus`+`0x273E` paren fix.
+  2. Content delta beyond #222 is useful for Valhalla (`AhtUrganStatus==0` trigger gate; CS **10099** `needToZone`; warp **(0,0,0)** so Wajaom `onZoneIn` 0,0,0→CS 11 fires — #222 warps retail coords which **skip** that branch; Mhaura `require settings`; comment `_20t` printf). Restack on **#222** (keep-both / take Valhalla warp) then recheck.
+
+## 2026-12-30 (round 19h)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #167 | `cursor/missions-wotg-3-b181` | `15106333059ff40fd755487fb03dec3f011f7475` | **FAIL** |
+
+### FAIL details
+
+- **#167** `1510633305`: WotG-3 PoV Coucheutand/Rongelouts + shared helper.
+  1. Tip-owned **CONFLICT** on `Southern_San_dOria_[S]/npcs/Raustigne.lua` vs fork **#113** / upstream **#231** (PoV CS **148** helpers vs #113 M09/M11 ordering). Restack on #113 (early-return PoV above existing handlers) then recheck.
+  2. Content otherwise OK vs LSB `21_Proof_of_Valor`: Coucheutand bit **15** orc trades (16656/2510/2511/554 → 5/10/10/15); Rongelouts bit **18** gnole claw **2521** / Prog CS 137–144; TextIDs **14025/14026/14297**; rewards tier table; **keeps** Gifts of the Griffon on Rongelouts (unlike #160). Helper merges clean vs #160. luac OK. Stacked on `feat/wotg-missions-combined`.
+
+## 2026-12-30 (round 19i)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #181 | `cursor/missions-windurst-4-b181` | `aeea1ebacf275db5a78df91a142eca21cfd6bb61` | **PASS** |
+
+### PASS notes
+
+- **#181** `aeea1ebacf`: require-only fill-gaps. Eleven VAIN zone-ins get `require missions` (WINDURST/VAIN already referenced); Inner Horutoto `_5cp`–`_5cu` get `require keyitems` for `CRACKED_MANA_ORBS` (**28**); Patt-Pott gets missions+keyitems (Three Kingdoms consul); Nanaa Mihgo gets missions (Lost for Words). No logic/SQL/ID changes. Based on main; luac OK; tip-owned merge-clean vs main + all open heads. `needs-local-test` for VAIN zone-ins / orb KI / consul.
+
+## 2026-12-30 (round 19j)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #182 | `cursor/missions-sandoria-3-b181` | `cbb58417fd6d26f9624d5eae5fb907882798b4ea` | **PASS** |
+| #160 | `cursor/missions-wotg-2-b181` | `68403b5630997199dc09d421693e7bfcd04fa880` | **FAIL** (recheck; was `0164c1f5a411`) |
+
+### FAIL details
+
+- **#160** `68403b5630` (recheck on **#113** `d48be64a4cb3`):
+  1. Tip-owned **CONFLICT** on `Southern_San_dOria_[S]/npcs/Raustigne.lua` vs open fork **#167** (`1510633305`) — both add PoV CS **148** helpers; #167 is not stacked on this tip. Restack **#167** onto #160 (or drop Raustigne from #167) then recheck.
+  2. **Named recheck checks otherwise OK:**
+     - **Griffon intact:** Louxiard keeps offer `0x015` / stage `0x016`/`0x027` / plume trade `0x01A`+mask bit 1 **above** PoV CS 119; Elnonde/Sabiliont/Loillie/Machionage/Illeuse plume trades retained (same Griffon hit counts as main); Eumielle default `0x26E` restored.
+     - **Raustigne vs #113 / upstream #231:** merge-tree **clean** (SHA231 ≡ #113 tip); keeps CS 86/87/147/149 + BoyAndTheBeast; PoV early-return after M09.
+     - **PR text matches code:** body + README say CS **148** turn-in lives here via `wotg_proof_of_valor.onRaustigneTrigger/Finish` (not deferred to #113) — matches tip.
+  3. Hauberliond `npc_list` **17105510** `blank`→`Hauberliond` + slice SQL OK; luac OK; stacked on #113.
+
+### PASS notes
+
+- **#182** `cbb58417fd`: single `require keyitems` on `Xarcabard/npcs/qm5.lua` for existing `FIGURE_OF_GARUDA` (**482**) Breaking Barriers path. Based on main; tip-owned merge-clean; luac OK.
+
+## 2026-12-30 (round 19k)
+
+Priority tips unchanged vs 19d/19f — reconfirmed: #195/#278 still tip-owned CONFLICT vs open #204/#291; #136 still PASS (#190 ancestor; Zone clean); #287 still PASS. Upstream note: #181/#182 → sarthax **#351/#352**. #166/#167 with b181 for restack; #160 expected PASS after #167 restacks.
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #195 | `cursor/mobskills-21-0a32` | `91217abe414a3ee4c00390e3b4a304aa8c23828f` | **FAIL** (reconfirm; unchanged) |
+| #278 | `cursor/mobskills-35-0a32` | `8b4b57596cc6b8e74412cffbdb763d1895ae2f6d` | **FAIL** (reconfirm; unchanged) |
+| #136 | `cursor/quests-wotg-toau-2-c11b` | `64a9c30ad82a5e283d4498d9529b90e39aca8e8b` | **PASS** (reconfirm; unchanged) |
+| #287 | `cursor/mobskills-ec45-05` | `350fad82ffaa01933646fe35048b35ad98988192` | **PASS** (reconfirm; unchanged) |
+| #183 | `cursor/missions-rotz-3-b181` | `b51330cd65daf20efbc5eff5b3cff640165383e0` | **PASS** |
+| #188 | `cursor/npc-scripts-7-489e` | `1c938cafece937e2899bf5a9fe5e802ac682de89` | **PASS** |
+
+### PASS notes
+
+- **#183** `b51330cd65`: `Lower_Jeuno/Zone.lua` `require keyitems` for existing `LAMP_LIGHTERS_MEMBERSHIP_CARD` / Zilart hooks. Based on main; tip-owned clean; luac OK.
+- **#188** `1c938cafec`: new NPC scripts matching LSB ee1f794 — RoMaeve `qm3` Moongate Pass **485** + rotate/hide; Chamber `_4o0` Prismatic Fragment **247** CS 2; Hugo Merry map CS 5065/5066 + MAP_OF_AL_ZAHBI **1856**; Caedarva `qm8` Lamian Fang Key **2219** once/`VanadielDayOfTheYear`. Filenames match `npc_list` (Hugo **16982538**, RoMaeve qm3 **17277208** coords, Caedarva qm8 **17101317**, `_4o0` **17465555**). tip-owned clean; luac OK; no SQL.
+
+## 2026-12-30 (round 19l)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #189 | `cursor/quests-wotg-toau-3-c11b` | `c7ecc243d6c424226d11dd2a5a0c80f944f0f99b` | **PASS** |
+
+### PASS notes
+
+- **#189** `c7ecc243d6`: ToAU serpent chain on `feat/missions-toau-2`. Quest IDs **43–46** match LSB ahtUrhgan table. Saga/Ode/Bow/Fist CSIDs, Halvung qm7 **17031723** + LILAC_RIBBON **855**, Giwahb **16986746** + Frayed Arrow **2462**, Leypoint Rusty Medal **2461**, titles **501/507/508**, Imperial Gold **2187**, TextID offsets (BESIEGED **6834**, INCREASED_STANDING **8003**) documented vs LSB Δ. Wajaom Zone adds Saga CS 12→13 without breaking Unraveling status-1 gate. tip-owned merge-clean vs main + open heads; luac OK. `needs-local-test`.
+
+## 2026-12-30 (round 19m)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #190 | `cursor/quests-wotg-toau-4-c11b` | `caea7ea2f8a70416986c2d5aad28186c71ee8dd4` | **PASS** (superseded by #136; close) |
+
+### PASS notes
+
+- **#190** `caea7ea2f8`: unchanged tip; still an **ancestor** of #136 `64a9c30ad8`. Led Astray fully carried there. **Close #190**; do not upstream separately (same as 19d).
+
+## 2026-12-30 (round 19n)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #191 | `cursor/npc-scripts-8-489e` | `bc6c0540a8fa53af8d760ac92586e8ff3fd9ef32` | **PASS** |
+
+### PASS notes
+
+- **#191** `bc6c0540a8`: Den `_4gb` blue rancor altar (items **1138→1141**, LANTERN_OFFSET+13) matches Valhalla `_4gc`/`_4gd` trade pattern + LSB trigger text; Pecca-Pocca Requiem CS 233/234 + SHEAF **970**; Vunkerl qm4 Redeeming Rocks prog 3→4 + KIONITE **953** (npc **17117955** coords). Quest/KI IDs from globals; tip-owned clean; luac OK.
+
+## 2026-12-30 (round 19o)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #192 | `cursor/npc-scripts-9-489e` | `68122812072a6e62d992fbd413fdeeeff623ae46` | **PASS** |
+
+### PASS notes
+
+- **#192** `6812281207`: Heptachiond Requiem (CS 104–108, reward Recall-Meriph **4689**); Rodeupansat Evil at the Inlet (CS 106–110, seal **968**, reward Recall-Jugner **4687**); Vunkerl qm6 CS 112 removes seal. CSIDs match LSB; npc_list Heptachiond **17494766**, Rodeupansat **17478150**, qm6 **17117983**. Pairs with #191 Pecca-Pocca. tip-owned clean; luac OK. `needs-local-test` (Campaign brass ribbon TODO noted, matches LSB).
+
+## 2026-12-30 (round 19p)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #194 | `cursor/quests-balasiel-knight-c11b` | `b141ee6cb8fca9db7d7c61372b187329fea0344c` | **PASS** |
+
+### PASS notes
+
+- **#194** `b141ee6cb8`: on `feat/quests-ws-1`. Fixes re-offer read of `SquiresTest_Event`; Test II gate **lvl ≥10** (LSB); Knight's Test uses `ADVANCED_JOB_LEVEL`; adds `JOB_GESTURE_PALADIN` **1744** on PLD unlock; Chanpau CS `0x275` sets `SquiresTestII_Option` for Morjean. tip-owned clean vs main/open; luac OK. `needs-local-test`.
+
+## 2026-12-30 (round 19q)
+
+Priority rechecks after tip restacks: #167 onto #160 (Raustigne unique dropped); #166 onto up#222; #132 Despoil-only on #133/up#346; #195 drops petro_gaze/#204 overlap; #278 restacked on new #195.
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #167 | `cursor/missions-wotg-3-b181` | `6f90d7d4ac35874029df846aa861ee7cbdd1db3a` | **PASS** (recheck; was `1510633305`) |
+| #160 | `cursor/missions-wotg-2-b181` | `68403b5630997199dc09d421693e7bfcd04fa880` | **PASS** (recheck; prior FAIL was vs old #167) |
+| #166 | `cursor/missions-toau-5-b181` | `f8cc033d7523cf6a23fb9ecd7e48a0045c5b882f` | **PASS** (recheck; was `a71a7d07d7`) |
+| #132 | `cursor/form-job-abilities-6-f24d` | `bceec877f2270faf05b77b3dbab545f0e6184380` | **PASS** (recheck; was `0535341b3c`) |
+| #195 | `cursor/mobskills-21-0a32` | `3be90333c8fa01d1f3418dbe34fb6f917e5a85c5` | **PASS** (recheck; was `91217abe41`) |
+| #278 | `cursor/mobskills-35-0a32` | `b7f674b0d37a4d17b5124c6cebf5fda2afa3298f` | **PASS** (recheck; was `8b4b57596c`) |
+
+### PASS notes
+
+- **#167** `6f90d7d4ac` (on **#160** `68403b5630`): unique no longer owns `Raustigne.lua` (inherited only). Coucheutand bit **15** orc trades (16656/2510/2511/554 → 5/10/10/15); Rongelouts bit **18** gnole claw **2521** / CS 137–144; Griffon plume trade kept. tip-owned merge-clean vs main + all open (incl. #263/#349/#350). luac OK.
+
+- **#160** `68403b5630` (on **#113** `d48be64a4cb3`): prior tip-owned CONFLICT vs #167 on Raustigne **cleared** (167 restacked). Griffon intact on Louxiard (`0x015`/`0x016`/`0x027`/plume above PoV 119); Raustigne CS 86/87/147/149 + BoyAndTheBeast + PoV helper; Hauberliond `npc_list` **17105510**. tip-owned clean vs main + open. luac OK.
+
+- **#166** `f8cc033d75` (on up**#222** `370b5cd402` / `feat/missions-cop-2`): Valhalla delta only — Pherimociel gates `AhtUrganStatus==0`; CS **10099** `needToZone(true)`; warp `(0,0,0)` zone 51; Mhaura `require settings`. Keeps #222 `option==1` + `0x273E` paren. tip-owned clean vs main + #263/#349/#350 + open. luac OK.
+
+- **#132** `bceec877f2` (on **#133**/`cursor/form-job-abilities-7-f24d` ≡ up**#346** `8f3ddf22fb`): Despoil-only (Sengikori dropped). `despoilDebuffs` order + `processDebuff` powers/messages match LSB ee1f794 `thief.lua` exactly (EVA/DEF/ACC/ATK/MAB/MDB/SLOW; powers 10/30/10/20/10/20/MND-slow clamp). `despoil_effects` rows match LSB. DSP `DROP_DESPOIL=0x04` used in `getDespoilItem` with steal fallback; `itemDespoiled` / `getDespoilDebuff` bound. Ability id **212** fills DSP enum gap (LSB id 228). `abilities.sql` insert-only; merge-tree **clean** vs abilities-4 Spur **265** + all form-job-abilities-* + open heads. luac OK.
+
+- **#195** `3be90333c8` (based on main): petro_gaze script/SQL/list overlap with **#204**/up**#291** **removed**. No Amun **856/439** or LividrootAmoo **296/318** enables; somersault **318** ready left at main **1500** (no shared-row retune to 1000). MamoolJa **176** keeps **1735/1737/1839/1840**; javelin_throw script AnimationSub/DRG + SQL anim **1153**/range **15**. tip-owned merge-clean vs #204/#291 + all open. luac OK.
+
+- **#278** `b7f674b0d3` (on **#195** `3be90333c8`): unique only uncomment MamoolJa **176/1736** axe_throw (LSB `mamool_ja`; anim **1154** via existing INSERT IGNORE). tip-owned clean vs #204/#291 + all open. Content OK.
+
+## 2026-12-30 (round 19r) — HOLD
+
+Von HOLD: pause for Sarthax catch-up. In-flight fix rechecks finished in **19q** (all **PASS**). Backlog sweep (#196/#197/#199/#200/#202/#215/#242/#253) **skipped**. Open `-c11b` quest batch tips unchanged vs last PASS (12 open PRs; #190 already closed as superseded by #136). No further QA until resume.
+
+## 2026-12-30 (round 19s) — last before HOLD
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #290 | `cursor/quests-wayward-teatime-c11b` | `9d8855120d86b124bd7d021cf69337eac5693bd7` | **FAIL** |
+
+### FAIL notes
+
+- **#290** `9d8855120d` (based on main): Wayward Automaton + Operation Teatime (PUP AF1/AF2).
+  1. **Tip-owned add/add CONFLICT** on `scripts/zones/Caedarva_Mire/mobs/Caedarva_Toad.lua` vs open fork **#249** / upstream **#329** (`cursor/nm-scripts-17-489e` @ `87baa0b962`) — #249 stub (REGAIN only, empty `onMobDeath`); this tip has quest death → `TheWaywardAutomatonNM`. Fix: restack/keep-both preferring this quest `onMobDeath`, or land #290 first and drop stub from #249/#329, then recheck.
+  2. **Content otherwise OK (for after conflict clear):** port-only from LSB ee1f794 Iruki/Dnegan/qm9/qm10/toad; CSIDs 774–781 / 289–290 / 14–15; items **17858**/**15602**/**4161**/**5570**; TextIDs **7600/7601**; toad **17101145**; qm9/qm10 **17101325/17101326** match `npc_list`. Existing No Strings Attached CSIDs **0x0103–0x010b** + finish (animator **17859**, job 18, attachments) preserved ahead of AF gates. Dnegan day-gate → `VanadielDayOfTheYear` (LSB `VanadielUniqueDay` unbound); Teatime progress var unified to Iruki spelling. tip-owned clean vs main + all other open heads; luac OK. `needs-local-test`.
+
+HOLD remains in effect after this entry.
+
+## 2026-12-30 (round 19t) — last before full HOLD
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #290 | `cursor/quests-wayward-teatime-c11b` | `d1bd010b7aa1c4158ed347b68e9d962f9c60fdbe` | **PASS** (recheck; was `9d8855120d`) |
+
+### PASS notes
+
+- **#290** `d1bd010b7a` (recheck; stacked on **#249**/up**#329** `87baa0b962`): prior tip-owned toad CONFLICT cleared. Unique `Caedarva_Toad.lua` keeps #249 `onMobSpawn` **MOD_REGAIN 100** + adds LSB quest `onMobDeath` → `TheWaywardAutomatonNM`. tip-owned merge-clean vs main + all open heads (incl. parent). Content from 19s still OK (Iruki No Strings preserved; CSIDs/items/TextIDs). luac OK.
+
+Full HOLD after this entry — no further QA until Von says resume.
