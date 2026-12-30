@@ -720,3 +720,13 @@ Priority tips unchanged vs 19d/19f — reconfirmed: #195/#278 still tip-owned CO
 ### PASS notes
 
 - **#189** `c7ecc243d6`: ToAU serpent chain on `feat/missions-toau-2`. Quest IDs **43–46** match LSB ahtUrhgan table. Saga/Ode/Bow/Fist CSIDs, Halvung qm7 **17031723** + LILAC_RIBBON **855**, Giwahb **16986746** + Frayed Arrow **2462**, Leypoint Rusty Medal **2461**, titles **501/507/508**, Imperial Gold **2187**, TextID offsets (BESIEGED **6834**, INCREASED_STANDING **8003**) documented vs LSB Δ. Wajaom Zone adds Saga CS 12→13 without breaking Unraveling status-1 gate. tip-owned merge-clean vs main + open heads; luac OK. `needs-local-test`.
+
+## 2026-12-30 (round 19m)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #190 | `cursor/quests-wotg-toau-4-c11b` | `caea7ea2f8a70416986c2d5aad28186c71ee8dd4` | **PASS** (superseded by #136; close) |
+
+### PASS notes
+
+- **#190** `caea7ea2f8`: unchanged tip; still an **ancestor** of #136 `64a9c30ad8`. Led Astray fully carried there. **Close #190**; do not upstream separately (same as 19d).
