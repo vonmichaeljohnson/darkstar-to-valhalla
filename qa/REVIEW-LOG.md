@@ -388,3 +388,21 @@ _(none)_
 - **#265** `99a49cfcf5` (unique vs #256 `3b3ddc65bb`): **7** `mob_groups` rows — dropid **0→new only**, no other columns: **10181** Chasm_Gnat→**4795**, **10253** Brine_Crab→**4796**, **2402** Poroggo_Madame→**4797**, **2474** Troll_Engraver→**4798**, Hazhalm **2708/2714/2715**→shared **4794**. Droplist loot matches LSB ee1f794 (gnat_wing common+despoil; powder_casket uncommon; Poroggo/Troll remnant `one_of` armor; page **5415**). New dropids **4795–4798** absent on main; no unique dup vs open upstream #170/#316/#332 (stack ancestors only). tip-owned merge-clean vs main + all fork/upstream (inherited AH `map.cpp` only).
 
 - Merge-tree vs main `03aa232` + all open upstream + all fork heads + batch peers: no tip-owned CONFLICT for either tip.
+
+
+## 2026-12-30 (round 16)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #267 | `cursor/quests-omens-c11b` | `b069e400cd65b7bfd83d745bcdfe38554af70caa` | **PASS** |
+
+### FAIL details
+
+_(none)_
+
+### PASS notes
+
+- **#267** `b069e400cd` (unique vs #258 `bb059b37e3`): Omens **Aht Urhgan 22** BLU AF2 — CSIDs **710–716 / 771 / 9**, KI **SEALED_IMMORTAL_ENVELOPE=835**, reward **Magus Charuqs 15684** + title **IMMORTAL_LION=486**, timers/needToZone match LSB `BLU_AF2_Omens.lua`. Aydeewa script `15.lua` for npc **17056406** (name `15` in `npc_list`; coords match LSB `blank_omens`).
+- **BCNM 1122** (was previously skipped): `bcnm.lua` entry gate Prog==0; `bcnms/omens.lua` win→Prog 1; `bcnm_info` **1122** already on main; slice only **INSERT**s free spawn ids **17039374/81/88** (LSB primary flan/area coords) + `bcnm_battlefield` rows — no edits to live `mob_pools`/`mob_groups`/`bcnm_info`. Solo one-flan (LSB party-scaled extras omitted; documented).
+- `Immortal_Flan.lua`: ports ALWAYS_AGGRO + MAGIC_COOL **35**; omits LSB SIGHT_RANGE / engage REGAIN / SetMagicCastingEnabled and non-DSP `BASE_DAMAGE_MULTIPLIER` — combat polish gap only; quest/BCNM path OK (local-test flan feel).
+- Stacked on #258/#254; luac OK; tip-owned merge-clean vs main + all fork/upstream (inherited AH `map.cpp` only; no `bcnm.lua` tip-owned peers).
