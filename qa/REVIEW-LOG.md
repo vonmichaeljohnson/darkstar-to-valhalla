@@ -418,7 +418,9 @@ _(none)_
 
 | Fork PR | Branch | Head SHA | Result |
 |--------:|--------|----------|--------|
-| #274 | `cursor/mobskills-ec45-02` | `8d16a05cc12ec13b2e2a86767e53d03ec64db090` | **FAIL** |
+| #274 | `cursor/mobskills-ec45-02` | `8d16a05cc12ec13b2e2a86767e53d03ec64db090` | **FAIL** (superseded) |
+| #274 | `cursor/mobskills-ec45-02` | `57bb2ee9ea289469dacaaa5c1373f83fb5799e91` | **PASS** (recheck) |
+| #276 | `cursor/mobskills-34-0a32` | `516df4925b69d1e595f58551d94b2c4d77c75228` | **FAIL** |
 
 ### FAIL details
 
@@ -427,6 +429,14 @@ _(none)_
   2. Fix: **drop** `INSERT ... ('Kadraeth_the_Hatespawn',920,1969)`; keep **Ashtaerh_the_Gallvexed 788** (LSB `skill_list: soulflayer_nm` id **234** includes reprobation) + skill SQL/script.
   3. Otherwise OK: uncomment-only skill row — anim **1333**, aoe sphere **1**, dist **7** match LSB yaml; script `dispelAllStatusEffect(DISPELABLE|FOOD)` + `DISAPPEAR_NUM` matches LSB / Valhalla `mind_purge` pattern; no shared-list enables; no open-PR dup; tip-owned merge-clean (inherited AH `map.cpp` only).
 
+### FAIL details (continued)
+
+- **#276** `516df4925b69`: Shrouded Maw Diabolos list **378** enable of 1903/1904/1905/1906/1907/1910.
+  1. LSB ee1f794 `data/mob_skill_lists.yaml` list **`diabolos` id 378** contains only **`noctoshield_1`** (skill id **546**). The claimed six skills live on LSB **`pet_diabolos` id 380** — which Valhalla already has fully enabled (`Pet-Diabolos`,380). Enabling them on 378 invents list membership LSB does not give Shrouded Maw Diabolos.
+  2. **Existing-row changes** in `sql/mob_skills.sql`: live inserts 1904/1905/1906/1907 change anim **142→1126**, **143→916**, **144→917**, **145→1127**. Those skill ids are already used by Valhalla **Pet-Diabolos 380** (and shared by Dynamis list 35 when enabled) — anim edits override the existing Diabolos pet implementation.
+  3. Tip-owned **add/add CONFLICT** vs upstream sarthax **#205** `feat/mobskills-7-9-12` on `camisado.lua`, `dream_shroud.lua`, `nether_blast.lua` (and peers).
+  4. List **35** correctly untouched. Scripts are mostly faithful DSP ports of LSB pet scripts, but that does not clear (1)–(3). Fix direction: do **not** enable 378 bloodpacts; do **not** retarget live skill-row anims used by pet 380; if Shrouded Maw needs moves, align with LSB’s actual 378 content (`noctoshield_1` / id 546) or a Claude-sourced non-invented list plan.
+
 ### PASS notes
 
-_(none this item)_
+- **#274** `57bb2ee9ea` (recheck; was `8d16a05cc1`): Kadraeth **920** reprobation row remains commented; only **Ashtaerh 788** enabled. Skill SQL anim **1333** / sphere r7 + `reprobation.lua` food-dispel unchanged OK. tip-owned merge-clean vs main + all fork/upstream heads (inherited AH `map.cpp` only). No open-PR dup.
