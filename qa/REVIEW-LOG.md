@@ -321,3 +321,94 @@ New merge rule: any textual merge-tree CONFLICT (including adjacent keep-both) v
 
 - **#255** `0f86367c65`: live `('Hippogryph',141,1330)` removed; `:595` remains `-- INSERT ... 1330`. Skills **579**/**580** (anim 913/914; choke para 25 / silence 1; Fantod power 400 + subPower 1) + lists 140/141/786 enables match LSB. `boost.lua` Fantod path `subPower==1 and isMob()` only. merge-tree clean vs main, #229/#322, batch peer #256, and tip-owned files vs open PRs (only inherited AH `map.cpp`).
 - **#256** `3b3ddc65bb`: unique vs #245 is droplist-only — fills empty main tables **6860** / **17709** / **2020** (0 rows on main; groups already wired). Loot matches LSB YAML (Fire_Elemental always+2×common fire_cluster; Cwn_Cyrff very_common swan_bilbo; Land_Pugil uncommon/common + steal/despoil). No `mob_groups` edits in unique diff; no dropid overlap with other open tips; merge-clean vs main + open PRs (tip-owned).
+
+
+## 2026-12-30 (round 13)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #254 | `cursor/quests-striking-balance-c11b` | `42811dab0a3d811cf7edad144fdf53b1c639d672` | **PASS** |
+| #257 | `cursor/mobskills-30-0a32` | `865e3e5a6df8bc9e3d85bac55ef0303441ae11d2` | **PASS** |
+| #258 | `cursor/quests-transformations-c11b` | `4fa806770d6e90a1950af8c74e29626012b8e4df` | **FAIL** |
+| #259 | `cursor/helm-logging-abyssea-ec45` | `11ddc3b1feb9b53c586ac7f95844ee2587dc128c` | **FAIL** |
+
+### FAIL details
+
+- **#258** `4fa806770d`: tip-owned merge-tree **CONFLICT** vs open upstream **#191** (`feat/missions-toau-1` `8e77fed9b3`) on `scripts/zones/Aht_Urhgan_Whitegate/npcs/Imperial_Whitegate.lua` — both edit the `csid == 3155` finish block (#191 wraps `addItem(129)` in free-slot check; #258 appends `elseif (csid == 722)` Transformations). Round-11 rule: any textual CONFLICT (incl. adjacent keep-both) → FAIL. Fix: restack on #191 (or keep-both the inventory guard + CS 722). Content otherwise OK: stacked on #254; CSIDs/vars LSB-aligned; does **not** edit #249 `Soulflayer.lua`.
+
+- **#259** `11ddc3b1fe`:
+  1. Duplicates open upstream **#170** (`feat/fishing-and-helm-lv90-gaps` `92bf0a1f18`) which already adds Abyssea-La Theine **132** + Abyssea-Misareaux **216** logging NPC/drop tables (same ids/rates).
+  2. tip-owned merge-tree **CONFLICT** vs #170 on `scripts/globals/logging.lua` (zone-order/comment wording only; same payload).
+  Fix: close as dup of #170, or restack only if #170 is abandoned.
+  Content checks (would PASS alone): zones **132/216** absent on main `03aa232`; LSB ee1f794 weights (sum 10000) → DSP cumulatives match tip exactly (La Theine 0.218…1.0; Misareaux 0.232…1.0 incl. depletion-pool ELM/OAK at base weights); NPC ids **17318671–76** / **17662716–21** = `Logging_Point` in `sql/npc_list.sql`; existing zones untouched except Ghelsba **140** terminator `,`↔`;`.
+
+### PASS notes
+
+- **#254** `42811dab0a`: `STRIKING_A_BALANCE=63`; blank NPC **16974404** from LSB al_zahbi npcs.yaml + slice SQL; Saliyahf/Wazyih/cuboid/CS flow LSB-aligned. merge-tree tip-owned clean vs main + open PRs + round-13 peers (only inherited AH `map.cpp`).
+- **#257** `865e3e5a6d`: skill **1820** vitriolic_shower — anim **1295**, aoe frontal cone dist **10**, Burn 30/3/60; lists **254** Wamouracampa + **289** BrassBorer uncommented only; no other live 1820 enables. Luac OK; tip-owned merge-clean vs main/open/peers.
+- Merge-tree vs main `03aa232` + all open upstream + batch peers: tip-owned FAILs are #258↔#191 and #259↔#170; #254/#257 clean (inherited AH `map.cpp` only).
+
+
+## 2026-12-30 (round 14)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #261 | `cursor/mobskills-31-0a32` | `b424b9e7d148c61af685a5a0a2cb2871d74ffdf7` | **PASS** |
+| #258 | `cursor/quests-transformations-c11b` | `bb059b37e3dd091eff97854941e80f7cb601d7d1` | **PASS** (recheck; was FAIL @ `4fa806770d`) |
+
+### FAIL details
+
+_(none)_
+
+### PASS notes
+
+- **#261** `b424b9e7d1`: skill **1026** arbor_storm — anim **727**, aoe sphere **1**, dist **10**, knockback **2**, ready 2000/1500 match LSB `mob_skills.yaml`; script fTP **2.0** → `dmgmod=2`, pierce, Weight **75**/60 match LSB `arbor_storm.lua` (LSB `NUMSHADOWS_3` is TODO; DSP uses `info.hitslanded`). Lists: uncomment only **853** Siranpa-kamuy + **870** Mielikki (LSB Mielikki has `# arbor_storm`; Siranpa list stub is arbor_storm-only). No other open PR enables 1026. Luac OK. tip-owned merge-clean vs main + all fork/upstream heads (inherited AH `map.cpp` only; main conflicts the same way).
+
+- **#258** `bb059b37e3` (recheck): CS **722** finish moved above the mission `if/elseif` chain — no longer adjacent to `csid==3155`. merge-tree vs upstream **#191** `8e77fed9b3` **clean**; 3-way merge keeps #191’s free-slot guard + `ITEM_OBTAINED` on `3155/option==6` unchanged. tip-owned clean vs main + all fork/upstream heads (inherited AH `map.cpp` only). Still stacked on #254; does not edit #249 Soulflayer.
+
+- Merge-tree vs main `03aa232` + all open upstream + all fork heads + batch peers: no tip-owned CONFLICT for either tip.
+
+
+## 2026-12-30 (round 15)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #263 | `cursor/mobskills-32-0a32` | `68051ee2a4fa53a667bf2dc9e9a34ea68f94e7b4` | **FAIL** (superseded) |
+| #263 | `cursor/mobskills-32-0a32` | `34e300cb28a0ddc5ba16a0c3a9549ebeb01c77fc` | **PASS** (recheck; Tiger 242 dropped) |
+| #265 | `cursor/droplists-remaining-gaps-ec45` | `99a49cfcf505fca0901d5e0f8bd41b0d85fc010c` | **PASS** |
+
+### FAIL details (prior tip)
+
+- **#263** `68051ee2a4`: enabled **2207** on generic **Tiger** list **242** (~50 pools). Fixed on `34e300cb28` (242 left commented).
+
+### PASS notes
+
+- **#263** `34e300cb28`: Tiger **242** remains `-- INSERT ... 2207`; enables only **822** Megantereon / **926** Rakshas / **974** Yaguarogui_group_1. Skill SQL anim **1606**, sphere r**8**, ready **2000**; Amnesia **35**/60. Abyssea NMs in Valhalla zones 132/217/253. Luac OK. tip-owned merge-clean vs main + all fork/upstream (inherited AH `map.cpp` only).
+
+- **#265** `99a49cfcf5` (unique vs #256 `3b3ddc65bb`): **7** `mob_groups` rows — dropid **0→new only**, no other columns: **10181** Chasm_Gnat→**4795**, **10253** Brine_Crab→**4796**, **2402** Poroggo_Madame→**4797**, **2474** Troll_Engraver→**4798**, Hazhalm **2708/2714/2715**→shared **4794**. Droplist loot matches LSB ee1f794 (gnat_wing common+despoil; powder_casket uncommon; Poroggo/Troll remnant `one_of` armor; page **5415**). New dropids **4795–4798** absent on main; no unique dup vs open upstream #170/#316/#332 (stack ancestors only). tip-owned merge-clean vs main + all fork/upstream (inherited AH `map.cpp` only).
+
+- Merge-tree vs main `03aa232` + all open upstream + all fork heads + batch peers: no tip-owned CONFLICT for either tip.
+
+
+## 2026-12-30 (round 16)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #267 | `cursor/quests-omens-c11b` | `b069e400cd65b7bfd83d745bcdfe38554af70caa` | **PASS** (held: thin flan / solo; superseded) |
+| #267 | `cursor/quests-omens-c11b` | `3861b381c13c47f47b15b86063123a9c0c54cd6a` | **PASS** (recheck) |
+| #269 | `cursor/mobskills-33-0a32` | `4d0c8837517c89767e95e933f77e6e7f29dfe9c6` | **PASS** |
+| #271 | `cursor/mobskills-ec45-01` | `3f733d82170d726062df99cfdf78306c93caa3e1` | **PASS** |
+
+### FAIL details
+
+_(none)_
+
+### PASS notes
+
+- **#267** `3861b381c1` (recheck; unique vs #258 `bb059b37e3`): prior tip lacked LSB flan combat hooks and party-scale flans. Now: `Immortal_Flan.lua` has **SIGHT_RANGE 15**, spawn `SetMagicCastingEnabled(false)`, engage **REGAIN 30** + magic on (`onMobEngaged` = DSP dispatch); skips only `BASE_DAMAGE_MULTIPLIER` (no Valhalla MOBMOD — stated in PR/README). Slice inserts all **18** LSB Omens flans (ids/coords from `navukgo_execution_chamber/mobs.yaml`; free on main). `omens.lua` spawns extras `1 + floor((n-1)/3)` max 6 matching LSB; extras use bcnm condition **0** with concrete Valhalla reason (`battlefield.cpp` `allEnemiesDefeated` softlocks unspawned `CONDITION_WIN_REQUIREMENT`). Quest CSIDs/KI/reward unchanged OK. Luac OK; tip-owned merge-clean vs main + all fork/upstream + #269/#271 (inherited AH `map.cpp` only).
+
+- **#269** `4d0c883751` (unique vs #248 `a3827afc3b`): skill **1540** citadel_buster — uncomment only; SQL anim **1081**, aoe **2** (target sphere), dist **20** match LSB; script fixed base **2088** Light + `resetEnmity` match LSB. List **Proto-Ultima 729** only. Luac OK; tip-owned merge-clean.
+
+- **#271** `3f733d8217`: skill **1847** frenzy_pollen — uncomment only; anim **79**, self; Hundred Fists **20s** match LSB. List **Chasmic_Hornet 814** only. Luac OK; tip-owned merge-clean.
+
+- Merge-tree vs main `03aa232` + all open upstream + all fork heads + batch peers: no tip-owned CONFLICT for #267/#269/#271.
