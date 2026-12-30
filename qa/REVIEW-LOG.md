@@ -184,3 +184,35 @@ No prior `qa/REVIEW-LOG.md` existed, so every open fork PR is technically “new
 - Mission dead-ends #219–#221: documented DSP substitutes where Apocalypse Nigh / BCNMs unwired; luac + merge-tree clean.
 - #168: Odin **4768** only; Poroggo removed; on droplists-9.
 - #157: LIVE enables 819/820/1339/1698/1794/1795/2104 LSB-aligned; 2157/2186/2221 intentionally left commented; merge-clean with #187 via shared malediction row.
+
+
+## 2026-12-30 (round 8)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #187 | `cursor/mobskills-20-0a32` | `b8769b4c0bde2471b6255b59884efc2b81f954c1` | **PASS** (zarraqa 1747 + Troll list; merge-clean with #151/#260) |
+| #151 | `feat/assault-2` | `042fb3b8d5073a398046c818323d0fd15a09d9c2` | **PASS** (same tip as upstream #260; only 1747/1748 rows bumped) |
+| #230 | `cursor/quests-embers-past-c11b` | `1498d5a0544e2fadf9fd48317c3a7185bd3198dd` | **PASS** (stacked on #228/#312) |
+| #231 | `cursor/missions-asa-empire-b181` | `1e6e69fa0913f4ed90a052d27c4c0568e20efd66` | **FAIL** |
+| #232 | `cursor/nm-scripts-15-489e` | `3b75328d4b2fdac18a34de413effde6e02be9222` | **FAIL** |
+| #233 | `cursor/mobskills-25-0a32` | `ed0f96c003e9bde5da993caf9db13f4ae8901b5b` | **PASS** |
+| #234 | `cursor/droplists-leftover-nms-ec45` | `14bc270db27936b26caf25861c5ca9871322a888` | **PASS** (dropids 4769–4779; no overlap with #212 4728–4742) |
+| #235 | `cursor/fix-spells-ws-8-f24d` | `21d5720e1461408c3b981d9ab1fd2a833ef745c1` | **FAIL** |
+
+### FAIL details
+
+- **#231**: invents BLACK_BOOK trades. `scripts/zones/Norg/npcs/Andrause.lua:8–10` and `:123–124` accept any `soul_plate` (2477) for the three slots. LSB `ee1f794` `scripts/missions/asa/05_Enemy_Of_The_Empire_I.lua` requires `trade:getItem(0):getExData().signature` to match the randomly assigned `mobList[*][2]` entry. Fix: do not ship interim any-plate; either wire signature matching (needs soultrapper exdata) or leave Andrause unfinished with `TODO(soultrapper)` and no BLACK_BOOK grant from unmatched plates.
+
+- **#232**:
+  1. `sql/mob_pools.sql:177` — Anansi pool **117** `cmbDmgMult` **100→150**. Valhalla already has 100; not a default-gap fill. Fix: revert to **100**.
+  2. merge-tree CONFLICT (add/add) vs open upstream **#148** (`fix/bcnm-dynamic-fights`) on `scripts/zones/QuBia_Arena/mobs/Anansi.lua`. Fix: drop Anansi from this batch (keep other NMs) or restack on #148; #148 already has the fuller Come Into My Parlor script.
+
+- **#235**: invents Carol II potency. `scripts/globals/spells/fire_carol_ii.lua:26` `power = 20`, `:32–34` cap **40**, `:46` duration **120**, `:53` `EFFECT_CAROL` tier **2** (same in earth/water/wind_carol_ii.lua). Cloned from Valhalla Carol I; LSB has Carol II scripts unimplemented, and the only LSB numbers are the *commented* `enhancing_song.lua` CAROL_II rows (`power_base 10`, `skill_req 400`, `power_cap 15`, effect `CAROL_II`). Fix: do not invent — leave Carol II unimplemented, or implement only from a sourced table (not Carol I clone).
+
+### PASS notes
+
+- **#187 / #151**: both enable zarraqa **1747** (anim 1236, dist 25) and zarbzan **1748** + Troll list rows; merge-tree clean with each other and main.
+- **#230**: Embers CSIDs 916–921 / Wajaom 16–19 / Zhayolm 15–18 match LSB; NPC names SprightlyFoots / WitheredPetals from `npc_list`; contains #312.
+- **#233**: memory_of_* 1221–1227 anim/aoe/dist/ready match LSB yaml; Weeper list uncommented; luac OK.
+- **#234**: leftover NM loot from LSB zone yaml; dropids continue after #261’s 4768; merge-clean with #212 and other open droplist PRs.
+- Merge-tree vs main `03aa232` + all open upstream (incl. #304–#312) + batch peers: only #232↔#148 conflict beyond content FAILs above.
