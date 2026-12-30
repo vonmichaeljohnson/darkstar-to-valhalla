@@ -1346,8 +1346,8 @@ INSERT INTO `mob_skill_lists` VALUES ('MahjlaefThePai',311,1968);
 -- INSERT INTO `mob_skill_lists` VALUES ('Nuhn',312,1696);
 -- INSERT INTO `mob_skill_lists` VALUES ('Nuhn',312,1693);
 -- INSERT INTO `mob_skill_lists` VALUES ('Nuhn',312,1698);
--- INSERT INTO `mob_skill_lists` VALUES ('Nuhn',312,1977);
--- INSERT INTO `mob_skill_lists` VALUES ('Nuhn',312,1978);
+INSERT INTO `mob_skill_lists` VALUES ('Nuhn',312,1977);
+INSERT INTO `mob_skill_lists` VALUES ('Nuhn',312,1978);
 INSERT INTO `mob_skill_lists` VALUES ('Tinnin',313,1828);
 INSERT INTO `mob_skill_lists` VALUES ('Tinnin',313,1829);
 INSERT INTO `mob_skill_lists` VALUES ('Tinnin',313,1830);
@@ -3161,14 +3161,14 @@ INSERT INTO `mob_skill_lists` VALUES ('Cirein-croin_pre50',889,1694); -- vile_be
 INSERT INTO `mob_skill_lists` VALUES ('Cirein-croin_pre50',889,1695); -- sesmec_tail
 INSERT INTO `mob_skill_lists` VALUES ('Cirein-croin_pre50',889,1696); -- hypnic_lamp
 INSERT INTO `mob_skill_lists` VALUES ('Cirein-croin_pre50',889,1697); -- seaspray
--- INSERT INTO `mob_skill_lists` VALUES ('Cirein-croin_pre50',889,1978); -- abominable_belch
+INSERT INTO `mob_skill_lists` VALUES ('Cirein-croin_pre50',889,1978); -- abominable_belch
 -- INSERT INTO `mob_skill_lists` VALUES ('Cirein-croin_pre50',889,2639); -- mayhem_lantern
 INSERT INTO `mob_skill_lists` VALUES ('Cirein-croin_post50',890,1694); -- vile_belch
 INSERT INTO `mob_skill_lists` VALUES ('Cirein-croin_post50',890,1695); -- sesmec_tail
 INSERT INTO `mob_skill_lists` VALUES ('Cirein-croin_post50',890,1696); -- hypnic_lamp
 INSERT INTO `mob_skill_lists` VALUES ('Cirein-croin_post50',890,1697); -- seaspray
--- INSERT INTO `mob_skill_lists` VALUES ('Cirein-croin_post50',890,1977); -- deathgnash
--- INSERT INTO `mob_skill_lists` VALUES ('Cirein-croin_post50',890,1978); -- abominable_belch
+INSERT INTO `mob_skill_lists` VALUES ('Cirein-croin_post50',890,1977); -- deathgnash
+INSERT INTO `mob_skill_lists` VALUES ('Cirein-croin_post50',890,1978); -- abominable_belch
 -- INSERT INTO `mob_skill_lists` VALUES ('Cirein-croin_post50',890,2639); -- mayhem_lantern
 
 INSERT INTO `mob_skill_lists` VALUES ('Funereal_Apkallu',891,1713); -- Yawn
