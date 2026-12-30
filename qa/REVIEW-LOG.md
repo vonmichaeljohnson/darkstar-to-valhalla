@@ -787,3 +787,7 @@ Priority rechecks after tip restacks: #167 onto #160 (Raustigne unique dropped);
 - **#195** `3be90333c8` (based on main): petro_gaze script/SQL/list overlap with **#204**/up**#291** **removed**. No Amun **856/439** or LividrootAmoo **296/318** enables; somersault **318** ready left at main **1500** (no shared-row retune to 1000). MamoolJa **176** keeps **1735/1737/1839/1840**; javelin_throw script AnimationSub/DRG + SQL anim **1153**/range **15**. tip-owned merge-clean vs #204/#291 + all open. luac OK.
 
 - **#278** `b7f674b0d3` (on **#195** `3be90333c8`): unique only uncomment MamoolJa **176/1736** axe_throw (LSB `mamool_ja`; anim **1154** via existing INSERT IGNORE). tip-owned clean vs #204/#291 + all open. Content OK.
+
+## 2026-12-30 (round 19r) — HOLD
+
+Von HOLD: pause for Sarthax catch-up. In-flight fix rechecks finished in **19q** (all **PASS**). Backlog sweep (#196/#197/#199/#200/#202/#215/#242/#253) **skipped**. Open `-c11b` quest batch tips unchanged vs last PASS (12 open PRs; #190 already closed as superseded by #136). No further QA until resume.
