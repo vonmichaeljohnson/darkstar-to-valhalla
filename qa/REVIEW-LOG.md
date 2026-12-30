@@ -791,3 +791,17 @@ Priority rechecks after tip restacks: #167 onto #160 (Raustigne unique dropped);
 ## 2026-12-30 (round 19r) — HOLD
 
 Von HOLD: pause for Sarthax catch-up. In-flight fix rechecks finished in **19q** (all **PASS**). Backlog sweep (#196/#197/#199/#200/#202/#215/#242/#253) **skipped**. Open `-c11b` quest batch tips unchanged vs last PASS (12 open PRs; #190 already closed as superseded by #136). No further QA until resume.
+
+## 2026-12-30 (round 19s) — last before HOLD
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #290 | `cursor/quests-wayward-teatime-c11b` | `9d8855120d86b124bd7d021cf69337eac5693bd7` | **FAIL** |
+
+### FAIL notes
+
+- **#290** `9d8855120d` (based on main): Wayward Automaton + Operation Teatime (PUP AF1/AF2).
+  1. **Tip-owned add/add CONFLICT** on `scripts/zones/Caedarva_Mire/mobs/Caedarva_Toad.lua` vs open fork **#249** / upstream **#329** (`cursor/nm-scripts-17-489e` @ `87baa0b962`) — #249 stub (REGAIN only, empty `onMobDeath`); this tip has quest death → `TheWaywardAutomatonNM`. Fix: restack/keep-both preferring this quest `onMobDeath`, or land #290 first and drop stub from #249/#329, then recheck.
+  2. **Content otherwise OK (for after conflict clear):** port-only from LSB ee1f794 Iruki/Dnegan/qm9/qm10/toad; CSIDs 774–781 / 289–290 / 14–15; items **17858**/**15602**/**4161**/**5570**; TextIDs **7600/7601**; toad **17101145**; qm9/qm10 **17101325/17101326** match `npc_list`. Existing No Strings Attached CSIDs **0x0103–0x010b** + finish (animator **17859**, job 18, attachments) preserved ahead of AF gates. Dnegan day-gate → `VanadielDayOfTheYear` (LSB `VanadielUniqueDay` unbound); Teatime progress var unified to Iruki spelling. tip-owned clean vs main + all other open heads; luac OK. `needs-local-test`.
+
+HOLD remains in effect after this entry.
