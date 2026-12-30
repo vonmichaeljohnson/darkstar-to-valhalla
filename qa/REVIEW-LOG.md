@@ -692,3 +692,21 @@ Upstream note: fork **#133/#134/#288/#152/#161** landed as sarthax **#346–#350
 ### PASS notes
 
 - **#182** `cbb58417fd`: single `require keyitems` on `Xarcabard/npcs/qm5.lua` for existing `FIGURE_OF_GARUDA` (**482**) Breaking Barriers path. Based on main; tip-owned merge-clean; luac OK.
+
+## 2026-12-30 (round 19k)
+
+Priority tips unchanged vs 19d/19f — reconfirmed: #195/#278 still tip-owned CONFLICT vs open #204/#291; #136 still PASS (#190 ancestor; Zone clean); #287 still PASS. Upstream note: #181/#182 → sarthax **#351/#352**. #166/#167 with b181 for restack; #160 expected PASS after #167 restacks.
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #195 | `cursor/mobskills-21-0a32` | `91217abe414a3ee4c00390e3b4a304aa8c23828f` | **FAIL** (reconfirm; unchanged) |
+| #278 | `cursor/mobskills-35-0a32` | `8b4b57596cc6b8e74412cffbdb763d1895ae2f6d` | **FAIL** (reconfirm; unchanged) |
+| #136 | `cursor/quests-wotg-toau-2-c11b` | `64a9c30ad82a5e283d4498d9529b90e39aca8e8b` | **PASS** (reconfirm; unchanged) |
+| #287 | `cursor/mobskills-ec45-05` | `350fad82ffaa01933646fe35048b35ad98988192` | **PASS** (reconfirm; unchanged) |
+| #183 | `cursor/missions-rotz-3-b181` | `b51330cd65daf20efbc5eff5b3cff640165383e0` | **PASS** |
+| #188 | `cursor/npc-scripts-7-489e` | `1c938cafece937e2899bf5a9fe5e802ac682de89` | **PASS** |
+
+### PASS notes
+
+- **#183** `b51330cd65`: `Lower_Jeuno/Zone.lua` `require keyitems` for existing `LAMP_LIGHTERS_MEMBERSHIP_CARD` / Zilart hooks. Based on main; tip-owned clean; luac OK.
+- **#188** `1c938cafec`: new NPC scripts matching LSB ee1f794 — RoMaeve `qm3` Moongate Pass **485** + rotate/hide; Chamber `_4o0` Prismatic Fragment **247** CS 2; Hugo Merry map CS 5065/5066 + MAP_OF_AL_ZAHBI **1856**; Caedarva `qm8` Lamian Fang Key **2219** once/`VanadielDayOfTheYear`. Filenames match `npc_list` (Hugo **16982538**, RoMaeve qm3 **17277208** coords, Caedarva qm8 **17101317**, `_4o0` **17465555**). tip-owned clean; luac OK; no SQL.
