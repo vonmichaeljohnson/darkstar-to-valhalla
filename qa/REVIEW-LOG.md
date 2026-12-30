@@ -548,3 +548,26 @@ _(none this item)_
 ### Quest follow-ups
 
 - **#136**: still `35dfb4cc14` — no new tip; prior round-19 FAIL stands (Qutiba/quests.lua vs #319).
+
+
+## 2026-12-30 (round 19c)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #195 | `cursor/mobskills-21-0a32` | `7a7f9cfc44bedad9a6b5550e970258436365c19f` | **FAIL** (first full QA) |
+| #136 | `cursor/quests-wotg-toau-2-c11b` | `0a60790d4007b14420586538e3ddc545c4f7aaae` | **FAIL** (recheck) |
+| #286 | `cursor/mobskills-ec45-04` | `bbad01733c9f0720c44a81943e1d313dd7a3cda7` | **PASS** |
+
+### FAIL details
+
+- **#195** `7a7f9cfc44` — never previously PASS’d in REVIEW-LOG (only cited as #278’s stack parent).
+  1. **Amun list 856** enables **439** petro_gaze, but LSB `abyssea_attohwa` Amun skills have **`# - petro_gaze` commented** (only catharsis live). Drop 856/439.
+  2. **LividrootAmoo 296** enables **318** somersault, but LSB Lividroot skills have **`# - somersault_1` commented**. Drop 296/318.
+  3. **Existing-row change**: live `mob_skills` **318** somersault ready **1500→1000** (also used by FlyDark **375** / Flame_Skimmer **997**). Do not retune shared live rows.
+  4. Keep: MamoolJa **176** enables **1735/1737/1839/1840** (LSB `mamool_ja` has javelin_throw, vorpal_blade_1737, rushing_slash_2, rushing_stab); javelin SQL anim **1153** / range 15 + DRG AnimationSub script; petro_gaze skill SQL/script (anim 183 cone 10) OK to land without the bad list enables. tip-owned merge-clean.
+
+- **#136** `0a60790d40` (recheck; was `35dfb4cc14`): restacked on upstream **#319**. Prior Qutiba/quests.lua conflicts vs #319/#234/#118 **cleared** (ancestors). Unique vs #319 is the four quests only (no Dawn / no toau-1). **Still FAIL**: tip-owned **CONFLICT** vs fork **#190** Led Astray on `Aht_Urhgan_Whitegate/Zone.lua` (Such Sweet `onZoneIn` CS 956 vs Led Astray regions). Restack on #190+#319 or keep-both Zone.lua then recheck.
+
+### PASS notes
+
+- **#286** `bbad01733c`: immortal_shield **1965** on **233 / 311 / 788**; Kadraeth **920** left commented. LSB `soulflayer` id **233** includes immortal_shield (shared family — Valhalla’s 12 list-233 pools are all family 233 Soulflayers; spread to regulars matches LSB). List **311** (Mahjlaef/Taelmoth) mirrors LSB `soulflayer_nm` (immortal_shield); **788** Ashtaerh same. Skill SQL anim **1329** self; script `EFFECT_MAGIC_SHIELD` via MobBuffMove. tip-owned merge-clean vs main + all heads (inherited AH `map.cpp` only). Stacked on ec45-02 / upstream #342 reprobation parent OK.
