@@ -740,3 +740,13 @@ Priority tips unchanged vs 19d/19f — reconfirmed: #195/#278 still tip-owned CO
 ### PASS notes
 
 - **#191** `bc6c0540a8`: Den `_4gb` blue rancor altar (items **1138→1141**, LANTERN_OFFSET+13) matches Valhalla `_4gc`/`_4gd` trade pattern + LSB trigger text; Pecca-Pocca Requiem CS 233/234 + SHEAF **970**; Vunkerl qm4 Redeeming Rocks prog 3→4 + KIONITE **953** (npc **17117955** coords). Quest/KI IDs from globals; tip-owned clean; luac OK.
+
+## 2026-12-30 (round 19o)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #192 | `cursor/npc-scripts-9-489e` | `68122812072a6e62d992fbd413fdeeeff623ae46` | **PASS** |
+
+### PASS notes
+
+- **#192** `6812281207`: Heptachiond Requiem (CS 104–108, reward Recall-Meriph **4689**); Rodeupansat Evil at the Inlet (CS 106–110, seal **968**, reward Recall-Jugner **4687**); Vunkerl qm6 CS 112 removes seal. CSIDs match LSB; npc_list Heptachiond **17494766**, Rodeupansat **17478150**, qm6 **17117983**. Pairs with #191 Pecca-Pocca. tip-owned clean; luac OK. `needs-local-test` (Campaign brass ribbon TODO noted, matches LSB).
