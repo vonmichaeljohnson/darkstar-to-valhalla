@@ -1747,15 +1747,15 @@ INSERT INTO `mob_skill_lists` VALUES ('Raptor',377,374);
 INSERT INTO `mob_skill_lists` VALUES ('Raptor',377,377);
 INSERT INTO `mob_skill_lists` VALUES ('Raptor',377,379);
 INSERT INTO `mob_skill_lists` VALUES ('Raptor',377,380);
--- INSERT INTO `mob_skill_lists` VALUES ('Avatar-Diabolos',378,1903);
--- INSERT INTO `mob_skill_lists` VALUES ('Avatar-Diabolos',378,1904);
--- INSERT INTO `mob_skill_lists` VALUES ('Avatar-Diabolos',378,1905);
--- INSERT INTO `mob_skill_lists` VALUES ('Avatar-Diabolos',378,1906);
--- INSERT INTO `mob_skill_lists` VALUES ('Avatar-Diabolos',378,1907);
--- INSERT INTO `mob_skill_lists` VALUES ('Avatar-Diabolos',378,1908);
--- INSERT INTO `mob_skill_lists` VALUES ('Avatar-Diabolos',378,1909);
--- INSERT INTO `mob_skill_lists` VALUES ('Avatar-Diabolos',378,1910);
--- INSERT INTO `mob_skill_lists` VALUES ('Avatar-Diabolos',378,1911);
+INSERT INTO `mob_skill_lists` VALUES ('Avatar-Diabolos',378,1903);
+INSERT INTO `mob_skill_lists` VALUES ('Avatar-Diabolos',378,1904);
+INSERT INTO `mob_skill_lists` VALUES ('Avatar-Diabolos',378,1905);
+INSERT INTO `mob_skill_lists` VALUES ('Avatar-Diabolos',378,1906);
+INSERT INTO `mob_skill_lists` VALUES ('Avatar-Diabolos',378,1907);
+-- INSERT INTO `mob_skill_lists` VALUES ('Avatar-Diabolos',378,1908); -- nightmare: deferred (DSP sleep-tier/Bio NM semantics)
+-- INSERT INTO `mob_skill_lists` VALUES ('Avatar-Diabolos',378,1909); -- cacodemonia: not in LSB ee1f794 / skill row commented
+INSERT INTO `mob_skill_lists` VALUES ('Avatar-Diabolos',378,1910);
+-- INSERT INTO `mob_skill_lists` VALUES ('Avatar-Diabolos',378,1911); -- ruinous_omen: deferred (percent-HP damage)
 INSERT INTO `mob_skill_lists` VALUES ('Pet-Carbuncle',379,906);
 INSERT INTO `mob_skill_lists` VALUES ('Pet-Carbuncle',379,907);
 INSERT INTO `mob_skill_lists` VALUES ('Pet-Carbuncle',379,908);
