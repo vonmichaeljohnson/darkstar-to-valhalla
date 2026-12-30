@@ -373,15 +373,18 @@ _(none)_
 
 | Fork PR | Branch | Head SHA | Result |
 |--------:|--------|----------|--------|
-| #263 | `cursor/mobskills-32-0a32` | `68051ee2a4fa53a667bf2dc9e9a34ea68f94e7b4` | **FAIL** |
+| #263 | `cursor/mobskills-32-0a32` | `68051ee2a4fa53a667bf2dc9e9a34ea68f94e7b4` | **FAIL** (superseded) |
+| #263 | `cursor/mobskills-32-0a32` | `34e300cb28a0ddc5ba16a0c3a9549ebeb01c77fc` | **PASS** (recheck; Tiger 242 dropped) |
+| #265 | `cursor/droplists-remaining-gaps-ec45` | `99a49cfcf505fca0901d5e0f8bd41b0d85fc010c` | **PASS** |
 
-### FAIL details
+### FAIL details (prior tip)
 
-- **#263** `68051ee2a4`: enables skill **2207** `disorienting_waul` on generic **Tiger** list **242**.
-  1. Wiki / LSB: Disorienting Waul is **NM-only** (Abyssea-era); LSB comments it on `tiger` id 242 and only stubs it on Megantereon / Rakshas / Yaguarogui. Enabling on list **242** wires it into **~50** Valhalla pools (Cave/Forest/Sabertooth/Wajaom tigers, pets, Dynamis Enhanced Tiger, etc.) that must not get Amnesia waul.
-  2. Fix: **drop** `INSERT ... ('Tiger',242,2207)`; keep NM lists **822** Megantereon (zone **132** Abyssea-La Theine), **926** Rakshas (**217** Abyssea-Vunkerl), **974** Yaguarogui_group_1 (**253** Abyssea-Uleguerand). Those NMs + skill are Abyssea (pre-Adoulin) and exist in Valhalla — in scope once 242 is removed.
-  3. Otherwise content OK: SQL anim **1606**, aoe sphere **1**, dist **8**, ready **2000** match LSB yaml; script Amnesia **35**/60 (LSB subPower 80 noted; DSP API has no subPower); luac OK; no open-PR dup of 2207; tip-owned merge-clean vs main + all fork/upstream (inherited AH `map.cpp` only).
+- **#263** `68051ee2a4`: enabled **2207** on generic **Tiger** list **242** (~50 pools). Fixed on `34e300cb28` (242 left commented).
 
 ### PASS notes
 
-_(none this item)_
+- **#263** `34e300cb28`: Tiger **242** remains `-- INSERT ... 2207`; enables only **822** Megantereon / **926** Rakshas / **974** Yaguarogui_group_1. Skill SQL anim **1606**, sphere r**8**, ready **2000**; Amnesia **35**/60. Abyssea NMs in Valhalla zones 132/217/253. Luac OK. tip-owned merge-clean vs main + all fork/upstream (inherited AH `map.cpp` only).
+
+- **#265** `99a49cfcf5` (unique vs #256 `3b3ddc65bb`): **7** `mob_groups` rows — dropid **0→new only**, no other columns: **10181** Chasm_Gnat→**4795**, **10253** Brine_Crab→**4796**, **2402** Poroggo_Madame→**4797**, **2474** Troll_Engraver→**4798**, Hazhalm **2708/2714/2715**→shared **4794**. Droplist loot matches LSB ee1f794 (gnat_wing common+despoil; powder_casket uncommon; Poroggo/Troll remnant `one_of` armor; page **5415**). New dropids **4795–4798** absent on main; no unique dup vs open upstream #170/#316/#332 (stack ancestors only). tip-owned merge-clean vs main + all fork/upstream (inherited AH `map.cpp` only).
+
+- Merge-tree vs main `03aa232` + all open upstream + all fork heads + batch peers: no tip-owned CONFLICT for either tip.
