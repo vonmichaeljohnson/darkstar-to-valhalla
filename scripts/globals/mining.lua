@@ -53,40 +53,43 @@ local extracted =
         {0560, 737},  -- 5.60% Gold Ore
         {0070, 738}   -- 0.70% Platium Ore
     },
+    -- Mount Zhayolm drops from LSB ee1f794 helm data.lua MOUNT_ZHAYOLM (weights /10000)
     [61] = -- Mount Zhayolm
     {
-        {2250, 1108}, -- 22.50% Pinch of Sulfur
-        {2990, 643},  -- 29.90% Iron Ore
-        {1590, 1155}, -- 15.90% Iron Sand
-        {1540, 768},  -- 15.40% Flint Stone
-        {1340, 928},  -- 13.40% Bomb Ash
-        {0960, 1632}, -- 9.60% Moblin Mail
-        {1150, 1625}, -- 11.50% Moblin Helm
-        {0450, 1631}, -- 4.50% Moblin Armor
-        {0380, 2160}, -- 3.80% Troll Pauldron
-        {0450, 2161}, -- 4.50% Troll Vambrace
-        {0430, 1638}, -- 4.30% Moblin Mask
-        {0210, 902},  -- 2.10% Demon Horn
-        {0140, 646},  -- 1.40% Adaman Ore
-        {0030, 685}   -- 0.30% Khroma Ore
---      {1560, 2860} -- 15.60% Slab of Plumbago quest item
+        {1580, 643},  -- 15.80% Iron Ore
+        {1370, 2860}, -- 13.70% Slab of Plumbago
+        {1360, 928},  -- 13.60% Bomb Ash
+        {1330, 1155}, -- 13.30% Iron Sand
+        {1310, 1108}, -- 13.10% Pinch of Sulfur
+        {1160, 768},  -- 11.60% Flint Stone
+        {0290, 2161}, -- 2.90% Troll Vambrace
+        {0280, 902},  -- 2.80% Demon Horn
+        {0270, 1632}, -- 2.70% Moblin Mail
+        {0270, 1625}, -- 2.70% Moblin Helm
+        {0270, 1638}, -- 2.70% Moblin Mask
+        {0260, 1631}, -- 2.60% Moblin Armor
+        {0250, 2160}, -- 2.50% Troll Pauldron
+        {0100, 646},  -- 1.00% Adaman Ore
+        {0015, 685}   -- 0.15% Khroma Ore
     },
+    -- Halvung drops from LSB ee1f794 helm data.lua HALVUNG (weights /10000)
     [62] = -- Halvung
     {
-        {2010, 2417}, -- 20.10% Aht Urhgan Brass
-        {1000, 928},  -- 10.0% Bomb Ash
-        {1720, 768},  -- 17.20% Flint Stone
-        {0290, 737},  -- 2.90% Gold Ore
-        {1440, 1155}, -- 14.40% Iron Sand
-        {0050, 2228}, -- 0.50% Luminium Ore
-        {0430, 1631}, -- 4.30% Moblin Armor
-        {0480, 1625}, -- 4.80% Moblin Helm
-        {0480, 1632}, -- 4.80% Moblin Mail
-        {0290, 1638}, -- 2.90% Moblin Mask
-        {0100, 739},  -- 1.0% Orichalcum Ore
+        {1310, 2860}, -- 13.10% Slab of Plumbago
+        {1300, 768},  -- 13.00% Flint Stone
+        {1240, 2417}, -- 12.40% Aht Urhgan Brass
         {1200, 1108}, -- 12.00% Pinch of Sulfur
-        {0480, 2160}, -- 4.80% Troll Pauldron
-        {0330, 2161}  -- 3.30% Troll Vambrace
+        {1180, 928},  -- 11.80% Bomb Ash
+        {1170, 1155}, -- 11.70% Iron Sand
+        {0400, 1625}, -- 4.00% Moblin Helm
+        {0390, 2161}, -- 3.90% Troll Vambrace
+        {0390, 1638}, -- 3.90% Moblin Mask
+        {0380, 1631}, -- 3.80% Moblin Armor
+        {0380, 2160}, -- 3.80% Troll Pauldron
+        {0370, 1632}, -- 3.70% Moblin Mail
+        {0260, 737},  -- 2.60% Gold Ore
+        {0020, 739},  -- 0.20% Orichalcum Ore
+        {0010, 2228}  -- 0.10% Luminium Ore
     },
     [88] = -- North Gustaberg [S]
     {
