@@ -625,3 +625,13 @@ Oldest never-upstreamed backlog batch (abilities #132–#134, missions #152/#160
 - **#134** `1ca8f6b96a`: script-only nightmare/ultimate_terror; SQL 642/643 already on main; Valhalla pet patterns; merge-clean.
 - **#152** `fb236eefe05e`: Mothercrystals leave-CS trailing **1**; Three Paths BCNM path vars on `0x7d01` finish; `desires_of_emptiness` TextIDs → Vahzl; Sacrarium key at status **4**. tip-owned clean vs main/#161; stack on `feat/missions-cop-2` (sarthax **#222**) — merge #222/#123/#263 first. `needs-local-test`.
 - **#161** `2353db27f96f`: sewer CS `0x0067` gated status **2** (Valhalla ladder); PsoXja `prevZone == 111`; Ru’Hmet portal TextIDs. tip-owned clean; same CoP-2 stack. `needs-local-test`.
+
+## 2026-12-30 (round 19f)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #288 | `cursor/mobskills-ec45-06` | `c47372c55daa0f9027c90bae23bd7991a2a23fd5` | **PASS** (first full QA) |
+
+### PASS notes
+
+- **#288** `c47372c55d`: strap_cutter **2359** anim **1201** range **20** (LSB `mob_skills.yaml`); enables **only** `CheeseHoarder` list **288** (LSB Alzadaal `Cheese_Hoarder_Gigiroon` skills include strap_cutter; sole pool with skill_list **288** is Cheese_Hoarder_Gigiroon **705**). Script ports LSB shuffle + unequip 3–5 slots + `EFFECT_ENCUMBRANCE_I` 60s via DSP `getEquipID`/`unequipItem`/`bit.bor` (no `hasSlotEquipped`). Based on main; luac OK; tip-owned merge-clean vs main + all open heads including #287.
