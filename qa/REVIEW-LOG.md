@@ -710,3 +710,13 @@ Priority tips unchanged vs 19d/19f — reconfirmed: #195/#278 still tip-owned CO
 
 - **#183** `b51330cd65`: `Lower_Jeuno/Zone.lua` `require keyitems` for existing `LAMP_LIGHTERS_MEMBERSHIP_CARD` / Zilart hooks. Based on main; tip-owned clean; luac OK.
 - **#188** `1c938cafec`: new NPC scripts matching LSB ee1f794 — RoMaeve `qm3` Moongate Pass **485** + rotate/hide; Chamber `_4o0` Prismatic Fragment **247** CS 2; Hugo Merry map CS 5065/5066 + MAP_OF_AL_ZAHBI **1856**; Caedarva `qm8` Lamian Fang Key **2219** once/`VanadielDayOfTheYear`. Filenames match `npc_list` (Hugo **16982538**, RoMaeve qm3 **17277208** coords, Caedarva qm8 **17101317**, `_4o0` **17465555**). tip-owned clean; luac OK; no SQL.
+
+## 2026-12-30 (round 19l)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #189 | `cursor/quests-wotg-toau-3-c11b` | `c7ecc243d6c424226d11dd2a5a0c80f944f0f99b` | **PASS** |
+
+### PASS notes
+
+- **#189** `c7ecc243d6`: ToAU serpent chain on `feat/missions-toau-2`. Quest IDs **43–46** match LSB ahtUrhgan table. Saga/Ode/Bow/Fist CSIDs, Halvung qm7 **17031723** + LILAC_RIBBON **855**, Giwahb **16986746** + Frayed Arrow **2462**, Leypoint Rusty Medal **2461**, titles **501/507/508**, Imperial Gold **2187**, TextID offsets (BESIEGED **6834**, INCREASED_STANDING **8003**) documented vs LSB Δ. Wajaom Zone adds Saga CS 12→13 without breaking Unraveling status-1 gate. tip-owned merge-clean vs main + open heads; luac OK. `needs-local-test`.
