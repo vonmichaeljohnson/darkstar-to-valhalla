@@ -124,3 +124,32 @@ No prior `qa/REVIEW-LOG.md` existed, so every open fork PR is technically “new
 - **cmbDmgMult**: 9 rows only; each was schema-default **100** → 150 (Climbpix/Namtar/Peallaidh/Tros/Meww/Jody) or 200 (Bune/Onryo/Doman). No non-default Valhalla values overwritten. Roc pool **3376** left at deliberate **125** (also in nyzul slice).
 - **Exclusivity**: spawn/group audit — each edited pool only serves that NM name (Jody: two same-name spawns; Peallaidh field 3109 only — Nyzul `Peallaidh_NI` 5359 untouched). No slice collisions on the 9 pools.
 - Lua: quest/regime/title hooks retained; Dalham absent (clears #161); luac OK; merge-tree clean vs main + all open von upstream heads.
+
+
+## 2026-12-30 (round 6)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #222 | `cursor/quests-lost-book-c11b` | `3cbf49a8975b6501f9978343c8a616b2e9178f91` | **PASS** |
+| #223 | `cursor/missions-addons-deadends-b181` | `54ae6802ed19929bd3a091c8ef69f757f2046a63` | **PASS** |
+| #224 | `cursor/fix-spells-ws-7-f24d` | `2858e868088c78c476c63ecafa975162a29b0c7d` | **FAIL** |
+| #225 | `cursor/mobskills-24-0a32` | `d588296dd01bab403af17096a7e2acb8d1d77199` | **PASS** |
+| #226 | `cursor/nm-scripts-14-489e` | `d1d06881094e79debe43ceb07102dfa0456a5063` | **FAIL** |
+| #126 | `fix/nm-scripts-7` | `e7532ed0e93a38fa6bce64dd60cc66d8ee0a8699` | **FAIL** |
+| #150 | `cursor/mobskills-14-0a32` | `b1f13c39aad10b4e1d665cf0be2bb5318c327ebf` | **PASS** |
+| #159 | `cursor/mobskills-16-0a32` | `46592fd619577886c484d5090fcb35636a3c170c` | **PASS** (unique tip; stack parent #165 still FAIL) |
+| #165 | `cursor/mobskills-18-0a32` | `8602991bd02b12f05cb294cc9eb9b874cbe5b7f6` | **FAIL** |
+| #187 | `cursor/mobskills-20-0a32` | `1589b87139ac3cdaef30468623f256b3014fcadd` | **FAIL** |
+
+### FAIL details
+
+- **#224**: merge-tree add/add vs open upstream **#195/#196** on overlapping BLU scripts. Also `auroral_drape.lua` uses `EFFECT_BLINDNESS` — LSB ee1f794 effectTable is `xi.effect.BIND` power 25.
+- **#226**: merge-tree add/add vs open **#296/#255/#233/#232** — `Eldhrimnir.lua` / `Water_Leaper.lua` drop `wsQuest.onAnnalsNmDeath` present on those tips.
+- **#126**: Micholas correctly on **7201** (no 6997 collision with #137) but `sql/mob_pools.sql` Mamool **6996** spellList `2` conflicts with open upstream **#165/#149** (spellList `0`); duplicate **6695** keep-row ownership.
+- **#165**: `sql/mob_skills.sql` trebuchet **1636** `distance=10.0` — LSB range **30** (main aoe=2 convention uses range). ecliptic_meteor **2586** `distance=10.0` — LSB range **9**.
+- **#187**: `sql/mob_skills.sql` zarbzan **1748** `distance=8.0` — LSB range **25**; merge-tree conflicts with #150 (re-comments 2163–2166) and upstream #285/#279/#260.
+
+### PASS notes
+
+- **#222/#223/#225/#150**: LSB-aligned; luac OK; merge-tree clean vs main `03aa232` + open von upstream + batch peers (excl. noted stack).
+- **#159**: unique 2551/2552/2576/2578 + fistule scripts OK; contains #165 so blocked until #165 distance fixes land.
