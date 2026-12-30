@@ -440,3 +440,25 @@ _(none)_
 ### PASS notes
 
 - **#274** `57bb2ee9ea` (recheck; was `8d16a05cc1`): Kadraeth **920** reprobation row remains commented; only **Ashtaerh 788** enabled. Skill SQL anim **1333** / sphere r7 + `reprobation.lua` food-dispel unchanged OK. tip-owned merge-clean vs main + all fork/upstream heads (inherited AH `map.cpp` only). No open-PR dup.
+
+
+## 2026-12-30 (round 18)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #277 | `cursor/quests-dawn-delectability-c11b` | `e750aac5831445a7ffaaf8b263c2d0aa07d0aec2` | **FAIL** |
+
+### FAIL details
+
+- **#277** `e750aac583`: The Dawn of Delectability (Crystal War 5).
+  1. **Duplicate open PR**: fork **#136** `cursor/quests-wotg-toau-2-c11b` (`c216399b1850`) already ports the same quest on the same Ranpi files. tip-owned **content CONFLICT** vs #136 in `scripts/globals/quests.lua`, `Windurst_Waters/npcs/Ranpi-Monpi.lua`, `Windurst_Waters_[S]/npcs/Ranpi-Monpi.lua`. Drop one; do not dual-enable.
+  2. **Unnecessary stack on #267 / upstream #339**: unique diff vs Omens tip is only the Dawn README + Ranpi present/S + a `-- + --` comment on existing `THE_DAWN_OF_DELECTABILITY = 5`. Omens∩unique = `quests.lua` comment-only overlap; **unique patch applies cleanly to `main`**; dawn-only tree vs Omens tip is merge-clean. **Rebase onto `main`** — do not depend on Omens/#339.
+  3. Content notes (for the surviving PR after rebase / dedupe): CSIDs 117–120 / 978–983, items 5473/5660–5662, reward 19101, KIs 954/955 match LSB ee1f794 + Valhalla tables; `vanaDay()` ≡ LSB `VanadielUniqueDay`. Present Ranpi keeps **In a Stew** then **Crisis** (including AVAILABLE offer `0x0102`) **above** Dawn — good / better than #136’s Dawn-above-Crisis-offers order. List 35 N/A. No SQL.
+
+### PASS notes
+
+_(none this item)_
+
+### Stack note
+
+**#277 does not need #267.** Rebase Dawn onto `main` (and close or strip Dawn from #136) before recheck.
