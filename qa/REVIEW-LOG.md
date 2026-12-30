@@ -347,3 +347,23 @@ New merge rule: any textual merge-tree CONFLICT (including adjacent keep-both) v
 - **#254** `42811dab0a`: `STRIKING_A_BALANCE=63`; blank NPC **16974404** from LSB al_zahbi npcs.yaml + slice SQL; Saliyahf/Wazyih/cuboid/CS flow LSB-aligned. merge-tree tip-owned clean vs main + open PRs + round-13 peers (only inherited AH `map.cpp`).
 - **#257** `865e3e5a6d`: skill **1820** vitriolic_shower — anim **1295**, aoe frontal cone dist **10**, Burn 30/3/60; lists **254** Wamouracampa + **289** BrassBorer uncommented only; no other live 1820 enables. Luac OK; tip-owned merge-clean vs main/open/peers.
 - Merge-tree vs main `03aa232` + all open upstream + batch peers: tip-owned FAILs are #258↔#191 and #259↔#170; #254/#257 clean (inherited AH `map.cpp` only).
+
+
+## 2026-12-30 (round 14)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #261 | `cursor/mobskills-31-0a32` | `b424b9e7d148c61af685a5a0a2cb2871d74ffdf7` | **PASS** |
+| #258 | `cursor/quests-transformations-c11b` | `bb059b37e3dd091eff97854941e80f7cb601d7d1` | **PASS** (recheck; was FAIL @ `4fa806770d`) |
+
+### FAIL details
+
+_(none)_
+
+### PASS notes
+
+- **#261** `b424b9e7d1`: skill **1026** arbor_storm — anim **727**, aoe sphere **1**, dist **10**, knockback **2**, ready 2000/1500 match LSB `mob_skills.yaml`; script fTP **2.0** → `dmgmod=2`, pierce, Weight **75**/60 match LSB `arbor_storm.lua` (LSB `NUMSHADOWS_3` is TODO; DSP uses `info.hitslanded`). Lists: uncomment only **853** Siranpa-kamuy + **870** Mielikki (LSB Mielikki has `# arbor_storm`; Siranpa list stub is arbor_storm-only). No other open PR enables 1026. Luac OK. tip-owned merge-clean vs main + all fork/upstream heads (inherited AH `map.cpp` only; main conflicts the same way).
+
+- **#258** `bb059b37e3` (recheck): CS **722** finish moved above the mission `if/elseif` chain — no longer adjacent to `csid==3155`. merge-tree vs upstream **#191** `8e77fed9b3` **clean**; 3-way merge keeps #191’s free-slot guard + `ITEM_OBTAINED` on `3155/option==6` unchanged. tip-owned clean vs main + all fork/upstream heads (inherited AH `map.cpp` only). Still stacked on #254; does not edit #249 Soulflayer.
+
+- Merge-tree vs main `03aa232` + all open upstream + all fork heads + batch peers: no tip-owned CONFLICT for either tip.
