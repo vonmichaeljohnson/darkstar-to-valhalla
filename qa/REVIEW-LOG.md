@@ -309,15 +309,15 @@ New merge rule: any textual merge-tree CONFLICT (including adjacent keep-both) v
 
 | Fork PR | Branch | Head SHA | Result |
 |--------:|--------|----------|--------|
-| #255 | `cursor/mobskills-29-0a32` | `757e58dcf57bf61731d25041088254e9095b8a5c` | **FAIL** |
+| #255 | `cursor/mobskills-29-0a32` | `757e58dcf57bf61731d25041088254e9095b8a5c` | **FAIL** (superseded) |
+| #255 | `cursor/mobskills-29-0a32` | `0f86367c6530644451020fa7584afa3fe4238a5d` | **PASS** (recheck; 1330 dropped) |
+| #256 | `cursor/droplists-empty-tables-1-ec45` | `3b3ddc65bb58eae3d55e860b30a243cb82a14291` | **PASS** |
 
-### FAIL details
+### FAIL details (prior tip)
 
-- **#255**:
-  1. `sql/mob_skill_lists.sql:596` — adds live `Hippogryph` list **141** skill **1330** (`hoof_volley`) while leaving the commented row at `:595`. Identical to open upstream **#229** / **#322** (`cursor/mob-skill-lists-2-0a32` / stacked Gears tip): same `INSERT ... (141,1330)` + same `-- hoof_volley: LSB hippogryph_nm` comment. Agent note admits this is only for merge-clean with #229/#322 — out of scope for choke_breath/fantod and duplicates another PR’s change. Fix: delete the live **1330** insert; leave `:595` commented; let #229 own hoof_volley (or restack on #229 without re-adding 1330).
+- **#255** `757e58dcf5`: `sql/mob_skill_lists.sql:596` live Hippogryph **141**/**1330** duplicated open **#229**/**#322**. Fixed on `0f86367c65`.
 
-### Notes (otherwise)
+### PASS notes
 
-- Skills **579**/**580**: anim 913/914, aoe cone/self, scripts (para 25 / silence 1 / Fantod power 400 + subPower 1) match LSB ee1f794; lists 140/141/786 enables for 579/580 are in-scope.
-- `scripts/globals/effects/boost.lua`: Fantod path gated on `subPower == 1 and isMob()`; player Boost / `quake_stomp` stay on ATTP (subPower 0). No impact on existing BOOST users.
-- merge-tree clean vs main + #229/#322 + other non-AH open upstream (tip-owned files).
+- **#255** `0f86367c65`: live `('Hippogryph',141,1330)` removed; `:595` remains `-- INSERT ... 1330`. Skills **579**/**580** (anim 913/914; choke para 25 / silence 1; Fantod power 400 + subPower 1) + lists 140/141/786 enables match LSB. `boost.lua` Fantod path `subPower==1 and isMob()` only. merge-tree clean vs main, #229/#322, batch peer #256, and tip-owned files vs open PRs (only inherited AH `map.cpp`).
+- **#256** `3b3ddc65bb`: unique vs #245 is droplist-only — fills empty main tables **6860** / **17709** / **2020** (0 rows on main; groups already wired). Loot matches LSB YAML (Fire_Elemental always+2×common fire_cluster; Cwn_Cyrff very_common swan_bilbo; Land_Pugil uncommon/common + steal/despoil). No `mob_groups` edits in unique diff; no dropid overlap with other open tips; merge-clean vs main + open PRs (tip-owned).
