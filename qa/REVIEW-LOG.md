@@ -243,3 +243,31 @@ No prior `qa/REVIEW-LOG.md` existed, so every open fork PR is technically “new
 - **#239**: empty→filled dropids only on Satellite groups; loot matches LSB uncommon goads; no dropid overlap with other open droplist PRs.
 - **#241**: stubs → era formulas (Steal ftp 1/1.5/2; Drain 1.25/1.75/2.25 + MND 25%); no SQL/stat table edits.
 - Merge-tree vs main `03aa232` + all open upstream (incl. #304–#316) + batch peers: only #236↔#229 beyond the content FAIL above.
+
+
+## 2026-12-30 (round 10)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #236 | `cursor/mobskills-26-0a32` | `1a282acf3c5c86b693fd40359960721c9ed135f4` | **PASS** (weight 15/30/45 by skill id; stacked on #229) |
+| #243 | `cursor/fix-retrace-spell-f24d` | `74c63503ee3bb28fd3ec6ffffbb82646b5919402` | **FAIL** |
+| #244 | `cursor/nm-scripts-16-489e` | `b4a3565f02440241af363b961a78bc90afca02a2` | **FAIL** |
+| #245 | `cursor/droplists-einherjar-pages-ec45` | `0f9bae6ac3fd83325706a71d263cf683b2eb1f0f` | **PASS** (dropid 4794 after #239; item 5415) |
+| #246 | `cursor/quests-prankster-c11b` | `48bdb19dea74fa21cee83d2c655011e924c801b2` | **PASS** (ToAU adjacent keep-both) |
+| #247 | `cursor/quests-teak-me-stars-b181` | `b9dafb4482aac45f21fd432bc61c234ae73e5dc0` | **PASS** |
+
+### FAIL details
+
+- **#243**: `scripts/globals/teleports.lua:37` assigns `TELEPORT_RETRACE = 30`, colliding with open upstream **#198** (`fix/teleports-items-1`) `TELEPORT_CHOCO_WINDURST = 30` (and the rest of that PR’s 30–53 block). merge-tree CONFLICT on `teleports.lua` + `effects/teleport.lua`. Fix: restack on #198 and take the next free id after **53** (or keep-both elseif handlers and renumber Retrace).
+
+- **#244**:
+  1. `scripts/zones/RoMaeve/mobs/Fired_Urn.lua:18–19` — `MOD_UDMGMAGIC` / `MOD_UDMGBREATH` set to **0**. DSP `battleutils` uses `1.0 + UDMG/100`, so **0 = full damage**; LSB ee1f794 uses **-10000** (~immune). Fix: set both to **-100**.
+  2. `scripts/zones/The_Sanctuary_of_ZiTah/mobs/Holey_Horror.lua:18–19` — same UDMG **0**; fix to **-100**. Physical `*RES` **0** is correct (damage × 0 / 1000).
+
+### PASS notes
+
+- **#236**: `artificial_gravity.lua` branches weight 15 (default/2038/2049) / 30 (2046) / 45 (2043); contains #229 tip `2b18946619`; merge-clean vs main + peers.
+- **#245**: shared dropid **4794** → item **5415** (`page_from_balrahns_reflections`); 48 empty Hazhalm groups only; stacked on #239/#320 chain.
+- **#246**: Quest ID **60**, regions **11/12** cuboids match LSB; CSIDs 1–3/15–18; Plague_Chigoe **16990417** + qm3 **16990600** from SQL; MAP_OF_CAEDARVA_MIRE **1859**. merge-tree CONFLICT vs fork ToAU **#136/#189/#190/#228/#230** (and upstream #312/#314) are adjacent inserts on `quests.lua` / Whitegate `Zone.lua` — keep-both unions clean; region 11/12 do not collide with Led Astray 7/8.
+- **#247**: Raibaht CSIDs **864/865/871**, item **1727**, fame **30**, gil **2100**, Wyrmking param7=2 match LSB; `TEAK_ME_TO_THE_STARS=79` already present; Hyper Active `setMustZone` deferred (noted). Luac OK; merge-clean vs main, upstream, and round-10 peers.
+- Merge-tree vs main `03aa232` + all open upstream (incl. #304–#321) + batch peers: content FAILs above; #243↔upstream #198; #246↔ToAU stack adjacent keep-both only.
