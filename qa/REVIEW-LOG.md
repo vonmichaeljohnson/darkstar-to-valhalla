@@ -571,3 +571,24 @@ _(none this item)_
 ### PASS notes
 
 - **#286** `bbad01733c`: immortal_shield **1965** on **233 / 311 / 788**; Kadraeth **920** left commented. LSB `soulflayer` id **233** includes immortal_shield (shared family — Valhalla’s 12 list-233 pools are all family 233 Soulflayers; spread to regulars matches LSB). List **311** (Mahjlaef/Taelmoth) mirrors LSB `soulflayer_nm` (immortal_shield); **788** Ashtaerh same. Skill SQL anim **1329** self; script `EFFECT_MAGIC_SHIELD` via MobBuffMove. tip-owned merge-clean vs main + all heads (inherited AH `map.cpp` only). Stacked on ec45-02 / upstream #342 reprobation parent OK.
+
+## 2026-12-30 (round 19d)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #195 | `cursor/mobskills-21-0a32` | `91217abe414a3ee4c00390e3b4a304aa8c23828f` | **FAIL** (recheck) |
+| #278 | `cursor/mobskills-35-0a32` | `8b4b57596cc6b8e74412cffbdb763d1895ae2f6d` | **FAIL** (recheck; was PASS @ `de4156a998`) |
+| #136 | `cursor/quests-wotg-toau-2-c11b` | `64a9c30ad82a5e283d4498d9529b90e39aca8e8b` | **PASS** (recheck; #190 contained) |
+| #287 | `cursor/mobskills-ec45-05` | `350fad82ffaa01933646fe35048b35ad98988192` | **PASS** (first full QA) |
+
+### FAIL details
+
+- **#195** `91217abe41` (recheck; was `7a7f9cfc44`): unique tip drops Amun **856/439** + LividrootAmoo **296/318** and restores somersault **318** ready **1500** (main) — prior invent/retune FAILs cleared. **Still FAIL**: tip-owned **CONFLICT** vs fork **#204** / upstream **#291** (`cursor/mobskills-23-0a32` @ `84468de974`) on `sql/mob_skill_lists.sql` Amun **856,439** (this tip comments per LSB `abyssea_attohwa`; #204 enables). Fix: strip petro_gaze list/SQL/script overlap from this tip (leave to #204) **or** wait until #204 drops Amun enable / lands, then recheck. Keep MamoolJa **176** **1735/1737/1839/1840** + javelin script.
+
+- **#278** `8b4b57596c` (recheck; was PASS on `de4156a998` / parent `7a7f9cfc44`): unique vs #195 is still only uncomment `MamoolJa,176,1736` axe_throw (LSB `mamool_ja` + anim **1154** / range 15 via existing `INSERT IGNORE`). **FAIL**: tip-owned **CONFLICT** vs fork **#204** / upstream **#291** on unique file `sql/mob_skill_lists.sql` (Amun hunk inherited from new #195 tip). Blocked until #195 clears the #204 clash (or #204 merges/drops Amun). Content of the 1736 enable itself is OK.
+
+### PASS notes
+
+- **#136** `64a9c30ad8` (recheck; was `0a60790d40`): merge commit `Merge Led Astray (#190) into wotg-toau-2 tip`. **Zero** tip-owned `Aht_Urhgan_Whitegate/Zone.lua` CONFLICT vs fork **#190**, base Die-is-Cast `#237`/`#319` tip `140108b890`, main `03aa232`, and all open fork/upstream heads that touch Zone (fork #267/#258/#254/#246/#190; up #339/#336/#333/#327). Full unique-file tip-owned sweep clean. Led Astray regions **7–8** + CS **809/813** present; Such Sweet CS **956** additive on the same Zone. **#190 fully contained**: `caea7ea2f8` is an ancestor of `64a9c30ad8`; all 8 #190-vs-main paths exist on the tip; only `quests.lua` / `Zone.lua` blobs differ, and both are supersets (Such Sweet + `-- + --` annotations). **Close #190** as superseded by #136 — do **not** upstream #190 separately.
+
+- **#287** `350fad82ff`: xenoglossia **1823** anim **1285** self (LSB `mob_skills.yaml`); enables **only** `Dextrose` list **299** (LSB `dextrose` skills include xenoglossia; Guimauve pool **1840** already shares skill_list **299**). Script uses existing `EFFECT_SPONTANEITY` (UFASTCAST **150** + `EFFECTFLAG_MAGIC_BEGIN`) — DSP equivalent of LSB UFASTCAST listener. Based on main; luac OK; tip-owned merge-clean vs main + all open heads (no other tip ±enables 1823). Odd-ID Abyssea, pre-Adoulin.
