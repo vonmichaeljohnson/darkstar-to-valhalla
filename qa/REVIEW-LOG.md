@@ -661,3 +661,13 @@ Upstream note: fork **#133/#134/#288/#152/#161** landed as sarthax **#346–#350
 - **#167** `1510633305`: WotG-3 PoV Coucheutand/Rongelouts + shared helper.
   1. Tip-owned **CONFLICT** on `Southern_San_dOria_[S]/npcs/Raustigne.lua` vs fork **#113** / upstream **#231** (PoV CS **148** helpers vs #113 M09/M11 ordering). Restack on #113 (early-return PoV above existing handlers) then recheck.
   2. Content otherwise OK vs LSB `21_Proof_of_Valor`: Coucheutand bit **15** orc trades (16656/2510/2511/554 → 5/10/10/15); Rongelouts bit **18** gnole claw **2521** / Prog CS 137–144; TextIDs **14025/14026/14297**; rewards tier table; **keeps** Gifts of the Griffon on Rongelouts (unlike #160). Helper merges clean vs #160. luac OK. Stacked on `feat/wotg-missions-combined`.
+
+## 2026-12-30 (round 19i)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #181 | `cursor/missions-windurst-4-b181` | `aeea1ebacf275db5a78df91a142eca21cfd6bb61` | **PASS** |
+
+### PASS notes
+
+- **#181** `aeea1ebacf`: require-only fill-gaps. Eleven VAIN zone-ins get `require missions` (WINDURST/VAIN already referenced); Inner Horutoto `_5cp`–`_5cu` get `require keyitems` for `CRACKED_MANA_ORBS` (**28**); Patt-Pott gets missions+keyitems (Three Kingdoms consul); Nanaa Mihgo gets missions (Lost for Words). No logic/SQL/ID changes. Based on main; luac OK; tip-owned merge-clean vs main + all open heads. `needs-local-test` for VAIN zone-ins / orb KI / consul.
