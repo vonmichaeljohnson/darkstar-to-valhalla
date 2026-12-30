@@ -412,3 +412,21 @@ _(none)_
 - **#271** `3f733d8217`: skill **1847** frenzy_pollen — uncomment only; anim **79**, self; Hundred Fists **20s** match LSB. List **Chasmic_Hornet 814** only. Luac OK; tip-owned merge-clean.
 
 - Merge-tree vs main `03aa232` + all open upstream + all fork heads + batch peers: no tip-owned CONFLICT for #267/#269/#271.
+
+
+## 2026-12-30 (round 17)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #274 | `cursor/mobskills-ec45-02` | `8d16a05cc12ec13b2e2a86767e53d03ec64db090` | **FAIL** |
+
+### FAIL details
+
+- **#274** `8d16a05cc1`: enables skill **1969** `reprobation` on **Kadraeth_the_Hatespawn** list **920**.
+  1. LSB ee1f794 `abyssea_vunkerl/mobs.yaml` lists Kadraeth skills with **`# - reprobation` commented** (only `mind_blast` live). Enabling 920 invents a move that NM does not use on LSB.
+  2. Fix: **drop** `INSERT ... ('Kadraeth_the_Hatespawn',920,1969)`; keep **Ashtaerh_the_Gallvexed 788** (LSB `skill_list: soulflayer_nm` id **234** includes reprobation) + skill SQL/script.
+  3. Otherwise OK: uncomment-only skill row — anim **1333**, aoe sphere **1**, dist **7** match LSB yaml; script `dispelAllStatusEffect(DISPELABLE|FOOD)` + `DISAPPEAR_NUM` matches LSB / Valhalla `mind_purge` pattern; no shared-list enables; no open-PR dup; tip-owned merge-clean (inherited AH `map.cpp` only).
+
+### PASS notes
+
+_(none this item)_
