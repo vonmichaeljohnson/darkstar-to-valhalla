@@ -462,3 +462,27 @@ _(none this item)_
 ### Stack note
 
 **#277 does not need #267.** Rebase Dawn onto `main` (and close or strip Dawn from #136) before recheck.
+
+
+## 2026-12-30 (round 18b)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #136 | `cursor/quests-wotg-toau-2-c11b` | `c216399b1850aa05bde0b20e9337d538f093f4c8` | **FAIL** |
+| #280 | `cursor/mobskills-ec45-03` | `cd53084c7ef9887780fea43aece90bd1d68516c5` | **FAIL** |
+
+### FAIL details
+
+- **#136** `c216399b1850`: five-quest tip still packages **wotg-toau-1 + wotg-toau-2** vs `main`.
+  1. **Duplicates upstream #319** (Die is Cast + bundled toau-1): 25 overlapping paths; **22 identical** to #319, **3 differ** (`quests.lua`, `Ekhu_Pesshyadha.lua`, `Qutiba.lua`). Textual merge-tree vs #319 is clean only because most blobs match — still a duplicate enable. **Drop the eight toau-1 quests** (Cook-a-roon, Arts and Crafts, Rock Bottom, Hammering Hearts, Flipside, Lost in Translocation, Message on the Winds, Weekly Adventurer) and leave those to #319.
+  2. **Tip-owned CONFLICT** vs fork **#190** Led Astray: `Aht_Urhgan_Whitegate/Zone.lua`, `Mhasbaf.lua` (Such Sweet / Arts vs Led Astray regions).
+  3. **Dawn changes existing Valhalla behavior**: present Ranpi runs Dawn (`978`…) **above** Crisis **AVAILABLE** offer `0x0102` / completed defaults. Keep **In a Stew → full Crisis (incl. AVAILABLE) → Dawn**.
+  4. **Keep / rebase onto `main` only**: Dawn (after priority fix), Fumbling Friar, What Friends Are For, Such Sweet Sorrow, Taste of Honey — then restack Zone/Qutiba with #190/#319.
+
+- **#280** `cd53084c7e`: frog_song **1957**.
+  1. **Tip-owned CONFLICT** vs upstream sarthax **#280** `cursor/mobskills-17-0a32` (`5e11ab4a5d`) in `sql/mob_skills.sql` — adjacent uncomment **1956 fire_break** vs **1957 frog_song** (keep-both still FAIL).
+  2. Otherwise LSB-OK: `poroggo` id **196** includes `frog_song`; Dom Juan skills include it; anim **1359**; script charm+costume **1812** matches LSB. All **38** Valhalla pools on list 196 use **family 196** (Poroggo) — Toad/Crapaudy/Squib/etc. are family poroggos, not hitchhikers. List **827** NM-only OK. Rebase/restack after upstream #280 lands or keep-both with explicit adjacent resolution then recheck.
+
+### PASS notes
+
+_(none this item)_
