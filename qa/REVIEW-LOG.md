@@ -506,3 +506,26 @@ _(none this item)_
 
 - **#277**: CLOSED (duplicate) — no recheck.
 - **#136**: still `c216399b1850` OPEN — no fix tip landed; prior FAIL stands.
+
+
+## 2026-12-30 (round 19)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #278 | `cursor/mobskills-35-0a32` | `2fe2edfdf4bb7da0f32995203177c5440f995549` | **FAIL** |
+| #277 | `cursor/quests-dawn-delectability-c11b` | `1478adf22d36a62b5e1a625d31182d99c4229654` | **PASS** (recheck) |
+| #136 | `cursor/quests-wotg-toau-2-c11b` | `35dfb4cc141929218bd5d3bf1daf81cd4f522890` | **FAIL** (recheck) |
+
+### FAIL details
+
+- **#278** `2fe2edfdf4`: enables **1736** `axe_throw` on **MamoolJa 176**.
+  1. **Tip-owned CONFLICT** vs fork **#195** `cursor/mobskills-21-0a32` (`7a7f9cfc44`) in `sql/mob_skill_lists.sql` — same MamoolJa 176 block (#195 enables 1735/1737/1839/1840; this tip enables 1736 + comment on 1735). Restack on #195 or keep-both then recheck.
+  2. Otherwise LSB-OK: `mamool_ja` id **176** includes `axe_throw`; all **49** Valhalla pools on list 176 are **family 176**; uncomment-only for 1736 (skill already live via main `INSERT IGNORE` anim **1154** / range 15). javelin 1735 left commented.
+
+- **#136** `35dfb4cc14` (recheck; was `c216399b1850`): trimmed Dawn + toau-1; stacked on **#190** Led Astray.
+  1. Still **tip-owned CONFLICT** vs upstream **#319** / **#234** and forks **#237** / **#118** on `quests.lua` + **`Qutiba.lua`** (Taste of Honey vs Arts/Die-is-Cast Qutiba). Restack/keep-both with #319 (or ship Taste without fighting Arts markers) then recheck.
+  2. Progress since prior FAIL: no Ranpi/Dawn; no toau-1 file set; Zone.lua Such Sweet additive beside Led Astray.
+
+### PASS notes
+
+- **#277** `1478adf22d` (recheck; was `e750aac583`): based on **`main`** (Omens stack dropped). Present Ranpi: **In a Stew → full Crisis (incl. AVAILABLE `0x0102`) → Dawn**. CSIDs/items/KIs/reward match LSB; tip-owned merge-clean vs main + all heads including #136 (inherited AH `map.cpp` only).
