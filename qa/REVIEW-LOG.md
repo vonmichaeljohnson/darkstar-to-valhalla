@@ -649,3 +649,15 @@ Upstream note: fork **#133/#134/#288/#152/#161** landed as sarthax **#346–#350
 - **#166** `a71a7d07d7`: ToAU-5 Unraveling / Mhaura / `_20t` printf.
   1. Tip-owned **CONFLICT** on `RuLude_Gardens/npcs/Pherimociel.lua` vs open upstream **#222** (and fork CoP tips **#123/#152/#161** / up **#263/#349/#350**) — #222 already owns Unraveling `10098`+`option==1`+`AhtUrganStatus`+`0x273E` paren fix.
   2. Content delta beyond #222 is useful for Valhalla (`AhtUrganStatus==0` trigger gate; CS **10099** `needToZone`; warp **(0,0,0)** so Wajaom `onZoneIn` 0,0,0→CS 11 fires — #222 warps retail coords which **skip** that branch; Mhaura `require settings`; comment `_20t` printf). Restack on **#222** (keep-both / take Valhalla warp) then recheck.
+
+## 2026-12-30 (round 19h)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #167 | `cursor/missions-wotg-3-b181` | `15106333059ff40fd755487fb03dec3f011f7475` | **FAIL** |
+
+### FAIL details
+
+- **#167** `1510633305`: WotG-3 PoV Coucheutand/Rongelouts + shared helper.
+  1. Tip-owned **CONFLICT** on `Southern_San_dOria_[S]/npcs/Raustigne.lua` vs fork **#113** / upstream **#231** (PoV CS **148** helpers vs #113 M09/M11 ordering). Restack on #113 (early-return PoV above existing handlers) then recheck.
+  2. Content otherwise OK vs LSB `21_Proof_of_Valor`: Coucheutand bit **15** orc trades (16656/2510/2511/554 → 5/10/10/15); Rongelouts bit **18** gnole claw **2521** / Prog CS 137–144; TextIDs **14025/14026/14297**; rewards tier table; **keeps** Gifts of the Griffon on Rongelouts (unlike #160). Helper merges clean vs #160. luac OK. Stacked on `feat/wotg-missions-combined`.
