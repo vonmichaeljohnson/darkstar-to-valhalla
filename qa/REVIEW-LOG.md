@@ -271,3 +271,35 @@ No prior `qa/REVIEW-LOG.md` existed, so every open fork PR is technically “new
 - **#246**: Quest ID **60**, regions **11/12** cuboids match LSB; CSIDs 1–3/15–18; Plague_Chigoe **16990417** + qm3 **16990600** from SQL; MAP_OF_CAEDARVA_MIRE **1859**. merge-tree CONFLICT vs fork ToAU **#136/#189/#190/#228/#230** (and upstream #312/#314) are adjacent inserts on `quests.lua` / Whitegate `Zone.lua` — keep-both unions clean; region 11/12 do not collide with Led Astray 7/8.
 - **#247**: Raibaht CSIDs **864/865/871**, item **1727**, fame **30**, gil **2100**, Wyrmking param7=2 match LSB; `TEAK_ME_TO_THE_STARS=79` already present; Hyper Active `setMustZone` deferred (noted). Luac OK; merge-clean vs main, upstream, and round-10 peers.
 - Merge-tree vs main `03aa232` + all open upstream (incl. #304–#321) + batch peers: content FAILs above; #243↔upstream #198; #246↔ToAU stack adjacent keep-both only.
+
+
+## 2026-12-30 (round 11)
+
+New merge rule: any textual merge-tree CONFLICT (including adjacent keep-both) vs main `03aa232`, any open upstream, or batch peers → **FAIL**.
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #243 | `cursor/fix-retrace-spell-f24d` | `bf64cab078e04b69679a95ce53f2a809ae5ac849` | **PASS** (on #198; `TELEPORT_RETRACE=54`) |
+| #244 | `cursor/nm-scripts-16-489e` | `e48b3780739a217fe9052cf28b0c69124bab6766` | **PASS** (UDMG −100) |
+| #246 | `cursor/quests-prankster-c11b` | `1b44821b3c5b57ab35890db393eb7b15b108a5ad` | **PASS** (restacked on #230; merge-clean) |
+| #248 | `cursor/mobskills-28-0a32` | `a3827afc3b537ad5c19a0e508ae5a4bb1683b9d9` | **PASS** |
+| #249 | `cursor/nm-scripts-17-489e` | `87baa0b9621d7b5eba6715e393508fbc097c83ba` | **PASS** |
+| #250 | `cursor/quests-spice-gals-b181` | `3862b5bb7c957eee36bf36fb83a8b9f408ffab86` | **PASS** (stacked on #247/#324) |
+| #251 | `cursor/helm-mining-drops-zhayolm-halvung-ec45` | `a83078c6dd50bac2f04ca1d04c29f700ced1049e` | **FAIL** |
+
+### FAIL details
+
+- **#251**: alters existing Valhalla mining tables (not empty fills).
+  1. `scripts/globals/mining.lua:57–74` — `[61]` Mount Zhayolm: replaces live weights (e.g. Sulfur 2250→1310, Iron Ore 2990→1580) and enables Plumbago **2860** (was commented on main).
+  2. `scripts/globals/mining.lua:76–93` — `[62]` Halvung: replaces live weights (e.g. Brass 2010→1240) and inserts Plumbago **2860**.
+  Fix: leave existing `[61]`/`[62]` rows untouched; only fill empty zone tables (or ship Plumbago as a separate opt-in that does not rewrite current weights).
+
+### PASS notes
+
+- **#243**: contains upstream #198; Retrace id **54** after glyphs 30–53; destinations match LSB Allied Nation coords; luac OK.
+- **#244**: Fired_Urn / Holey_Horror `UDMGMAGIC`/`UDMGBREATH` **−100**; `*RES` **0** OK; no SQL/pool edits.
+- **#246**: on Embers #230; regions 11/12 after region 1; merge-clean vs main, ToAU peers (#136/#190), upstream #304–#324 chain, and batch peers (no keep-both needed).
+- **#248**: skills **1536**/**1539** anim 1120/1123, aoe 1/4, dist 20/15, ready 800 match LSB yaml; scripts match LSB logic; Omega/Proto-Omega lists uncommented only.
+- **#249**: LSB-aligned mods (ATT/STORETP/UDMG scale −7500→−75; SDT −5000→`*RES` 500); no pool/SQL edits; Wind Wall ability **815** sourced.
+- **#250**: CSIDs 724–728; KI RIVERNEWORT **621**; item **4247**; qm ids **16900392**/**16896235** from `npc_list`; conquest wait uses Valhalla `getConquestTally()` pattern.
+- Merge-tree: clean vs main + batch peers + all open upstream **except** inherited `src/map/map.cpp` CONFLICT vs stale AH stack **#91/#97–#104** (main itself conflicts the same way; none of these tips touch `map.cpp`). No tip-owned file conflicts under the new strict rule.
