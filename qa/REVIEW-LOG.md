@@ -671,3 +671,24 @@ Upstream note: fork **#133/#134/#288/#152/#161** landed as sarthax **#346–#350
 ### PASS notes
 
 - **#181** `aeea1ebacf`: require-only fill-gaps. Eleven VAIN zone-ins get `require missions` (WINDURST/VAIN already referenced); Inner Horutoto `_5cp`–`_5cu` get `require keyitems` for `CRACKED_MANA_ORBS` (**28**); Patt-Pott gets missions+keyitems (Three Kingdoms consul); Nanaa Mihgo gets missions (Lost for Words). No logic/SQL/ID changes. Based on main; luac OK; tip-owned merge-clean vs main + all open heads. `needs-local-test` for VAIN zone-ins / orb KI / consul.
+
+## 2026-12-30 (round 19j)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #182 | `cursor/missions-sandoria-3-b181` | `cbb58417fd6d26f9624d5eae5fb907882798b4ea` | **PASS** |
+| #160 | `cursor/missions-wotg-2-b181` | `68403b5630997199dc09d421693e7bfcd04fa880` | **FAIL** (recheck; was `0164c1f5a411`) |
+
+### FAIL details
+
+- **#160** `68403b5630` (recheck on **#113** `d48be64a4cb3`):
+  1. Tip-owned **CONFLICT** on `Southern_San_dOria_[S]/npcs/Raustigne.lua` vs open fork **#167** (`1510633305`) — both add PoV CS **148** helpers; #167 is not stacked on this tip. Restack **#167** onto #160 (or drop Raustigne from #167) then recheck.
+  2. **Named recheck checks otherwise OK:**
+     - **Griffon intact:** Louxiard keeps offer `0x015` / stage `0x016`/`0x027` / plume trade `0x01A`+mask bit 1 **above** PoV CS 119; Elnonde/Sabiliont/Loillie/Machionage/Illeuse plume trades retained (same Griffon hit counts as main); Eumielle default `0x26E` restored.
+     - **Raustigne vs #113 / upstream #231:** merge-tree **clean** (SHA231 ≡ #113 tip); keeps CS 86/87/147/149 + BoyAndTheBeast; PoV early-return after M09.
+     - **PR text matches code:** body + README say CS **148** turn-in lives here via `wotg_proof_of_valor.onRaustigneTrigger/Finish` (not deferred to #113) — matches tip.
+  3. Hauberliond `npc_list` **17105510** `blank`→`Hauberliond` + slice SQL OK; luac OK; stacked on #113.
+
+### PASS notes
+
+- **#182** `cbb58417fd`: single `require keyitems` on `Xarcabard/npcs/qm5.lua` for existing `FIGURE_OF_GARUDA` (**482**) Breaking Barriers path. Based on main; tip-owned merge-clean; luac OK.
