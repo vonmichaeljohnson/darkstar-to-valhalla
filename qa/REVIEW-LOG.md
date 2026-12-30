@@ -216,3 +216,30 @@ No prior `qa/REVIEW-LOG.md` existed, so every open fork PR is technically “new
 - **#233**: memory_of_* 1221–1227 anim/aoe/dist/ready match LSB yaml; Weeper list uncommented; luac OK.
 - **#234**: leftover NM loot from LSB zone yaml; dropids continue after #261’s 4768; merge-clean with #212 and other open droplist PRs.
 - Merge-tree vs main `03aa232` + all open upstream (incl. #304–#312) + batch peers: only #232↔#148 conflict beyond content FAILs above.
+
+
+## 2026-12-30 (round 9)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #231 | `cursor/missions-asa-empire-b181` | `73c3987d768cfaffb0223adaf615513d52d05d5f` | **PASS** (signature match; unmatched → CS 242) |
+| #232 | `cursor/nm-scripts-15-489e` | `c8f3a237410fb2b9df7fdf6d02177b34281389da` | **PASS** (Anansi dropped; pool 117 cmb 100 untouched; merge-clean vs #148) |
+| #236 | `cursor/mobskills-26-0a32` | `ef56159154b14e4cad11b9b15c435a5f2e695ea0` | **FAIL** |
+| #237 | `cursor/quests-die-is-cast-c11b` | `140108b890af903a829b9e8d5103d760c6f031df` | **PASS** (stacked on #118 / upstream #234) |
+| #239 | `cursor/droplists-dynamis-satellites-ec45` | `9764bc5bb6c555279a353eec2ec792280631d553` | **PASS** (stacked on #234/#316; dropids 4780–4793) |
+| #241 | `cursor/fix-energy-steal-drain-ws-f24d` | `521f9a3c08ae898cbbbf09edc83757f94c60a6c1` | **PASS** (LSB era dagger.lua; Adoulin off) |
+
+### FAIL details
+
+- **#236**:
+  1. `scripts/globals/mobskills/artificial_gravity.lua:20` — `EFFECT_WEIGHT` power **15**. Enabled skill **2043** is LSB `artificial_gravity_3` (weight **45**, duration 60). Fix: use power **45** (or skill-id branch 15/30/45 if enabling multiple tiers).
+  2. merge-tree CONFLICT vs open upstream **#229** (`cursor/mob-skill-lists-2-0a32`) on `sql/mob_skill_lists.sql` around Gears list **120** (`:481–484`). #229 enables only restoral **2041**; this PR enables 2047/2043/2045/2041. Fix: restack on #229 and keep the full Gears (+ ArmedGears) enable set.
+
+### PASS notes
+
+- **#231**: `Andrause.lua` unpacks soul-plate exData and matches `mobList[*][2]`; no BLACK_BOOK without three matched plates. Luac OK. Soultrapper capture wiring still local-test.
+- **#232**: no `sql/mob_pools.sql` diff; `Anansi.lua` removed; Son_of_Anansi kept; merge-clean with #148.
+- **#237**: CSIDs 591–593 / 245 / 212–213; Bukki mob **16998834** from `mob_spawn_points` / LSB; SPINE_CHILL 8397 sourced via Δ-7.
+- **#239**: empty→filled dropids only on Satellite groups; loot matches LSB uncommon goads; no dropid overlap with other open droplist PRs.
+- **#241**: stubs → era formulas (Steal ftp 1/1.5/2; Drain 1.25/1.75/2.25 + MND 25%); no SQL/stat table edits.
+- Merge-tree vs main `03aa232` + all open upstream (incl. #304–#316) + batch peers: only #236↔#229 beyond the content FAIL above.
