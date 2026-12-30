@@ -760,3 +760,30 @@ Priority tips unchanged vs 19d/19f — reconfirmed: #195/#278 still tip-owned CO
 ### PASS notes
 
 - **#194** `b141ee6cb8`: on `feat/quests-ws-1`. Fixes re-offer read of `SquiresTest_Event`; Test II gate **lvl ≥10** (LSB); Knight's Test uses `ADVANCED_JOB_LEVEL`; adds `JOB_GESTURE_PALADIN` **1744** on PLD unlock; Chanpau CS `0x275` sets `SquiresTestII_Option` for Morjean. tip-owned clean vs main/open; luac OK. `needs-local-test`.
+
+## 2026-12-30 (round 19q)
+
+Priority rechecks after tip restacks: #167 onto #160 (Raustigne unique dropped); #166 onto up#222; #132 Despoil-only on #133/up#346; #195 drops petro_gaze/#204 overlap; #278 restacked on new #195.
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #167 | `cursor/missions-wotg-3-b181` | `6f90d7d4ac35874029df846aa861ee7cbdd1db3a` | **PASS** (recheck; was `1510633305`) |
+| #160 | `cursor/missions-wotg-2-b181` | `68403b5630997199dc09d421693e7bfcd04fa880` | **PASS** (recheck; prior FAIL was vs old #167) |
+| #166 | `cursor/missions-toau-5-b181` | `f8cc033d7523cf6a23fb9ecd7e48a0045c5b882f` | **PASS** (recheck; was `a71a7d07d7`) |
+| #132 | `cursor/form-job-abilities-6-f24d` | `bceec877f2270faf05b77b3dbab545f0e6184380` | **PASS** (recheck; was `0535341b3c`) |
+| #195 | `cursor/mobskills-21-0a32` | `3be90333c8fa01d1f3418dbe34fb6f917e5a85c5` | **PASS** (recheck; was `91217abe41`) |
+| #278 | `cursor/mobskills-35-0a32` | `b7f674b0d37a4d17b5124c6cebf5fda2afa3298f` | **PASS** (recheck; was `8b4b57596c`) |
+
+### PASS notes
+
+- **#167** `6f90d7d4ac` (on **#160** `68403b5630`): unique no longer owns `Raustigne.lua` (inherited only). Coucheutand bit **15** orc trades (16656/2510/2511/554 → 5/10/10/15); Rongelouts bit **18** gnole claw **2521** / CS 137–144; Griffon plume trade kept. tip-owned merge-clean vs main + all open (incl. #263/#349/#350). luac OK.
+
+- **#160** `68403b5630` (on **#113** `d48be64a4cb3`): prior tip-owned CONFLICT vs #167 on Raustigne **cleared** (167 restacked). Griffon intact on Louxiard (`0x015`/`0x016`/`0x027`/plume above PoV 119); Raustigne CS 86/87/147/149 + BoyAndTheBeast + PoV helper; Hauberliond `npc_list` **17105510**. tip-owned clean vs main + open. luac OK.
+
+- **#166** `f8cc033d75` (on up**#222** `370b5cd402` / `feat/missions-cop-2`): Valhalla delta only — Pherimociel gates `AhtUrganStatus==0`; CS **10099** `needToZone(true)`; warp `(0,0,0)` zone 51; Mhaura `require settings`. Keeps #222 `option==1` + `0x273E` paren. tip-owned clean vs main + #263/#349/#350 + open. luac OK.
+
+- **#132** `bceec877f2` (on **#133**/`cursor/form-job-abilities-7-f24d` ≡ up**#346** `8f3ddf22fb`): Despoil-only (Sengikori dropped). `despoilDebuffs` order + `processDebuff` powers/messages match LSB ee1f794 `thief.lua` exactly (EVA/DEF/ACC/ATK/MAB/MDB/SLOW; powers 10/30/10/20/10/20/MND-slow clamp). `despoil_effects` rows match LSB. DSP `DROP_DESPOIL=0x04` used in `getDespoilItem` with steal fallback; `itemDespoiled` / `getDespoilDebuff` bound. Ability id **212** fills DSP enum gap (LSB id 228). `abilities.sql` insert-only; merge-tree **clean** vs abilities-4 Spur **265** + all form-job-abilities-* + open heads. luac OK.
+
+- **#195** `3be90333c8` (based on main): petro_gaze script/SQL/list overlap with **#204**/up**#291** **removed**. No Amun **856/439** or LividrootAmoo **296/318** enables; somersault **318** ready left at main **1500** (no shared-row retune to 1000). MamoolJa **176** keeps **1735/1737/1839/1840**; javelin_throw script AnimationSub/DRG + SQL anim **1153**/range **15**. tip-owned merge-clean vs #204/#291 + all open. luac OK.
+
+- **#278** `b7f674b0d3` (on **#195** `3be90333c8`): unique only uncomment MamoolJa **176/1736** axe_throw (LSB `mamool_ja`; anim **1154** via existing INSERT IGNORE). tip-owned clean vs #204/#291 + all open. Content OK.
