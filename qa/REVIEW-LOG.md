@@ -592,3 +592,36 @@ _(none this item)_
 - **#136** `64a9c30ad8` (recheck; was `0a60790d40`): merge commit `Merge Led Astray (#190) into wotg-toau-2 tip`. **Zero** tip-owned `Aht_Urhgan_Whitegate/Zone.lua` CONFLICT vs fork **#190**, base Die-is-Cast `#237`/`#319` tip `140108b890`, main `03aa232`, and all open fork/upstream heads that touch Zone (fork #267/#258/#254/#246/#190; up #339/#336/#333/#327). Full unique-file tip-owned sweep clean. Led Astray regions **7–8** + CS **809/813** present; Such Sweet CS **956** additive on the same Zone. **#190 fully contained**: `caea7ea2f8` is an ancestor of `64a9c30ad8`; all 8 #190-vs-main paths exist on the tip; only `quests.lua` / `Zone.lua` blobs differ, and both are supersets (Such Sweet + `-- + --` annotations). **Close #190** as superseded by #136 — do **not** upstream #190 separately.
 
 - **#287** `350fad82ff`: xenoglossia **1823** anim **1285** self (LSB `mob_skills.yaml`); enables **only** `Dextrose` list **299** (LSB `dextrose` skills include xenoglossia; Guimauve pool **1840** already shares skill_list **299**). Script uses existing `EFFECT_SPONTANEITY` (UFASTCAST **150** + `EFFECTFLAG_MAGIC_BEGIN`) — DSP equivalent of LSB UFASTCAST listener. Based on main; luac OK; tip-owned merge-clean vs main + all open heads (no other tip ±enables 1823). Odd-ID Abyssea, pre-Adoulin.
+
+## 2026-12-30 (round 19e) — backlog abilities + missions
+
+Oldest never-upstreamed backlog batch (abilities #132–#134, missions #152/#160/#161). Reviewed via [QA abilities 132-134](bc-f7cbeaab-f56e-54df-9e03-bf232d528cf6) + [QA missions 152 160 161](bc-f44b8a17-fa94-5070-8ad4-787231f21024); results verified against live tips.
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #132 | `cursor/fix-job-abilities-6-f24d` | `0535341b3cecc72823bcf9c5be22ccfe5992410f` | **FAIL** |
+| #133 | `cursor/fix-job-abilities-7-f24d` | `8f3ddf22fb6ed227b48da9a9036e4613d38ea367` | **PASS** |
+| #134 | `cursor/fix-job-abilities-8-f24d` | `1ca8f6b96a707d3cf6209ca511d9ba3e9ba02c40` | **PASS** |
+| #152 | `cursor/missions-cop-4-b181` | `fb236eefe05edeccafb2fb4de9979b5dfbbc2b6d` | **PASS** (stack on CoP-2) |
+| #160 | `cursor/missions-wotg-2-b181` | `0164c1f5a411276ae370fa981fca8e8b2f107cb9` | **FAIL** |
+| #161 | `cursor/missions-cop-5-b181` | `2353db27f96fb5bdc3d24dfb8d48823baabb1062` | **PASS** (stack on CoP-2) |
+
+### FAIL details
+
+- **#132** `0535341b3c`:
+  1. `despoil.lua` random debuff pool omits `EFFECT_SLOW`; order/contents ≠ LSB `thief.lua` `despoilDebuffs`.
+  2. Uses `getStealItem()` / `itemStolen()` (`DROP_STEAL`) instead of LSB despoil droplist (`getDespoilItem` / `DROP_DESPOIL`); ignores per-debuff power/messages (always power 10).
+  3. `sengikori.lua` applies `MOD_SKILLCHAINBONUS` / `MOD_MAG_BURST_BONUS` on gain — LSB applies/consumes via WS hooks (`SENGIKORI_*_DMG_DEBUFF`); not “until next WS.”
+  4. Tip-owned **CONFLICT** in `sql/abilities.sql` vs `cursor/fix-job-abilities-4-f24d` @ `c9395ad118` (Spur insert after id 235).
+
+- **#160** `0164c1f5a411`:
+  1. **Valhalla regression**: removes live **Gifts of the Griffon** quest wiring from NPCs (worst: `Louxiard.lua` offer/trade/finish wiped for PoV-only). Compose with `elseif` / early-return (as #113), do not delete.
+  2. Tip-owned **CONFLICT** vs fork **#113** / upstream **#231** on `Southern_San_dOria_[S]/npcs/Raustigne.lua` (PoV M21 vs M09 CS 86).
+  3. PR text says Raustigne CS **148** stays on #113; tip implements full PoV turn-in helpers — align docs or move turn-in onto #113 stack.
+
+### PASS notes
+
+- **#133** `8f3ddf22fb`: Bounty Shot **269** insert-only (lv87, recast 60/id 51, anim 189) matches LSB→DSP; TH pre-bump ≤4 + floor 2; luac OK; merge-clean vs main + #132 + abilities-4 peer.
+- **#134** `1ca8f6b96a`: script-only nightmare/ultimate_terror; SQL 642/643 already on main; Valhalla pet patterns; merge-clean.
+- **#152** `fb236eefe05e`: Mothercrystals leave-CS trailing **1**; Three Paths BCNM path vars on `0x7d01` finish; `desires_of_emptiness` TextIDs → Vahzl; Sacrarium key at status **4**. tip-owned clean vs main/#161; stack on `feat/missions-cop-2` (sarthax **#222**) — merge #222/#123/#263 first. `needs-local-test`.
+- **#161** `2353db27f96f`: sewer CS `0x0067` gated status **2** (Valhalla ladder); PsoXja `prevZone == 111`; Ru’Hmet portal TextIDs. tip-owned clean; same CoP-2 stack. `needs-local-test`.
