@@ -529,3 +529,22 @@ _(none this item)_
 ### PASS notes
 
 - **#277** `1478adf22d` (recheck; was `e750aac583`): based on **`main`** (Omens stack dropped). Present Ranpi: **In a Stew → full Crisis (incl. AVAILABLE `0x0102`) → Dawn**. CSIDs/items/KIs/reward match LSB; tip-owned merge-clean vs main + all heads including #136 (inherited AH `map.cpp` only).
+
+
+## 2026-12-30 (round 19b)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #278 | `cursor/mobskills-35-0a32` | `de4156a998c3a32205e8e67fea1f99737806840d` | **PASS** (recheck) |
+
+### FAIL details
+
+_(none this item)_
+
+### PASS notes
+
+- **#278** `de4156a998` (recheck; was `2fe2edfdf4`): restacked on **#195** `cursor/mobskills-21-0a32` @ **`7a7f9cfc44`** (unchanged vs prior QA tip). Unique vs #195 is **only** uncomment `MamoolJa,176,1736` axe_throw. tip-owned merge-clean vs main + all fork/upstream heads (inherited AH `map.cpp` only). #195’s javelin/vorpal/rushing enables retained. No open sarthax PR currently titled/headed as `cursor/mobskills-21-0a32` (fork #195 still open on `main` at same SHA).
+
+### Quest follow-ups
+
+- **#136**: still `35dfb4cc14` — no new tip; prior round-19 FAIL stands (Qutiba/quests.lua vs #319).
