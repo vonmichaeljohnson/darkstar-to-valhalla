@@ -153,3 +153,34 @@ No prior `qa/REVIEW-LOG.md` existed, so every open fork PR is technically “new
 
 - **#222/#223/#225/#150**: LSB-aligned; luac OK; merge-tree clean vs main `03aa232` + open von upstream + batch peers (excl. noted stack).
 - **#159**: unique 2551/2552/2576/2578 + fistule scripts OK; contains #165 so blocked until #165 distance fixes land.
+
+
+## 2026-12-30 (round 7)
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #224 | `cursor/fix-spells-ws-7-f24d` | `a36e93887d0be423ad6aa15e42b0d0cd3b88cf21` | **PASS** (restack on #196; BIND) |
+| #226 | `cursor/nm-scripts-14-489e` | `22fa1ec6550822dd83e972c96d2e3359e368331e` | **PASS** (restack ws-1; Annals hooks) |
+| #126 | `fix/nm-scripts-7` | `00fb6dd587bee64b98531068246957015590a982` | **PASS** (6996 unchanged; no 6695; Micholas 7201) |
+| #165 | `cursor/mobskills-18-0a32` | `4190f81f5dd2155d16ab788fb0875a0c1a8361b0` | **PASS** (trebuchet dist 30; ecliptic 9) |
+| #159 | `cursor/mobskills-16-0a32` | `fcd1d4cb8a168e6d5b4f67f055d2662cd82e40f6` | **PASS** (contains fixed #165) |
+| #187 | `cursor/mobskills-20-0a32` | `57925a3b7ce061cfe0cda8705342489be56a0d3d` | **FAIL** |
+| #219 | `cursor/missions-rotz-deadends-b181` | `66e8791377b054c8e584cbd6f4df9e160a147dea` | **PASS** |
+| #220 | `cursor/missions-cop-deadends-b181` | `3d6d26b1d63b1acfcceffb4cf555906a4b12e785` | **PASS** |
+| #221 | `cursor/missions-wotg-deadends-b181` | `b867dc6d7924eaaf76ce605a98a259b0e8f59a55` | **PASS** |
+| #227 | `cursor/droplists-starter-nations-ec45` | `53067cc01f09d2dac6bf926e86feed3368fc2133` | **FAIL** |
+| #168 | `feat/droplists-12` | `1b72af7272c20ff6f7edac2133182e8950507d6d` | **PASS** |
+| #228 | `cursor/quests-soothing-waters-c11b` | `f965f74a554f6f3a9ad877a3c6d92ddf71c399ab` | **PASS** (stacked on #189) |
+| #157 | `cursor/mobskills-15-0a32` | `a72efa9a97e68abeb57f49a17f51d0ec4621be5f` | **PASS** |
+
+### FAIL details
+
+- **#187**: merge-tree vs open upstream **#260** (`feat/assault-2`). `sql/mob_skills.sql:1569` still comments zarraqa **1747** while enabling adjacent zarbzan **1748**; `sql/mob_skill_lists.sql` Troll list enables 1748 but not 1747. Fix: enable **1747** zarraqa (LSB anim **1236**, range **25**, ready **0**) and uncomment Troll list `1747` alongside `1748` so both PRs merge clean (coordinate distance with #260 if it still ships 7.0).
+- **#227**: duplicate of open upstream **#212** (`feat/droplists-1`) — same 15 groups (5569/5869/…/6346) with identical loot, different dropids (4769–4783 vs 4728–4742). `sql/mob_groups.sql` e.g. line for group **5569**. Fix: close/abandon; use #212 (or restack as no-op on #212).
+
+### PASS notes
+
+- Re-QA prior FAILs fixed except #187/#227 above.
+- Mission dead-ends #219–#221: documented DSP substitutes where Apocalypse Nigh / BCNMs unwired; luac + merge-tree clean.
+- #168: Odin **4768** only; Poroggo removed; on droplists-9.
+- #157: LIVE enables 819/820/1339/1698/1794/1795/2104 LSB-aligned; 2157/2186/2221 intentionally left commented; merge-clean with #187 via shared malediction row.
