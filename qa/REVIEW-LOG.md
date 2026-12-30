@@ -635,3 +635,17 @@ Oldest never-upstreamed backlog batch (abilities #132–#134, missions #152/#160
 ### PASS notes
 
 - **#288** `c47372c55d`: strap_cutter **2359** anim **1201** range **20** (LSB `mob_skills.yaml`); enables **only** `CheeseHoarder` list **288** (LSB Alzadaal `Cheese_Hoarder_Gigiroon` skills include strap_cutter; sole pool with skill_list **288** is Cheese_Hoarder_Gigiroon **705**). Script ports LSB shuffle + unequip 3–5 slots + `EFFECT_ENCUMBRANCE_I` 60s via DSP `getEquipID`/`unequipItem`/`bit.bor` (no `hasSlotEquipped`). Based on main; luac OK; tip-owned merge-clean vs main + all open heads including #287.
+
+## 2026-12-30 (round 19g)
+
+Upstream note: fork **#133/#134/#288/#152/#161** landed as sarthax **#346–#350**. Priority rechecks **#195/#278/#136** and **#287** remain as logged in rounds **19d**/**19f** (no new tips). Backlog resumes oldest-first after those; **#132/#160** returned to their agents (no re-QA here).
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #166 | `cursor/missions-toau-5-b181` | `a71a7d07d7bfc06dac133ee98df16574c017e67d` | **FAIL** |
+
+### FAIL details
+
+- **#166** `a71a7d07d7`: ToAU-5 Unraveling / Mhaura / `_20t` printf.
+  1. Tip-owned **CONFLICT** on `RuLude_Gardens/npcs/Pherimociel.lua` vs open upstream **#222** (and fork CoP tips **#123/#152/#161** / up **#263/#349/#350**) — #222 already owns Unraveling `10098`+`option==1`+`AhtUrganStatus`+`0x273E` paren fix.
+  2. Content delta beyond #222 is useful for Valhalla (`AhtUrganStatus==0` trigger gate; CS **10099** `needToZone`; warp **(0,0,0)** so Wajaom `onZoneIn` 0,0,0→CS 11 fires — #222 warps retail coords which **skip** that branch; Mhaura `require settings`; comment `_20t` printf). Restack on **#222** (keep-both / take Valhalla warp) then recheck.
