@@ -805,3 +805,15 @@ Von HOLD: pause for Sarthax catch-up. In-flight fix rechecks finished in **19q**
   2. **Content otherwise OK (for after conflict clear):** port-only from LSB ee1f794 Iruki/Dnegan/qm9/qm10/toad; CSIDs 774–781 / 289–290 / 14–15; items **17858**/**15602**/**4161**/**5570**; TextIDs **7600/7601**; toad **17101145**; qm9/qm10 **17101325/17101326** match `npc_list`. Existing No Strings Attached CSIDs **0x0103–0x010b** + finish (animator **17859**, job 18, attachments) preserved ahead of AF gates. Dnegan day-gate → `VanadielDayOfTheYear` (LSB `VanadielUniqueDay` unbound); Teatime progress var unified to Iruki spelling. tip-owned clean vs main + all other open heads; luac OK. `needs-local-test`.
 
 HOLD remains in effect after this entry.
+
+## 2026-12-30 (round 19t) — last before full HOLD
+
+| Fork PR | Branch | Head SHA | Result |
+|--------:|--------|----------|--------|
+| #290 | `cursor/quests-wayward-teatime-c11b` | `d1bd010b7aa1c4158ed347b68e9d962f9c60fdbe` | **PASS** (recheck; was `9d8855120d`) |
+
+### PASS notes
+
+- **#290** `d1bd010b7a` (recheck; stacked on **#249**/up**#329** `87baa0b962`): prior tip-owned toad CONFLICT cleared. Unique `Caedarva_Toad.lua` keeps #249 `onMobSpawn` **MOD_REGAIN 100** + adds LSB quest `onMobDeath` → `TheWaywardAutomatonNM`. tip-owned merge-clean vs main + all open heads (incl. parent). Content from 19s still OK (Iruki No Strings preserved; CSIDs/items/TextIDs). luac OK.
+
+Full HOLD after this entry — no further QA until Von says resume.
